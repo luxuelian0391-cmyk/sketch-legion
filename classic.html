@@ -1,0 +1,3211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>笔尖战区：现代战争推演 — 原创 IAA 小游戏原型</title>
+  <script src="./tailwindcss.min.js"></script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.12), transparent 44%),
+        radial-gradient(circle at 82% 100%, rgba(56, 189, 248, 0.12), transparent 46%),
+        radial-gradient(circle at 50% 50%, #141c24 0%, #090d11 100%);
+    }
+    canvas { touch-action: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    #introCanvas { image-rendering: auto !important; }
+    .pixel-icon { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+    /* Obsidian-Slate Modern Tactical Command Console */
+    .game-shell {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 6px),
+        linear-gradient(180deg, #1f2730 0%, #161d24 52%, #10151a 100%);
+      border: 2px solid #070a0d;
+      box-shadow:
+        inset 0 1px 0 rgba(226, 232, 240, 0.2),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(148, 163, 184, 0.18),
+        0 28px 70px rgba(0, 0, 0, 0.82);
+    }
+
+    /* Frosted Gunmetal Well */
+    .wood-panel {
+      background: linear-gradient(180deg, rgba(13, 18, 24, 0.92) 0%, rgba(18, 24, 32, 0.86) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Tactical Amber-Steel Pill */
+    .brass-pill {
+      background: linear-gradient(180deg, #27323f 0%, #182029 100%);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.22), 0 2px 0 #090d11;
+    }
+
+    /* Map Bezel Frame with Crisp Steel Rim */
+    .map-frame {
+      background: linear-gradient(180deg, #11171e 0%, #0b0f14 100%);
+      border: 2px solid #06090c;
+      box-shadow:
+        inset 0 0 0 1px rgba(56, 189, 248, 0.35),
+        inset 0 0 0 3px #141c24,
+        0 6px 20px rgba(0, 0, 0, 0.62),
+        0 0 22px rgba(251, 191, 36, 0.08);
+    }
+
+    /* Tactical Precision Corner Brackets (replaces legacy oak rivets) */
+    .rivet {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 0 solid rgba(251, 191, 36, 0.72);
+      pointer-events: none;
+      z-index: 6;
+    }
+    .rivet.top-1\.5.left-1\.5, .rivet.top-2.left-2 { border-top-width: 2px; border-left-width: 2px; }
+    .rivet.top-1\.5.right-1\.5, .rivet.top-2.right-2 { border-top-width: 2px; border-right-width: 2px; }
+    .rivet.bottom-1\.5.left-1\.5, .rivet.bottom-2.left-2 { border-bottom-width: 2px; border-left-width: 2px; }
+    .rivet.bottom-1\.5.right-1\.5, .rivet.bottom-2.right-2 { border-bottom-width: 2px; border-right-width: 2px; }
+
+    /* Tactile Precision Arcade Push Buttons */
+    .btn-3d {
+      border: 1px solid rgba(0, 0, 0, 0.85);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+    .btn-3d:hover { filter: brightness(1.08); }
+    .btn-3d:active { transform: translateY(2px); }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 62%, #d97706 100%);
+      color: #1c1102;
+      box-shadow: inset 0 1px 0 #fef9c3, 0 3px 0 #78350f, 0 6px 14px rgba(245, 158, 11, 0.25);
+    }
+    .btn-gold:active { box-shadow: inset 0 1px 0 #fef9c3, 0 1px 0 #78350f; }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 58%, #047857 100%);
+      color: #032218;
+      box-shadow: inset 0 1px 0 #a7f3d0, 0 3px 0 #064e3b, 0 6px 14px rgba(16, 185, 129, 0.22);
+    }
+    .btn-emerald:active { box-shadow: inset 0 1px 0 #a7f3d0, 0 1px 0 #064e3b; }
+
+    /* Brushed Gunmetal Secondary Button */
+    .btn-wood {
+      background: linear-gradient(180deg, #2d3846 0%, #1e2731 100%);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 0 #0c1116;
+    }
+    .btn-wood:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 0 #0c1116; }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+      color: #f8fafc;
+      box-shadow: inset 0 1px 0 #bae6fd, 0 3px 0 #1e3a8a, 0 6px 14px rgba(37, 99, 235, 0.26);
+    }
+    .btn-blue:active { box-shadow: inset 0 1px 0 #bae6fd, 0 1px 0 #1e3a8a; }
+
+    .btn-red {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+      color: #fff1f2;
+      box-shadow: inset 0 1px 0 #fecdd3, 0 3px 0 #881337, 0 6px 14px rgba(225, 29, 72, 0.25);
+    }
+    .btn-red:active { box-shadow: inset 0 1px 0 #fecdd3, 0 1px 0 #881337; }
+
+    /* Sleek Modern Tactical Unit Card */
+    .unit-slot {
+      background: linear-gradient(180deg, #212a34 0%, #151c23 100%);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 2px 0 #080c10;
+      transition: transform 0.1s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .unit-slot:hover {
+      background: linear-gradient(180deg, #2b3744 0%, #1c252e 100%);
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+    .unit-slot-active {
+      background: linear-gradient(180deg, #1d3f5e 0%, #10253a 100%);
+      border: 1px solid #fbbf24;
+      box-shadow:
+        inset 0 1px 0 rgba(254, 243, 199, 0.42),
+        0 0 0 1px rgba(251, 191, 36, 0.35),
+        0 0 14px rgba(56, 189, 248, 0.28),
+        0 3px 0 #080c10;
+      transform: translateY(-2px);
+    }
+    .unit-slot-erase-active {
+      background: linear-gradient(180deg, #5c222e 0%, #3a141d 100%);
+      border: 1px solid #fbbf24;
+      box-shadow: inset 0 1px 0 rgba(254, 205, 211, 0.38), 0 0 12px rgba(244, 63, 94, 0.3), 0 3px 0 #080c10;
+      transform: translateY(-2px);
+    }
+
+    /* Frosted Dark-Slate Tactical Briefing Card */
+    .rpg-modal-card {
+      background: linear-gradient(180deg, rgba(28, 36, 46, 0.96) 0%, rgba(15, 20, 27, 0.98) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 24px 64px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(56, 189, 248, 0.08);
+    }
+    .parchment-well {
+      background: linear-gradient(180deg, rgba(15, 23, 32, 0.9) 0%, rgba(22, 32, 44, 0.88) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #e2e8f0;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .modal-backdrop {
+      background: rgba(6, 10, 14, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .ad-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1.1;
+      background: #0b0f14;
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      letter-spacing: 0.04em;
+    }
+    .bar-gloss {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.22) 100%);
+    }
+    .scanlines {
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px);
+    }
+    .hero-shine {
+      background: linear-gradient(110deg, transparent 22%, rgba(254, 243, 199, 0.32) 48%, transparent 74%);
+      background-size: 220% 100%;
+      animation: sheenSweep 3.2s ease-in-out infinite;
+    }
+    @keyframes sheenSweep {
+      0%, 100% { background-position: 160% 0; }
+      50% { background-position: -60% 0; }
+    }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .rec-dot { animation: recPulse 1s step-end infinite; }
+    @keyframes popIn {
+      0% { transform: scale(0.92) translateY(10px); opacity: 0; }
+      72% { transform: scale(1.02) translateY(-1px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes adBar {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .pop-in { animation: popIn 0.26s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
+  </style>
+</head>
+<body class="flex items-center justify-center p-0 sm:p-4 antialiased text-[#e2e8f0]">
+
+  <div id="app" class="game-shell relative w-full max-w-[500px] min-h-[756px] sm:rounded-[20px] overflow-hidden flex flex-col justify-between">
+
+    <!-- Top Command Bar -->
+    <header class="relative z-20 px-3 pt-3 pb-2 space-y-2 border-b border-slate-400/15 bg-[#0f161e]/90 backdrop-blur-md">
+      <!-- Row 1: Crest + Mode Switch + Utility -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-[#0d131a] border border-amber-400/60 shadow-[0_0_12px_rgba(251,191,36,0.18)] flex items-center justify-center shrink-0 overflow-hidden">
+            <img id="headerCrestImg" class="pixel-icon w-7 h-7" alt="笔尖战区" />
+          </div>
+          <div class="min-w-0 leading-tight">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-sm font-black tracking-wide text-slate-50 truncate">笔尖战区</h1>
+              <span id="stageTag" class="px-1.5 py-0.5 rounded bg-amber-400 text-[#1c1102] text-[10px] font-black whitespace-nowrap shadow-[0_1px_0_#78350f]">第1关</span>
+            </div>
+            <div class="flex items-center gap-2 mt-0.5 text-[11px] font-mono tabular-nums font-bold">
+              <span id="inkDisplay" class="text-sky-300">军费 220</span>
+              <span class="text-slate-600">·</span>
+              <span id="coinDisplay" class="text-amber-300">¥500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Segmented Wood Mode Switch -->
+          <div class="wood-panel rounded-lg p-0.5 flex items-center gap-0.5">
+            <button id="modeCampaignBtn" class="px-2.5 py-1 rounded-md text-xs font-black cursor-pointer transition">战役</button>
+            <button id="modeSandboxBtn" class="px-2.5 py-1 rounded-md text-xs font-black cursor-pointer transition">沙盒</button>
+          </div>
+          <button id="adStatsBtn" class="btn-3d btn-wood px-2 py-1 rounded-lg text-[11px] font-bold" title="广告变现模拟">收益</button>
+          <button id="muteBtn" class="btn-3d btn-wood w-7 h-7 rounded-lg flex items-center justify-center text-xs" aria-label="开关音效">🔊</button>
+        </div>
+      </div>
+
+      <!-- Row 2: Arcade Tug-of-War Power Bar -->
+      <div class="wood-panel rounded-xl px-2 py-1.5 flex items-center gap-2 text-xs font-mono tabular-nums">
+        <span id="blueCount" class="text-[#73eff7] font-black w-11 text-left">蓝 0</span>
+        <div class="relative flex-1 h-3.5 rounded-md bg-[#0f130f] border-2 border-[#3f4a3c] overflow-hidden flex">
+          <div id="blueBar" class="bar-gloss h-full bg-[#2d7ff9] transition-all duration-150" style="width: 50%"></div>
+          <div id="redBar" class="bar-gloss h-full bg-[#e43b44] transition-all duration-150" style="width: 50%"></div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-[#fee761]/80 pointer-events-none"></div>
+        </div>
+        <span id="timerDisplay" class="px-1.5 py-0.5 rounded bg-[#0f130f] border border-[#6c7559] text-[#fee761] font-black text-[11px]">00:00</span>
+        <span id="redCount" class="text-[#ff85b3] font-black w-11 text-right">红 0</span>
+      </div>
+    </header>
+
+    <!-- Battlefield Stage -->
+    <main class="relative z-10 flex-1 flex flex-col px-2.5 pt-2 pb-1.5 gap-2">
+      <!-- Sleek Minimal Context Strip -->
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5">
+          <button id="paintBlueBtn" class="px-2.5 py-1 rounded-lg font-black cursor-pointer transition">蓝军</button>
+          <button id="paintRedBtn" class="hidden px-2.5 py-1 rounded-lg font-black cursor-pointer transition">红军</button>
+          <button id="clearBtn" class="btn-3d btn-wood px-2.5 py-1 rounded-lg text-[11px] font-bold">清空重布</button>
+          <button id="challengeBtn" class="btn-3d btn-gold px-2.5 py-1 rounded-lg text-[11px] font-black">⚔ 好友战</button>
+        </div>
+        <div id="levelPills" class="flex items-center gap-1"></div>
+      </div>
+
+      <!-- Framed 16-Bit Modern Warfare Battlefield -->
+      <div class="map-frame relative w-full rounded-xl p-1">
+        <span class="rivet top-1.5 left-1.5"></span>
+        <span class="rivet top-1.5 right-1.5"></span>
+        <span class="rivet bottom-1.5 left-1.5"></span>
+        <span class="rivet bottom-1.5 right-1.5"></span>
+        <div class="relative w-full rounded-lg overflow-hidden">
+          <canvas id="arena" class="w-full" style="height: 392px;"></canvas>
+          <!-- Subtle Top Map Banner -->
+          <div class="pointer-events-none absolute top-2 left-2 right-2 flex items-center justify-between gap-2 text-[11px]">
+            <span id="hintPill" class="px-2.5 py-0.5 rounded-md bg-[#121612]/84 border border-[#7c876f]/80 text-[#f3f6ee] font-bold truncate">在左侧蓝区部署小队，注意兵种克制！</span>
+            <span id="fpsUnitCap" class="font-mono font-bold px-2 py-0.5 rounded-md bg-[#121612]/84 border border-[#6c7559]/80 text-[#fee761] shrink-0 hidden sm:inline">0/260</span>
+          </div>
+          <!-- Sandbox Viral Preset Chips -->
+          <div id="sandboxPresets" class="hidden absolute bottom-2 left-2 right-2 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+            <button data-preset="ninja_vs_dragon" class="preset-btn btn-3d px-2.5 py-1 rounded-lg bg-[#1d221c]/92 border-[#fee761] text-[11px] font-black text-[#fee761] shadow-[0_2px_0_#0d110d]">36特种兵 vs 3武直</button>
+            <button data-preset="wall_siege" class="preset-btn btn-3d px-2.5 py-1 rounded-lg bg-[#1d221c]/92 border-[#73eff7] text-[11px] font-black text-[#73eff7] shadow-[0_2px_0_#0d110d]">装甲突破战</button>
+            <button data-preset="chaos" class="preset-btn btn-3d px-2.5 py-1 rounded-lg bg-[#1d221c]/92 border-[#ff85b3] text-[11px] font-black text-[#ff85b3] shadow-[0_2px_0_#0d110d]">百人现代会战</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactile Primary Action Row -->
+      <div class="grid grid-cols-12 gap-2 items-center">
+        <button id="battleBtn" class="btn-3d btn-gold col-span-5 py-2.5 rounded-xl font-black text-sm tracking-wide">
+          开始行动
+        </button>
+        <button id="speedBtn" class="btn-3d btn-wood col-span-2 py-2.5 rounded-xl text-xs font-black text-[#fee761]">1×</button>
+        <button id="adInkOrMeteorBtn" class="btn-3d btn-emerald col-span-5 py-2.5 rounded-xl font-black text-xs flex items-center justify-center gap-1">
+          <span class="ad-tag">AD</span>
+          <span>+150 军费</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Balanced 5×2 Pixel Tactical Card Dock -->
+    <footer class="relative z-20 px-2.5 pt-2 pb-3 border-t border-slate-400/15 bg-[#0e141b]/95 backdrop-blur-md space-y-1.5">
+      <div id="unitDock" class="grid grid-cols-5 gap-1.5"></div>
+      <div class="flex items-center justify-between gap-1.5 text-[11px] px-0.5 pt-0.5">
+        <span id="selectedUnitInfo" class="text-slate-300 font-bold truncate min-w-0 flex-1">突击兵 · 机动步战（消耗 6）</span>
+        <button id="armoryBtn" class="btn-3d btn-gold px-2 py-1 rounded-lg text-[11px] font-black flex items-center gap-0.5 shrink-0 whitespace-nowrap" title="兵种星级强化">
+          <span>🔧</span><span>强化</span>
+        </button>
+        <button id="adDragonBtn" class="btn-3d brass-pill px-2 py-1 rounded-lg text-[11px] font-black text-amber-300 flex items-center gap-1 shrink-0 whitespace-nowrap">
+          <span class="ad-tag">AD</span>
+          <span>武直</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Cinematic Splash / Intro Video Overlay (Canvas2D + High-Res Key Art + Synced Web Audio Score) -->
+    <div id="introOverlay" class="absolute inset-0 z-[80] bg-[#070b0f] overflow-hidden transition-opacity duration-500">
+      <canvas id="introCanvas" class="w-full h-full block"></canvas>
+      <div class="scanlines pointer-events-none absolute inset-0 opacity-35"></div>
+      <!-- Letterbox Bars -->
+      <div class="pointer-events-none absolute top-0 inset-x-0 h-11 bg-gradient-to-b from-black/95 to-black/70 border-b border-amber-400/20 flex items-center justify-between px-3 text-[10px] font-mono">
+        <div class="flex items-center gap-1.5 text-amber-300 font-bold tracking-widest">
+          <span class="rec-dot inline-block w-2 h-2 rounded-full bg-rose-500"></span>
+          <span>TAC-CAM · SECTOR 07</span>
+        </div>
+        <span id="introTimecode" class="text-sky-300/90 tabular-nums">00:00:00</span>
+      </div>
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-black via-black/90 to-transparent flex flex-col justify-end px-4 pb-3 gap-2">
+        <div id="introCaption" class="text-center text-xs font-black tracking-[0.2em] text-slate-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] min-h-[18px]"></div>
+        <div class="w-full h-1 rounded-full bg-white/15 overflow-hidden">
+          <div id="introProgress" class="h-full bg-gradient-to-r from-sky-400 via-amber-300 to-rose-400" style="width: 0%"></div>
+        </div>
+      </div>
+      <!-- Top Interactive Controls -->
+      <div class="absolute top-14 right-3 z-10 flex items-center gap-1.5">
+        <button id="introSoundBtn" class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-sky-400/45 text-[11px] font-bold text-sky-200 hover:bg-black/85 cursor-pointer transition">
+          🔇 开启配乐
+        </button>
+        <button id="introSkipBtn" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-amber-400/60 text-[11px] font-black text-amber-300 hover:bg-amber-400 hover:text-[#1c1102] cursor-pointer transition">
+          跳过 ▸
+        </button>
+      </div>
+    </div>
+
+    <!-- Start Welcome Modal (Premium Key-Art Poster Banner) -->
+    <div id="startModal" class="modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-3.5">
+      <div class="pop-in rpg-modal-card relative w-full max-w-[356px] rounded-2xl overflow-hidden text-center">
+        <span class="rivet top-2 left-2"></span>
+        <span class="rivet top-2 right-2"></span>
+        <span class="rivet bottom-2 left-2"></span>
+        <span class="rivet bottom-2 right-2"></span>
+
+        <!-- Key-Art Hero Poster -->
+        <div class="relative h-[226px] overflow-hidden border-b border-amber-400/35">
+          <img src="./assets/intro_battle.jpg" alt="笔尖战区主视觉" class="w-full h-full object-cover object-center scale-[1.03]" />
+          <div class="hero-shine pointer-events-none absolute inset-0"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0f141b] via-[#0f141b]/25 to-black/35"></div>
+          <!-- Replay Intro Button -->
+          <button id="replayIntroBtn" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/25 text-[10px] font-black text-amber-200 hover:border-amber-300 cursor-pointer transition">
+            🎬 重播开场
+          </button>
+          <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-amber-400 text-[#1c1102] text-[10px] font-black tracking-wider shadow">
+            v3.0 典藏版
+          </span>
+          <!-- Title Lockup Overlaid on Poster -->
+          <div class="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2 text-left">
+            <div>
+              <div class="text-[10px] font-mono font-bold tracking-[0.22em] text-sky-300">PEN WARZONE · 16-BIT</div>
+              <h2 class="text-[28px] leading-none font-black text-white tracking-wider drop-shadow-[0_3px_10px_rgba(0,0,0,0.95)] mt-0.5">笔尖战区</h2>
+            </div>
+            <div class="flex items-center gap-1.5 bg-black/55 backdrop-blur-sm border border-amber-400/35 rounded-xl px-2 py-1">
+              <img id="heroLeftImg" class="pixel-icon h-7 w-auto" alt="装甲车" />
+              <span class="text-[9px] font-black text-amber-300">VS</span>
+              <img id="heroRightImg" class="pixel-icon h-8 w-auto" style="transform: scaleX(-1);" alt="武直" />
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <div class="parchment-well rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed text-slate-200">
+            手绘部署现代特遣队，引爆公路<strong class="text-rose-300">红色油桶</strong>连锁殉爆，<br />在军械库强化 <strong class="text-amber-300">★5 武装</strong> 击溃敌方武直要塞！
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <div class="wood-panel rounded-lg py-2 px-1">
+              <div class="font-black text-rose-400">油桶殉爆</div>
+              <div class="text-slate-400 text-[10px] mt-0.5">连锁大爆炸</div>
+            </div>
+            <div class="wood-panel rounded-lg py-2 px-1">
+              <div class="font-black text-amber-300">军械强化</div>
+              <div class="text-slate-400 text-[10px] mt-0.5">★1→★5 养成</div>
+            </div>
+            <div class="wood-panel rounded-lg py-2 px-1">
+              <div class="font-black text-sky-300">好友挑战</div>
+              <div class="text-slate-400 text-[10px] mt-0.5">3×倍速激战</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+            <button id="startCampaignBtn" class="btn-3d btn-gold py-3 rounded-xl font-black text-sm tracking-wide">
+              开始战役
+            </button>
+            <button id="startSandboxBtn" class="btn-3d btn-blue py-3 rounded-xl font-black text-sm tracking-wide">
+              自由沙盒
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Battle Result Modal -->
+    <div id="resultModal" class="hidden modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-4">
+      <div class="pop-in rpg-modal-card relative w-full max-w-[328px] rounded-2xl p-5 text-center space-y-3.5">
+        <span class="rivet top-2 left-2"></span>
+        <span class="rivet top-2 right-2"></span>
+        <span class="rivet bottom-2 left-2"></span>
+        <span class="rivet bottom-2 right-2"></span>
+
+        <div id="resultEmoji" class="text-4xl leading-none">🏆</div>
+        <div id="resultStars" class="hidden text-2xl tracking-widest leading-none drop-shadow-[0_2px_0_#140d09]">★★★</div>
+        <h3 id="resultTitle" class="text-xl font-black text-[#fee761] tracking-wide">防线突破！</h3>
+        <div id="resultSub" class="parchment-well rounded-xl px-3 py-2 text-xs font-bold leading-relaxed">指挥官战术精准，敌方阵地全灭！</div>
+
+        <div id="resultStats" class="grid grid-cols-3 gap-1.5 text-xs">
+          <div class="wood-panel rounded-xl p-2">
+            <div class="text-[#a8b59f] font-bold text-[10px]">战役赏金</div>
+            <div id="resultCoins" class="text-base font-black font-mono text-[#fee761] mt-0.5">+60</div>
+          </div>
+          <div class="wood-panel rounded-xl p-2">
+            <div class="text-[#a8b59f] font-bold text-[10px]">战场存活</div>
+            <div id="resultAlive" class="text-base font-black font-mono text-[#73eff7] mt-0.5">12 人</div>
+          </div>
+          <div class="wood-panel rounded-xl p-2">
+            <div class="text-[#a8b59f] font-bold text-[10px]">本局 MVP</div>
+            <div id="resultMvp" class="text-xs font-black text-[#86efac] mt-1 leading-tight truncate">装甲车</div>
+          </div>
+        </div>
+
+        <button id="resultAdBtn" class="btn-3d btn-emerald w-full py-2.5 rounded-xl font-black text-sm">
+          看广告双倍领金币
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="resultReplayBtn" class="btn-3d btn-wood py-2.5 rounded-xl font-bold text-xs">重新部署</button>
+          <button id="resultNextBtn" class="btn-3d btn-gold py-2.5 rounded-xl font-black text-xs">下一战区 →</button>
+        </div>
+        <button id="resultChallengeBtn" class="btn-3d btn-blue w-full py-2 rounded-xl font-black text-xs">
+          📤 分享此阵挑战好友（+100金币）
+        </button>
+      </div>
+    </div>
+
+    <!-- Simulated Rewarded Video Modal -->
+    <div id="adModal" class="hidden modal-backdrop absolute inset-0 z-[60] flex items-center justify-center p-4">
+      <div class="pop-in rpg-modal-card w-full max-w-[304px] rounded-2xl p-4 text-center space-y-3">
+        <div class="flex items-center justify-between text-[11px] font-bold">
+          <span class="px-2 py-0.5 rounded bg-[#4ade80]/20 border border-[#4ade80]/45 text-[#86efac]">激励视频模拟</span>
+          <span id="adCountdown" class="font-mono text-[#fee761]">2s</span>
+        </div>
+        <div class="wood-panel h-28 rounded-xl flex flex-col items-center justify-center gap-1.5 px-3">
+          <div class="text-2xl">🪙</div>
+          <div id="adPlacementLabel" class="text-xs font-black text-[#fff3d1]">正在播放：呼叫武直</div>
+          <div class="text-[11px] text-[#a8b59f]">上线对接 tt / wx 激励视频 SDK</div>
+        </div>
+        <div class="w-full h-2.5 rounded-md bg-[#120d09] border border-[#4d3929] overflow-hidden">
+          <div id="adProgressBar" class="bar-gloss h-full bg-[#4ade80]"></div>
+        </div>
+        <div class="text-[11px] text-[#86efac] font-mono font-bold">预估本次 eCPM 收益：+¥0.08</div>
+      </div>
+    </div>
+
+    <!-- IAA Revenue Estimator Modal -->
+    <div id="adStatsModal" class="hidden modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-4">
+      <div class="pop-in rpg-modal-card w-full max-w-[330px] rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-[#fee761]">IAA 收益模拟器</h3>
+          <button id="closeAdStatsBtn" class="btn-3d btn-wood px-2.5 py-1 rounded-lg text-xs font-bold">关闭</button>
+        </div>
+        <div class="parchment-well rounded-xl p-2.5 text-xs font-bold leading-relaxed">
+          四大高转化广告位：<strong>呼叫武直、战术空袭、+150军费、双倍赏金</strong>（参考 eCPM ≈ ¥80，单次 ¥0.08）
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="wood-panel rounded-xl p-3">
+            <div class="text-[#a8b59f] font-bold">已触发广告</div>
+            <div id="statAdCount" class="text-xl font-black font-mono text-[#86efac] mt-0.5">0 次</div>
+          </div>
+          <div class="wood-panel rounded-xl p-3">
+            <div class="text-[#a8b59f] font-bold">模拟收入</div>
+            <div id="statAdRev" class="text-xl font-black font-mono text-[#fee761] mt-0.5">¥0.00</div>
+          </div>
+        </div>
+        <div class="wood-panel rounded-xl p-3 text-xs space-y-1 text-[#d4decb]">
+          <div class="font-black text-[#fee761] mb-1">1 万 DAU 日收参考</div>
+          <div>• 人均看 4 次激励视频 ≈ <span class="font-mono text-[#86efac] font-black">¥3,200 / 天</span></div>
+          <div>• 现代战争名场面切片自然流，极易跑正 ROI</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Async Friend Challenge Modal (Douyin Share Loop Prototype) -->
+    <div id="challengeModal" class="hidden modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-3">
+      <div class="pop-in rpg-modal-card relative w-full max-w-[348px] rounded-2xl p-4 space-y-3">
+        <span class="rivet top-2 left-2"></span>
+        <span class="rivet top-2 right-2"></span>
+        <span class="rivet bottom-2 left-2"></span>
+        <span class="rivet bottom-2 right-2"></span>
+
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-[#fee761] tracking-wide">⚔ 好友布阵挑战</h3>
+          <button id="closeChallengeBtn" class="btn-3d btn-wood w-7 h-7 rounded-lg text-xs font-black">×</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="wood-panel rounded-lg p-0.5 grid grid-cols-2 gap-1 text-xs">
+          <button id="tabSendChallenge" class="py-1.5 rounded-md font-black cursor-pointer transition bg-[#fee761] text-[#261606]">📤 发出挑战</button>
+          <button id="tabJoinChallenge" class="py-1.5 rounded-md font-black cursor-pointer transition text-[#d8c3a0]">🎯 接受挑战</button>
+        </div>
+
+        <!-- Panel 1: Send / Export Share Card -->
+        <div id="sendChallengePanel" class="space-y-2.5">
+          <!-- Simulated Douyin Share Card -->
+          <div class="rounded-xl border-2 border-[#6c7559] bg-gradient-to-br from-[#2b3526] to-[#1a2117] p-3 text-left space-y-1.5 shadow-inner">
+            <div class="flex items-center justify-between text-[10px] font-bold text-[#a8b59f]">
+              <span>抖音小游戏 · 笔尖战区</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#e43b44] text-white font-black">挑战书</span>
+            </div>
+            <div id="shareCardTitle" class="text-xs font-black text-[#fee761] leading-snug">我布好了价值 220 军费的现代防线，敢不敢来破？</div>
+            <div class="flex items-center gap-2 text-[11px] font-mono text-[#73eff7] font-bold">
+              <span id="shareCardCount">共 0 兵</span>
+              <span class="text-[#7d8a72]">·</span>
+              <span id="shareCardBudget">同等军费 220</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-bold text-[#d4decb] shrink-0" for="challengerNameInput">署 名</label>
+            <input id="challengerNameInput" type="text" maxlength="8" value="指挥官"
+              class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0f130f] border border-[#6c7559] text-xs font-bold text-[#f4f7ef] outline-none focus:border-[#fee761]" />
+          </div>
+
+          <textarea id="challengeCodeOut" readonly rows="2"
+            class="w-full px-2.5 py-1.5 rounded-lg bg-[#0f130f] border border-[#4a5443] text-[10px] font-mono text-[#86efac] resize-none outline-none"
+            placeholder="请先在战场上部署蓝方部队再生成挑战码"></textarea>
+
+          <button id="copyChallengeBtn" class="btn-3d btn-emerald w-full py-2.5 rounded-xl font-black text-xs">
+            📋 复制挑战码（模拟抖音分享 +100金币）
+          </button>
+          <div class="text-[10px] text-[#a8b59f] text-center leading-relaxed">
+            零服务器成本：上线抖音只需把挑战码塞进 <span class="font-mono text-[#73eff7]">tt.shareAppMessage</span> 参数
+          </div>
+        </div>
+
+        <!-- Panel 2: Join / Import Friend Code -->
+        <div id="joinChallengePanel" class="hidden space-y-2.5">
+          <div class="text-[11px] font-bold text-[#d4decb]">快捷试玩好友演示阵型（点击立即破阵）：</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="demoArmorBtn" class="btn-3d btn-wood py-2 px-2 rounded-xl text-[11px] font-black text-[#fee761]">🔥 破甲重装阵</button>
+            <button id="demoSniperBtn" class="btn-3d btn-wood py-2 px-2 rounded-xl text-[11px] font-black text-[#73eff7]">🎯 狙击火网阵</button>
+          </div>
+
+          <textarea id="challengeCodeIn" rows="3"
+            class="w-full px-2.5 py-2 rounded-lg bg-[#0f130f] border border-[#6c7559] text-[10px] font-mono text-[#f4f7ef] resize-none outline-none focus:border-[#fee761]"
+            placeholder="在此粘贴好友发来的 BZ-... 挑战码"></textarea>
+
+          <button id="loadChallengeBtn" class="btn-3d btn-gold w-full py-2.5 rounded-xl font-black text-xs">
+            🚀 加载好友阵型，同等军费开战！
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Armory Unit Upgrade Shop Modal (v2.0 Meta Progression) -->
+    <div id="armoryModal" class="hidden modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-3">
+      <div class="pop-in rpg-modal-card relative w-full max-w-[356px] max-h-[680px] flex flex-col rounded-2xl p-4 space-y-2.5">
+        <span class="rivet top-2 left-2"></span>
+        <span class="rivet top-2 right-2"></span>
+        <span class="rivet bottom-2 left-2"></span>
+        <span class="rivet bottom-2 right-2"></span>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-black text-[#fee761] tracking-wide">🔧 军械强化库</h3>
+            <div class="text-[10px] text-[#a8b59f] font-bold">仅强化蓝方出战部队 · 最高 ★5</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="armoryCoins" class="px-2 py-1 rounded-lg bg-[#0f130f] border border-[#7f744c] font-mono text-xs font-black text-[#fee761]">¥500</span>
+            <button id="closeArmoryBtn" class="btn-3d btn-wood w-7 h-7 rounded-lg text-xs font-black">×</button>
+          </div>
+        </div>
+
+        <div id="armoryList" class="overflow-y-auto space-y-1.5 pr-0.5 max-h-[420px]"></div>
+
+        <button id="armoryAdCoinBtn" class="btn-3d btn-emerald w-full py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shrink-0">
+          <span class="ad-tag">AD</span>
+          <span>看广告免费领 +200 金币</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="pointer-events-none hidden absolute top-16 left-1/2 -translate-x-1/2 z-[70] px-3.5 py-1.5 rounded-lg bg-[#1c130d]/95 border-2 border-[#fee761] text-xs font-black text-[#fee761] shadow-[0_4px_0_#0f0a07] whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('arena');
+      const ctx = canvas.getContext('2d');
+
+      const MAX_UNITS = 260;
+      const STORAGE_KEY = 'sketch_legion_v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+      const MAX_UPGRADE = 4; // 0 = ★1, 4 = ★5
+      let coins = typeof saved.coins === 'number' ? saved.coins : 500;
+      let adWatchCount = saved.adWatchCount || 0;
+      let v2StarterBonus = !!saved.v2StarterBonus;
+      let upgrades = (saved.upgrades && typeof saved.upgrades === 'object') ? saved.upgrades : {};
+      let stageStars = (saved.stageStars && typeof saved.stageStars === 'object') ? saved.stageStars : {};
+      let barrels = [];
+      let blueprintBarrels = [];
+      let killCounts = {};
+      let barrelKills = 0;
+      let initialBlueCount = 0;
+      if (!v2StarterBonus) {
+        coins = Math.max(coins, 500);
+        v2StarterBonus = true;
+      }
+      let muted = false;
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ coins, adWatchCount, v2StarterBonus, upgrades, stageStars })); } catch {}
+      }
+      persist();
+      function getUpgradeLv(typeId) { return Math.min(MAX_UPGRADE, Math.max(0, Number(upgrades[typeId] || 0))); }
+      function getUpgradeCost(typeId) {
+        const lv = getUpgradeLv(typeId);
+        if (lv >= MAX_UPGRADE) return null;
+        const table = typeId === 'dragon' ? [150, 280, 450, 680] : [80, 160, 280, 420];
+        return table[lv];
+      }
+      function getUpgradedStats(spec, lv) {
+        if (!lv) return { hp: spec.hp, dmg: spec.dmg, atkCd: spec.atkCd };
+        return {
+          hp: Math.round(spec.hp * (1 + lv * 0.14)),
+          dmg: Math.round(spec.dmg * (1 + lv * 0.12)),
+          atkCd: Number((spec.atkCd * Math.pow(0.95, lv)).toFixed(2))
+        };
+      }
+
+      // Modern Warfare Unit Specs (sustained ~35-65s tactical firefights!)
+      const UNIT_TYPES = [
+        { id: 'soldier',  name: '突击兵', desc: '机动步战', cost: 6,  hp: 310,  dmg: 11, range: 26,  speed: 40, atkCd: 0.78, r: 7,   brushGap: 16, kind: 'melee',  adLocked: false },
+        { id: 'archer',   name: '机枪手', desc: '火力压制', cost: 11, hp: 175,  dmg: 11, range: 165, speed: 30, atkCd: 1.05, r: 6.5, brushGap: 19, kind: 'ranged', adLocked: false },
+        { id: 'cavalry',  name: '装甲车', desc: '高速破阵', cost: 22, hp: 520,  dmg: 19, range: 24,  speed: 68, atkCd: 0.92, r: 9.5, brushGap: 24, kind: 'cavalry',adLocked: false },
+        { id: 'flamer',   name: '喷火兵', desc: '清碉堡手', cost: 20, hp: 330,  dmg: 13, range: 78,  speed: 34, atkCd: 0.64, r: 8,   brushGap: 22, kind: 'flamer', adLocked: false },
+        { id: 'sniper',   name: '狙击手', desc: '激光点杀', cost: 26, hp: 145,  dmg: 38, range: 295, speed: 25, atkCd: 2.05, r: 7,   brushGap: 23, kind: 'sniper', adLocked: false },
+        { id: 'bomber',   name: '迫击炮', desc: '爆破掩体', cost: 28, hp: 220,  dmg: 36, range: 178, speed: 28, atkCd: 2.20, r: 8,   brushGap: 24, kind: 'bomber', adLocked: false },
+        { id: 'ninja',    name: '特种兵', desc: '夜视绕后', cost: 24, hp: 260,  dmg: 20, range: 22,  speed: 78, atkCd: 0.60, r: 6.5, brushGap: 19, kind: 'ninja',  adLocked: false },
+        { id: 'wall',     name: '沙袋',   desc: '掩体抗线', cost: 5,  hp: 1050, dmg: 0,  range: 0,   speed: 0,  atkCd: 99,   r: 10,  brushGap: 17, kind: 'wall',   adLocked: false },
+        { id: 'dragon',   name: '武直',   desc: '重炮空霸', cost: 85, hp: 2850, dmg: 29, range: 175, speed: 36, atkCd: 1.18, r: 19,  brushGap: 44, kind: 'dragon', adLocked: true },
+        { id: 'eraser_ph',name: '更多',   desc: '敬请期待', cost: 0,  hidden: true }
+      ].filter(u => !u.hidden);
+
+      // ===== 16-bit Handcrafted Modern Warfare Pixel Art Sprite Engine =====
+      const PIXEL_MATRICES = {
+        melee: [ // Assault Trooper with tactical helmet & carbine
+          [
+            "....OOOO....",
+            "...OTTTTO...",
+            "...OLLLLO...",
+            "...OSSESO...",
+            "...OOBBBO...",
+            "..OOTTTTOGG.",
+            "..OTTTTTGGGM",
+            "...ODDDDO...",
+            "...OB..BO...",
+            "...O....O..."
+          ],
+          [
+            "....OOOO....",
+            "...OTTTTO...",
+            "...OLLLLO...",
+            "...OSSESO...",
+            "...OOBBBO...",
+            "..OOTTTTOGG.",
+            "..OTTTTTGGGM",
+            "...ODDDDO...",
+            "..OB....BO..",
+            "..O......O.."
+          ]
+        ],
+        ranged: [ // Heavy MG / Suppression Rifleman
+          [
+            "....OOOO....",
+            "...OTTTTO...",
+            "...OSSESO...",
+            "...OSWSSO...",
+            "...ODTTTO...",
+            "..OOTTTTGGYY",
+            "..ODGGGGGGGM",
+            "...ODDDDO...",
+            "...OB..BO...",
+            "...O....O..."
+          ],
+          [
+            "....OOOO....",
+            "...OTTTTO...",
+            "...OSSESO...",
+            "...OSWSSO...",
+            "...ODTTTO...",
+            "..OOTTTTGGFO",
+            "..ODGGGGGGYM",
+            "...ODDDDO...",
+            "..OB....BO..",
+            "..O......O.."
+          ]
+        ],
+        cavalry: [ // Armored APC / Humvee with turret & wheels
+          [
+            "......OOMMOO....",
+            "....OOTTTTOGGO..",
+            "...OLLTTTTTGGGM.",
+            "..OOTTTTTTTTOOO.",
+            ".OODDDDDDDDDDDDO",
+            ".OTTTTTYYYTTTTTO",
+            ".OOGGOOOOOOGGOO.",
+            ".OGMMGO..OGMMGO.",
+            "..OOOO....OOOO..",
+            "................"
+          ],
+          [
+            "......OOMMOO....",
+            "....OOTTTTOGGO..",
+            "...OLLTTTTTGGGM.",
+            "..OOTTTTTTTTOOO.",
+            ".OODDDDDDDDDDDDO",
+            ".OTTTTTFFFTTTTTO",
+            ".OOGGOOOOOOGGOO.",
+            ".OGEMGO..OGEMGO.",
+            "..OOOO....OOOO..",
+            "................"
+          ]
+        ],
+        flamer: [ // Hazmat Pyro Trooper
+          [
+            "....OGGGO...",
+            "...OGFFGGO..",
+            "...OGEYGGO..",
+            ".OFOOOTTT...",
+            ".OYODTTTTGG.",
+            ".OFOODTTGGFO",
+            ".OFO.ODDDGG.",
+            ".....OBBO...",
+            "....O...O...",
+            "............"
+          ],
+          [
+            "....OGGGO...",
+            "...OGFFGGO..",
+            "...OGEYGGO..",
+            ".OFOOOTTT...",
+            ".OYODTTTTGG.",
+            ".OFOODTTGGYO",
+            ".OFO.ODDDGG.",
+            ".....O..O...",
+            "...O....O...",
+            "............"
+          ]
+        ],
+        sniper: [ // Ghillie Recon Sniper
+          [
+            "...ODDDDO...",
+            "..ODTTTTO...",
+            "...OSSESO...",
+            "...OSWSSO...",
+            "...OTTTTO...",
+            "...ODTTTOGG.",
+            ".OOGGGGGGGGM",
+            "...ODDDDO...",
+            "....O..O....",
+            "...O....O..."
+          ],
+          [
+            "...ODDDDO...",
+            "..ODTTTTO...",
+            "...OSSESO...",
+            "...OSWSSO...",
+            "...OTTTTO...",
+            "...ODTTTOGG.",
+            ".OOGGGGGGGGM",
+            "...ODDDDO...",
+            "...O...O....",
+            "....O..O...."
+          ]
+        ],
+        bomber: [ // Mortar / RPG Grenadier
+          [
+            "........OFY.",
+            ".......OEEO.",
+            "...OTTOOOOO.",
+            "..ODTTTTO...",
+            "..OSSESO....",
+            ".OKOTTTTGG..",
+            ".OKODDDDGG..",
+            "..O.OBBO....",
+            "....O..O....",
+            "............"
+          ],
+          [
+            "........OYF.",
+            ".......OEEO.",
+            "...OTTOOOOO.",
+            "..ODTTTTO...",
+            "..OSSESO....",
+            ".OKOTTTTGG..",
+            ".OKODDDDGG..",
+            "..O.O..O....",
+            "...O....O...",
+            "............"
+          ]
+        ],
+        ninja: [ // Spec-Ops with glowing Night-Vision Goggles
+          [
+            "...OBBBBO...",
+            "..OOBBBBOO..",
+            "..OBLBBBLO..",
+            "..OBBBBBBO..",
+            "...OBBBBO...",
+            "..OOTTTTOGG.",
+            "..O.OBBBOGGM",
+            "....OBBO....",
+            "...O...O....",
+            "............"
+          ],
+          [
+            "...OBBBBO...",
+            "..OOBBBBOO..",
+            "..OBLBBBLO..",
+            "..OBBBBBBO..",
+            "...OBBBBO...",
+            "..OOTTTTOMM.",
+            "...OBBBBO...",
+            "....O..O....",
+            "..O.....O...",
+            "............"
+          ]
+        ],
+        wall: [ // Fortified Sandbag Bunker
+          [
+            "OOKKKO.OOKKKO.",
+            "ONNNNNOONNNNNO",
+            "OOOOOOOOOOOOOO",
+            "ONNNNNNONNNNNO",
+            "OKNNNNOKNNNNKO",
+            "OOOOOOOOOOOOOO",
+            "ODDDDDDDDDDDDO",
+            "OTTTTTTTTTTTTO",
+            "OOOOOOOOOOOOOO",
+            "ONNNNNONNNNNNO",
+            "OKKKKKOKKKKKKO",
+            "OOOOOOOOOOOOOO"
+          ],
+          [
+            "OOKKKO.OOKKKO.",
+            "ONNNNNOONNNNNO",
+            "OOOOOOOOOOOOOO",
+            "ONNNNNNONNNNNO",
+            "OKNNNNOKNNNNKO",
+            "OOOOOOOOOOOOOO",
+            "ODDDDDDDDDDDDO",
+            "OTTTTTTTTTTTTO",
+            "OOOOOOOOOOOOOO",
+            "ONNNNNONNNNNNO",
+            "OKKKKKOKKKKKKO",
+            "OOOOOOOOOOOOOO"
+          ]
+        ],
+        dragon: [ // Attack Helicopter / Apache Gunship (spinning rotor frames!)
+          [
+            ".MMMMMMMMMMMMMMMMMM.",
+            "..........OO........",
+            ".OO......OLLO.......",
+            ".OTOO...OOTTTTOOO...",
+            ".OTOOOOOTTTTTLLWWO..",
+            "..OOTTTTTTTTTTTTWW..",
+            "....ODDDDDDDDDDDDO..",
+            ".....OO.OYYYYOO.O...",
+            ".......OOGGGGGGO....",
+            "......O..O...O..O..."
+          ],
+          [
+            ".....MMMMMMMMMM.....",
+            "..........OO........",
+            ".OO......OLLO.......",
+            ".OTOO...OOTTTTOOO...",
+            ".OTOOOOOTTTTTLLWWO..",
+            "..OOTTTTTTTTTTTTWW..",
+            "....ODDDDDDDDDDDDO..",
+            ".....OO.OFFFFOO.O...",
+            ".......OOGGGGGGO....",
+            "......O..O...O..O..."
+          ]
+        ],
+        ghost: [
+          [
+            "..OOOO..",
+            ".OWWWWO.",
+            "OWEWWEWO",
+            "OWWWWWWO",
+            "OWWWWWWO",
+            "OWW.OW.O",
+            ".O...O.."
+          ]
+        ]
+      };
+
+      const SPRITE_CACHE = {};
+      function getPaletteMap(team, hit) {
+        if (hit) {
+          return { O: '#ffffff', T: '#ffffff', L: '#ffffff', D: '#e2e8f0', S: '#ffffff', M: '#ffffff', G: '#ffffff', Y: '#ffffff', F: '#ffffff', W: '#ffffff', B: '#ffffff', N: '#ffffff', K: '#ffffff', C: '#ffffff', E: '#cbd5e1' };
+        }
+        const isBlue = team === 'blue';
+        return {
+          O: '#181425',
+          T: isBlue ? '#2d7ff9' : '#e43b44',
+          L: isBlue ? '#73eff7' : '#ff85b3',
+          D: isBlue ? '#1c449f' : '#9e2835',
+          S: '#ffcd94',
+          M: '#e2e8f0',
+          G: '#64748b',
+          Y: '#fee761',
+          F: '#fe8f32',
+          W: '#ffffff',
+          B: '#262b44',
+          N: '#a25f36',
+          K: '#5a3420',
+          C: '#94b0c2',
+          E: '#0f0f1b'
+        };
+      }
+
+      function getPixelSprite(kind, team, frame = 0, hit = false) {
+        const mats = PIXEL_MATRICES[kind] || PIXEL_MATRICES.melee;
+        const f = frame % mats.length;
+        const key = `${kind}_${team}_${f}_${hit ? 1 : 0}`;
+        if (SPRITE_CACHE[key]) return SPRITE_CACHE[key];
+        const mat = mats[f];
+        const h = mat.length;
+        const w = mat[0].length;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const cx = c.getContext('2d');
+        const pal = getPaletteMap(team, hit);
+        for (let y = 0; y < h; y++) {
+          const row = mat[y];
+          for (let x = 0; x < w; x++) {
+            const ch = row[x];
+            if (ch !== '.' && ch !== ' ' && pal[ch]) {
+              cx.fillStyle = pal[ch];
+              cx.fillRect(x, y, 1, 1);
+            }
+          }
+        }
+        SPRITE_CACHE[key] = c;
+        return c;
+      }
+
+      const THUMB_CACHE = {};
+      function getPixelThumbUrl(kind) {
+        if (THUMB_CACHE[kind]) return THUMB_CACHE[kind];
+        const spr = getPixelSprite(kind, 'blue', 0, false);
+        THUMB_CACHE[kind] = spr.toDataURL();
+        return THUMB_CACHE[kind];
+      }
+
+      function unitIconSvg(id) {
+        const kind = (UNIT_TYPES.find(u => u.id === id) || {}).kind || 'melee';
+        return `<img src="${getPixelThumbUrl(kind)}" class="pixel-icon h-6 w-auto max-w-[34px]" alt="${id}" />`;
+      }
+
+      // State
+      let width = 480;
+      let height = 410;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let mode = 'campaign'; // 'campaign' | 'sandbox'
+      let phase = 'prep'; // 'prep' | 'battle' | 'ended'
+      let currentLevel = 1;
+      let inkBudget = 120;
+      let paintTeam = 'blue'; // 'blue' | 'red'
+      let erasing = false;
+      let selectedTypeId = 'soldier';
+      let battleSpeed = 1;
+      let dragonUnlockedThisRound = false;
+      let screenShake = 0;
+      let uid = 1;
+
+      let units = [];
+      let blueprint = []; // saved prep formation for instant replay!
+      let projectiles = [];
+      let particles = [];
+      let decals = []; // scorch marks & ink splatters
+      let floatingTexts = [];
+      let ghosts = []; // cute pixel ghost souls rising on KO!
+      let battleElapsed = 0;
+      let waveSpawned = false;
+      let initialRedCount = 0;
+      let simTime = 0;
+      let lastFrame = 0;
+      let pointerDown = false;
+      let lastPaintX = -999;
+      let lastPaintY = -999;
+      let audioCtx = null;
+
+      // DOM
+      const stageTagEl = document.getElementById('stageTag');
+      const inkDisplayEl = document.getElementById('inkDisplay');
+      const coinDisplayEl = document.getElementById('coinDisplay');
+      const blueCountEl = document.getElementById('blueCount');
+      const redCountEl = document.getElementById('redCount');
+      const blueBarEl = document.getElementById('blueBar');
+      const redBarEl = document.getElementById('redBar');
+      const timerDisplayEl = document.getElementById('timerDisplay');
+      const hintPillEl = document.getElementById('hintPill');
+      const fpsUnitCapEl = document.getElementById('fpsUnitCap');
+      const levelPillsEl = document.getElementById('levelPills');
+      const sandboxPresetsEl = document.getElementById('sandboxPresets');
+      const battleBtn = document.getElementById('battleBtn');
+      const speedBtn = document.getElementById('speedBtn');
+      const adInkOrMeteorBtn = document.getElementById('adInkOrMeteorBtn');
+      const paintBlueBtn = document.getElementById('paintBlueBtn');
+      const paintRedBtn = document.getElementById('paintRedBtn');
+      const unitDockEl = document.getElementById('unitDock');
+      const selectedUnitInfoEl = document.getElementById('selectedUnitInfo');
+      const toastEl = document.getElementById('toast');
+
+      const startModal = document.getElementById('startModal');
+      const resultModal = document.getElementById('resultModal');
+      const adModal = document.getElementById('adModal');
+      const adStatsModal = document.getElementById('adStatsModal');
+
+      // ===== Warm 16-Bit Retro Web Audio Synth (Master Bus + Compressor + Musical SFX) =====
+      let masterBus = null;
+      let paintStep = 0;
+      let lastPaintNoteAt = 0;
+      const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+          const comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.value = -14;
+          comp.knee.value = 14;
+          comp.ratio.value = 6;
+          comp.attack.value = 0.002;
+          comp.release.value = 0.12;
+          const warmFilter = audioCtx.createBiquadFilter();
+          warmFilter.type = 'lowpass';
+          warmFilter.frequency.value = 6200;
+          warmFilter.Q.value = 0.65;
+          masterBus = audioCtx.createGain();
+          masterBus.gain.value = 0.62;
+          masterBus.connect(warmFilter).connect(comp).connect(audioCtx.destination);
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      }
+
+      // Soft-attack filtered tone (zero harsh clicks or raw buzzer!)
+      function playNote(freq, dur = 0.12, type = 'triangle', vol = 0.12, slideTo = null, filterHz = 2800, delay = 0) {
+        if (muted || !audioCtx || !masterBus) return;
+        const t0 = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const filt = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(filterHz, t0);
+        const atk = Math.min(0.012, dur * 0.2);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(vol, t0 + atk);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(filt).connect(g).connect(masterBus);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+
+      let noiseBufCache = null;
+      function playNoise(dur = 0.16, freqStart = 900, freqEnd = 220, vol = 0.1, filterType = 'lowpass', q = 1.0, delay = 0) {
+        if (muted || !audioCtx || !masterBus) return;
+        if (!noiseBufCache) {
+          const len = audioCtx.sampleRate;
+          noiseBufCache = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const d = noiseBufCache.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        }
+        const t0 = audioCtx.currentTime + delay;
+        const src = audioCtx.createBufferSource();
+        src.buffer = noiseBufCache;
+        const f = audioCtx.createBiquadFilter();
+        f.type = filterType;
+        f.Q.value = q;
+        f.frequency.setValueAtTime(Math.max(40, freqStart), t0);
+        if (freqEnd !== freqStart) f.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t0 + dur);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(vol, t0 + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(f).connect(g).connect(masterBus);
+        src.start(t0, Math.random() * 0.4, dur + 0.02);
+      }
+
+      const throttle = {};
+      function allowSfx(key, gapMs) {
+        const t = performance.now();
+        if (throttle[key] && t - throttle[key] < gapMs) return false;
+        throttle[key] = t;
+        return true;
+      }
+
+      const sfx = {
+        // Tactical gear click / magazine seat when deploying units
+        paint() {
+          if (!allowSfx('paint', 35)) return;
+          playNoise(0.022, 3400, 1400, 0.08, 'bandpass', 2.4);
+          playNote(180 + Math.random() * 28, 0.035, 'triangle', 0.06, 95, 1600);
+        },
+        // Tactical radio squelch + crisp command confirmation chirp
+        horn() {
+          playNoise(0.055, 2200, 1800, 0.055, 'bandpass', 1.6, 0);
+          playNote(1040, 0.075, 'triangle', 0.08, null, 2800, 0.02);
+          playNote(1320, 0.11, 'triangle', 0.09, null, 3200, 0.11);
+          playNoise(0.045, 2000, 1200, 0.045, 'bandpass', 1.8, 0.24);
+          // Low distant military drum thump
+          playNote(92, 0.22, 'sine', 0.18, 42, 360, 0.06);
+        },
+        // Close-quarters carbine / rifle shot (crisp crack + breech punch + bolt tick)
+        hit() {
+          if (!allowSfx('hit', 75)) return;
+          const p = 0.92 + Math.random() * 0.16;
+          // Supersonic muzzle crack
+          playNoise(0.048, 4200 * p, 900, 0.14, 'highpass', 0.7);
+          playNoise(0.075, 1850 * p, 420, 0.12, 'bandpass', 1.1);
+          // Breech / body thump
+          playNote(175 * p, 0.055, 'triangle', 0.11, 52, 900);
+          // Subtle metallic bolt click
+          playNote(2600 * p, 0.018, 'square', 0.014, 1400, 3200, 0.026);
+        },
+        // Heavy Machine Gun rapid 2-round burst (deep bark + crisp crack)
+        arrow() {
+          if (!allowSfx('arrow', 95)) return;
+          for (let i = 0; i < 2; i++) {
+            const dl = i * 0.068;
+            const p = 0.9 + Math.random() * 0.18;
+            playNoise(0.052, 3600 * p, 700, 0.12, 'bandpass', 0.95, dl);
+            playNoise(0.032, 5200 * p, 2200, 0.075, 'highpass', 0.6, dl);
+            playNote(132 * p, 0.048, 'triangle', 0.11, 44, 680, dl);
+          }
+        },
+        // High-powered bolt-action sniper crack + deep chamber boom + canyon echo tail
+        sniper() {
+          if (!allowSfx('sniper', 140)) return;
+          const p = 0.95 + Math.random() * 0.1;
+          // Supersonic whip crack
+          playNoise(0.07, 5600 * p, 850, 0.24, 'bandpass', 0.85, 0);
+          playNoise(0.045, 6200, 2600, 0.14, 'highpass', 0.5, 0);
+          // Deep rifle barrel boom
+          playNote(195 * p, 0.16, 'triangle', 0.2, 42, 720, 0);
+          playNote(98 * p, 0.22, 'sine', 0.16, 34, 320, 0);
+          // Distant desert canyon echo tail
+          playNoise(0.28, 1200, 280, 0.085, 'lowpass', 0.9, 0.08);
+          playNoise(0.22, 900, 220, 0.05, 'lowpass', 0.8, 0.24);
+        },
+        // Pressurized flamethrower gas-torch burst
+        flamer() {
+          if (!allowSfx('flamer', 180)) return;
+          playNoise(0.24, 950, 2400, 0.1, 'bandpass', 1.2, 0);
+          playNoise(0.18, 480, 180, 0.06, 'lowpass', 0.9, 0.05);
+        },
+        // Classic hollow mortar tube "THOOMP"
+        mortarLaunch() {
+          if (!allowSfx('mortar', 170)) return;
+          playNote(155, 0.16, 'sine', 0.16, 48, 420, 0);
+          playNoise(0.11, 560, 160, 0.11, 'bandpass', 1.3, 0);
+        },
+        // Realistic artillery / mortar impact explosion (sub thump + debris crackle + rumble)
+        boom() {
+          if (!allowSfx('boom', 110)) return;
+          // Sharp shockwave crack
+          playNoise(0.06, 3400, 650, 0.2, 'bandpass', 0.8, 0);
+          // Sub-bass chest punch
+          playNote(118, 0.34, 'sine', 0.26, 28, 360, 0);
+          playNote(68, 0.38, 'triangle', 0.15, 22, 240, 0);
+          // Thick explosive rumble + falling grit
+          playNoise(0.46, 780, 95, 0.22, 'lowpass', 0.7, 0.02);
+          playNoise(0.22, 2200, 500, 0.06, 'highpass', 1.1, 0.07);
+        },
+        // Gunship 30mm autocannon + brief rotor chop
+        dragon() {
+          if (!allowSfx('dragon', 210)) return;
+          for (let i = 0; i < 3; i++) {
+            const dl = i * 0.062;
+            playNoise(0.048, 2200, 460, 0.13, 'bandpass', 1.0, dl);
+            playNote(105, 0.06, 'triangle', 0.13, 38, 480, dl);
+          }
+          // Subtle rotor blade whoosh
+          playNoise(0.12, 260, 110, 0.08, 'lowpass', 1.2, 0.02);
+          playNoise(0.12, 240, 100, 0.065, 'lowpass', 1.2, 0.12);
+        },
+        // Subtle metallic helmet ping / casualty radio tick
+        ko() {
+          if (!allowSfx('ko', 150)) return;
+          playNoise(0.03, 1800, 800, 0.04, 'bandpass', 2.2);
+          playNote(320 + Math.random() * 60, 0.055, 'triangle', 0.035, 190, 1400);
+        },
+        // Crisp tactical credit chime
+        coin() {
+          playNote(987.77, 0.09, 'triangle', 0.11, null, 3600, 0);
+          playNote(1318.51, 0.19, 'triangle', 0.12, null, 3800, 0.07);
+        },
+        // Triumphant military victory fanfare
+        win() {
+          const seq = [
+            [523.25, 0.12, 0.0],
+            [659.25, 0.12, 0.1],
+            [783.99, 0.12, 0.2],
+            [1046.5, 0.42, 0.31],
+          ];
+          seq.forEach(([f, d, dl]) => {
+            playNote(f, d, 'triangle', 0.14, null, 2800, dl);
+            playNote(f / 2, d, 'sine', 0.08, null, 1200, dl);
+          });
+          playNote(659.25, 0.45, 'triangle', 0.09, null, 2200, 0.31);
+          playNote(783.99, 0.45, 'triangle', 0.09, null, 2200, 0.31);
+        },
+        // Somber mission-failed motif
+        lose() {
+          [[392, 0.2, 0], [349.23, 0.2, 0.16], [311.13, 0.24, 0.32], [261.63, 0.42, 0.5]].forEach(([f, d, dl]) => {
+            playNote(f, d, 'triangle', 0.12, f * 0.97, 1100, dl);
+          });
+        }
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 1900);
+      }
+
+      function getType(id) { return UNIT_TYPES.find(t => t.id === id) || UNIT_TYPES[0]; }
+
+      function makeUnit(typeId, team, x, y, locked = false) {
+        const spec = getType(typeId);
+        return {
+          uid: uid++,
+          typeId,
+          team,
+          x, y,
+          vx: 0, vy: 0,
+          hp: spec.hp,
+          maxHp: spec.hp,
+          dmg: spec.dmg,
+          range: spec.range,
+          speed: spec.speed,
+          atkCd: spec.atkCd,
+          cd: Math.random() * 0.25,
+          r: spec.r,
+          kind: spec.kind,
+          hitFlash: 0,
+          atkAnim: 0,
+          spawnPop: 0,
+          movePhase: Math.random() * Math.PI * 2,
+          dustCd: 0,
+          targetX: null,
+          targetY: null,
+          facing: team === 'blue' ? 1 : -1,
+          bobSeed: Math.random() * Math.PI * 2,
+          dashUsed: false,
+          locked // campaign enemy units cannot be erased
+        };
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      // 5 Progressive Modern Warfare Operations (friendly start → hardcore finale!)
+      const LEVELS = [
+        {
+          id: 1, name: '哨站清剿', ink: 220, reward: 120, hint: '热身战！军费充足，铺开突击兵+机枪手体验爽快推进',
+          build(w, h) {
+            const list = [];
+            for (let i = 0; i < 2; i++) list.push(makeUnit('wall', 'red', w * 0.65, h * 0.34 + i * 110, true));
+            for (let i = 0; i < 6; i++) list.push(makeUnit('soldier', 'red', w * 0.72 + (i % 2) * 16, h * 0.2 + i * 44, true));
+            for (let i = 0; i < 2; i++) list.push(makeUnit('archer', 'red', w * 0.85, h * 0.32 + i * 120, true));
+            return list;
+          },
+          reinforce(w, h) {
+            return [
+              makeUnit('soldier', 'red', w * 0.92, h * 0.38, false),
+              makeUnit('soldier', 'red', w * 0.92, h * 0.62, false)
+            ];
+          }
+        },
+        {
+          id: 2, name: '公路伏击', ink: 260, reward: 160, hint: '进阶！敌方增派装甲车与机枪线，记得搭配沙袋或迫击炮',
+          build(w, h) {
+            const list = [];
+            for (let i = 0; i < 3; i++) list.push(makeUnit('wall', 'red', w * 0.63, h * 0.24 + i * 92, true));
+            for (let i = 0; i < 7; i++) list.push(makeUnit('soldier', 'red', w * 0.71 + (i % 2) * 18, h * 0.16 + i * 40, true));
+            for (let i = 0; i < 4; i++) list.push(makeUnit('archer', 'red', w * 0.86, h * 0.2 + i * 68, true));
+            list.push(makeUnit('cavalry', 'red', w * 0.58, h * 0.5, true));
+            return list;
+          },
+          reinforce(w, h) {
+            const list = [];
+            for (let i = 0; i < 2; i++) list.push(makeUnit('soldier', 'red', w * 0.92, h * 0.3 + i * 130, false));
+            list.push(makeUnit('cavalry', 'red', w * 0.92, h * 0.5, false));
+            return list;
+          }
+        },
+        {
+          id: 3, name: '交叉火力', ink: 310, reward: 220, hint: '中难！狙击手+喷火兵+沙袋防线，特种兵绕后或迫击炮破阵',
+          build(w, h) {
+            const list = [];
+            for (let i = 0; i < 4; i++) list.push(makeUnit('wall', 'red', w * 0.61, h * 0.18 + i * 74, true));
+            for (let i = 0; i < 6; i++) list.push(makeUnit('soldier', 'red', w * 0.57, h * 0.17 + i * 48, true));
+            for (let i = 0; i < 5; i++) list.push(makeUnit('archer', 'red', w * 0.76, h * 0.17 + i * 58, true));
+            for (let i = 0; i < 2; i++) list.push(makeUnit('flamer', 'red', w * 0.68, h * 0.3 + i * 130, true));
+            for (let i = 0; i < 2; i++) list.push(makeUnit('sniper', 'red', w * 0.89, h * 0.28 + i * 145, true));
+            return list;
+          },
+          reinforce(w, h) {
+            const list = [];
+            for (let i = 0; i < 3; i++) list.push(makeUnit('cavalry', 'red', w * 0.93, h * 0.22 + i * 98, false));
+            return list;
+          }
+        },
+        {
+          id: 4, name: '空域封锁', ink: 380, reward: 300, hint: '高难 Boss！敌方武直压阵，半血增援装甲喷火连',
+          build(w, h) {
+            const list = [];
+            list.push(makeUnit('dragon', 'red', w * 0.79, h * 0.5, true));
+            for (let i = 0; i < 4; i++) list.push(makeUnit('wall', 'red', w * 0.65, h * 0.2 + i * 68, true));
+            for (let i = 0; i < 3; i++) list.push(makeUnit('cavalry', 'red', w * 0.58, h * 0.22 + i * 96, true));
+            for (let i = 0; i < 5; i++) list.push(makeUnit('archer', 'red', w * 0.86, h * 0.16 + i * 58, true));
+            for (let i = 0; i < 2; i++) list.push(makeUnit('bomber', 'red', w * 0.74, h * 0.26 + i * 160, true));
+            return list;
+          },
+          reinforce(w, h) {
+            const list = [];
+            for (let i = 0; i < 3; i++) list.push(makeUnit('cavalry', 'red', w * 0.93, h * 0.22 + i * 98, false));
+            for (let i = 0; i < 3; i++) list.push(makeUnit('flamer', 'red', w * 0.89, h * 0.24 + i * 92, false));
+            return list;
+          }
+        },
+        {
+          id: 5, name: '终极要塞', ink: 460, reward: 450, hint: '地狱级！双武直+要塞重炮，半血再降第 3 架武直！',
+          build(w, h) {
+            const list = [];
+            list.push(makeUnit('dragon', 'red', w * 0.8, h * 0.28, true));
+            list.push(makeUnit('dragon', 'red', w * 0.8, h * 0.72, true));
+            for (let i = 0; i < 5; i++) list.push(makeUnit('wall', 'red', w * 0.6, h * 0.16 + i * 60, true));
+            for (let i = 0; i < 5; i++) list.push(makeUnit('cavalry', 'red', w * 0.65, h * 0.16 + i * 62, true));
+            for (let i = 0; i < 4; i++) list.push(makeUnit('bomber', 'red', w * 0.89, h * 0.18 + i * 78, true));
+            for (let i = 0; i < 6; i++) list.push(makeUnit('ninja', 'red', w * 0.72, h * 0.14 + i * 50, true));
+            return list;
+          },
+          reinforce(w, h) {
+            const list = [];
+            list.push(makeUnit('dragon', 'red', w * 0.9, h * 0.5, false));
+            for (let i = 0; i < 4; i++) list.push(makeUnit('sniper', 'red', w * 0.92, h * 0.18 + i * 76, false));
+            return list;
+          }
+        }
+      ];
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        width = Math.max(280, Math.round(rect.width));
+        height = Math.max(320, Math.round(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function makeBarrel(x, y) {
+        return { x, y, hp: 55, maxHp: 55, exploded: false, hitFlash: 0, r: 9 };
+      }
+      function spawnBarrelsForCampaign(lv) {
+        const w = width, h = height;
+        if (lv === 1) return [makeBarrel(w * 0.61, h * 0.42), makeBarrel(w * 0.61, h * 0.58)];
+        if (lv === 2) return [makeBarrel(w * 0.58, h * 0.28), makeBarrel(w * 0.59, h * 0.5), makeBarrel(w * 0.58, h * 0.72)];
+        if (lv === 3) return [makeBarrel(w * 0.59, h * 0.26), makeBarrel(w * 0.65, h * 0.45), makeBarrel(w * 0.65, h * 0.62)];
+        if (lv === 4) return [makeBarrel(w * 0.59, h * 0.25), makeBarrel(w * 0.62, h * 0.5), makeBarrel(w * 0.59, h * 0.75), makeBarrel(w * 0.72, h * 0.48)];
+        return [makeBarrel(w * 0.58, h * 0.24), makeBarrel(w * 0.58, h * 0.5), makeBarrel(w * 0.58, h * 0.76), makeBarrel(w * 0.7, h * 0.36), makeBarrel(w * 0.7, h * 0.64)];
+      }
+      function spawnBarrelsForSandbox(preset) {
+        const w = width, h = height;
+        if (preset === 'wall_siege') return [makeBarrel(w * 0.5, h * 0.28), makeBarrel(w * 0.5, h * 0.5), makeBarrel(w * 0.5, h * 0.72)];
+        if (preset === 'chaos') return [makeBarrel(w * 0.5, h * 0.22), makeBarrel(w * 0.5, h * 0.4), makeBarrel(w * 0.5, h * 0.6), makeBarrel(w * 0.5, h * 0.78)];
+        return [makeBarrel(w * 0.52, h * 0.35), makeBarrel(w * 0.52, h * 0.65)];
+      }
+
+      function loadLevel(lv) {
+        mode = 'campaign';
+        currentLevel = lv;
+        phase = 'prep';
+        battleSpeed = 1;
+        battleElapsed = 0;
+        waveSpawned = false;
+        dragonUnlockedThisRound = false;
+        projectiles = [];
+        particles = [];
+        decals = [];
+        floatingTexts = []; ghosts = [];
+        const cfg = LEVELS[lv - 1] || LEVELS[0];
+        inkBudget = cfg.ink;
+        paintTeam = 'blue';
+        erasing = false;
+        units = cfg.build(width, height);
+        barrels = spawnBarrelsForCampaign(lv);
+        blueprint = [];
+        blueprintBarrels = [];
+        hintPillEl.textContent = cfg.hint + ' · 红油桶可引爆！';
+        stageTagEl.textContent = `战区 ${lv}`;
+        updateModeUI();
+        renderUnitDock();
+        renderLevelPills();
+        updateHud();
+      }
+
+      function loadSandbox(preset = null) {
+        mode = 'sandbox';
+        phase = 'prep';
+        battleSpeed = 1;
+        battleElapsed = 0;
+        waveSpawned = false;
+        dragonUnlockedThisRound = true;
+        projectiles = [];
+        particles = [];
+        decals = [];
+        floatingTexts = []; ghosts = [];
+        inkBudget = 9999;
+        erasing = false;
+        units = [];
+        barrels = spawnBarrelsForSandbox(preset);
+        blueprintBarrels = [];
+        stageTagEl.textContent = '演习沙盒';
+        hintPillEl.textContent = '无限军费！中线红油桶可连锁殉爆！';
+
+        if (preset === 'ninja_vs_dragon') {
+          for (let i = 0; i < 36; i++) {
+            const x = width * 0.08 + (i % 6) * 26 + (Math.random() - 0.5) * 6;
+            const y = height * 0.16 + Math.floor(i / 6) * 42 + (Math.random() - 0.5) * 6;
+            units.push(makeUnit('ninja', 'blue', x, y, false));
+          }
+          units.push(makeUnit('dragon', 'red', width * 0.78, height * 0.5, false));
+          units.push(makeUnit('dragon', 'red', width * 0.85, height * 0.25, false));
+          units.push(makeUnit('dragon', 'red', width * 0.85, height * 0.75, false));
+        } else if (preset === 'wall_siege') {
+          for (let i = 0; i < 7; i++) units.push(makeUnit('wall', 'blue', width * 0.38, height * 0.13 + i * 48, false));
+          for (let i = 0; i < 7; i++) units.push(makeUnit('wall', 'blue', width * 0.31, height * 0.15 + i * 46, false));
+          for (let i = 0; i < 10; i++) units.push(makeUnit('archer', 'blue', width * 0.22, height * 0.12 + i * 32, false));
+          for (let i = 0; i < 6; i++) units.push(makeUnit('sniper', 'blue', width * 0.1, hFrac(i, 6), false));
+          for (let i = 0; i < 22; i++) units.push(makeUnit('cavalry', 'red', width * 0.66 + (i % 3) * 32, height * 0.14 + Math.floor(i / 3) * 44, false));
+          for (let i = 0; i < 8; i++) units.push(makeUnit('bomber', 'red', width * 0.89, height * 0.14 + i * 42, false));
+        } else if (preset === 'chaos') {
+          const all = ['soldier', 'archer', 'cavalry', 'flamer', 'sniper', 'bomber', 'ninja'];
+          for (let i = 0; i < 48; i++) {
+            units.push(makeUnit(all[i % all.length], 'blue', width * (0.06 + Math.random() * 0.36), height * (0.1 + Math.random() * 0.8), false));
+            units.push(makeUnit(all[(i + 2) % all.length], 'red', width * (0.58 + Math.random() * 0.36), height * (0.1 + Math.random() * 0.8), false));
+          }
+          units.push(makeUnit('dragon', 'blue', width * 0.16, height * 0.3, false));
+          units.push(makeUnit('dragon', 'blue', width * 0.16, height * 0.7, false));
+          units.push(makeUnit('dragon', 'red', width * 0.84, height * 0.3, false));
+          units.push(makeUnit('dragon', 'red', width * 0.84, height * 0.7, false));
+        }
+
+        updateModeUI();
+        renderUnitDock();
+        updateHud();
+      }
+      function hFrac(i, total) { return height * (0.2 + (i / Math.max(1, total - 1)) * 0.6); }
+
+      const usesBudget = () => mode === 'campaign' || mode === 'challenge';
+      let activeChallenger = '好友';
+      let lastSharedCode = '';
+
+      function encodeChallenge(name = '指挥官') {
+        const source = units.some(u => u.team === 'blue') ? units : blueprint;
+        const blues = source.filter(u => u.team === 'blue');
+        if (blues.length === 0) return null;
+        const arr = [];
+        let budget = 0;
+        blues.slice(0, Math.floor(MAX_UNITS / 2)).forEach(u => {
+          const ti = UNIT_TYPES.findIndex(t => t.id === u.typeId);
+          if (ti < 0) return;
+          const nx = Math.max(20, Math.min(480, Math.round((u.x / Math.max(1, width)) * 1000)));
+          const ny = Math.max(60, Math.min(940, Math.round((u.y / Math.max(1, height)) * 1000)));
+          arr.push([ti, nx, ny]);
+          budget += UNIT_TYPES[ti].cost;
+        });
+        if (arr.length === 0) return null;
+        const payload = { v: 1, n: String(name || '指挥官').slice(0, 8), b: Math.max(60, budget), u: arr };
+        const bytes = new TextEncoder().encode(JSON.stringify(payload));
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return { code: 'BZ-' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), count: arr.length, budget: payload.b, name: payload.n };
+      }
+
+      function decodeChallenge(raw) {
+        const s = String(raw || '').trim();
+        if (!s.startsWith('BZ-')) throw new Error('挑战码须以 BZ- 开头');
+        const b64 = s.slice(3).replace(/-/g, '+').replace(/_/g, '/');
+        const pad = b64 + '==='.slice((b64.length + 3) % 4);
+        const bin = atob(pad);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        const data = JSON.parse(new TextDecoder().decode(bytes));
+        if (!data || data.v !== 1 || !Array.isArray(data.u) || data.u.length === 0) {
+          throw new Error('挑战码格式无效');
+        }
+        const unitsList = [];
+        let calcBudget = 0;
+        data.u.slice(0, Math.floor(MAX_UNITS / 2)).forEach(item => {
+          if (!Array.isArray(item) || item.length < 3) return;
+          const spec = UNIT_TYPES[item[0]];
+          if (!spec) return;
+          const nx = Math.max(0.04, Math.min(0.48, Number(item[1]) / 1000));
+          const ny = Math.max(0.08, Math.min(0.92, Number(item[2]) / 1000));
+          unitsList.push({ typeId: spec.id, nx, ny });
+          calcBudget += spec.cost;
+        });
+        if (unitsList.length === 0) throw new Error('阵型为空');
+        return { name: String(data.n || '好友').slice(0, 8), budget: Math.max(80, Number(data.b) || calcBudget), units: unitsList };
+      }
+
+      function makeDemoChallenge(kind) {
+        if (kind === 'armor') {
+          return {
+            name: '铁甲老王',
+            budget: 260,
+            units: [
+              ...Array.from({ length: 4 }, (_, i) => ({ typeId: 'wall', nx: 0.4, ny: 0.22 + i * 0.18 })),
+              ...Array.from({ length: 4 }, (_, i) => ({ typeId: 'cavalry', nx: 0.3, ny: 0.2 + i * 0.2 })),
+              ...Array.from({ length: 4 }, (_, i) => ({ typeId: 'flamer', nx: 0.2, ny: 0.22 + i * 0.18 })),
+              ...Array.from({ length: 3 }, (_, i) => ({ typeId: 'bomber', nx: 0.1, ny: 0.25 + i * 0.25 }))
+            ]
+          };
+        }
+        return {
+          name: '鹰眼阿杰',
+          budget: 255,
+          units: [
+            ...Array.from({ length: 5 }, (_, i) => ({ typeId: 'wall', nx: 0.41, ny: 0.16 + i * 0.17 })),
+            ...Array.from({ length: 6 }, (_, i) => ({ typeId: 'archer', nx: 0.27, ny: 0.14 + i * 0.14 })),
+            ...Array.from({ length: 4 }, (_, i) => ({ typeId: 'sniper', nx: 0.11, ny: 0.18 + i * 0.21 })),
+            ...Array.from({ length: 3 }, (_, i) => ({ typeId: 'soldier', nx: 0.35, ny: 0.25 + i * 0.25 }))
+          ]
+        };
+      }
+
+      function loadChallenge(data) {
+        mode = 'challenge';
+        phase = 'prep';
+        battleSpeed = 1;
+        battleElapsed = 0;
+        waveSpawned = false;
+        dragonUnlockedThisRound = false;
+        projectiles = []; particles = []; decals = []; floatingTexts = []; ghosts = [];
+        activeChallenger = data.name || '好友';
+        inkBudget = data.budget;
+        paintTeam = 'blue';
+        erasing = false;
+        blueprint = [];
+        // Mirror challenger's formation onto the red side (locked!)
+        units = data.units.map(it => makeUnit(it.typeId, 'red', width * (1 - it.nx), height * it.ny, true));
+        barrels = [makeBarrel(width * 0.5, height * 0.34), makeBarrel(width * 0.5, height * 0.66)];
+        blueprintBarrels = [];
+        stageTagEl.textContent = `VS ${activeChallenger}`;
+        hintPillEl.textContent = `挑战「${activeChallenger}」的防线！军费相等(${inkBudget})，利用油桶破他！`;
+        updateModeUI();
+        renderUnitDock();
+        updateHud();
+      }
+
+      function updateModeUI() {
+        const isCamp = mode === 'campaign';
+        const isChal = mode === 'challenge';
+        document.getElementById('modeCampaignBtn').className = isCamp
+          ? 'px-2.5 py-1 rounded-md text-xs font-black cursor-pointer transition bg-[#fee761] text-[#261606] shadow-[0_1px_0_#7a4906]'
+          : 'px-2.5 py-1 rounded-md text-xs font-black cursor-pointer transition text-[#d8c3a0] hover:text-[#fff3d1]';
+        document.getElementById('modeSandboxBtn').className = (!isCamp && !isChal)
+          ? 'px-2.5 py-1 rounded-md text-xs font-black cursor-pointer transition bg-[#4da3ff] text-[#081a38] shadow-[0_1px_0_#17347a]'
+          : 'px-2.5 py-1 rounded-md text-xs font-black cursor-pointer transition text-[#d8c3a0] hover:text-[#fff3d1]';
+        paintRedBtn.classList.toggle('hidden', isCamp || isChal);
+        sandboxPresetsEl.classList.toggle('hidden', isCamp || isChal || phase !== 'prep');
+        levelPillsEl.classList.toggle('hidden', !isCamp);
+        updateBrushButtons();
+        updateActionButtons();
+      }
+
+      function updateBrushButtons() {
+        paintBlueBtn.className = (!erasing && paintTeam === 'blue')
+          ? 'btn-3d btn-blue px-2.5 py-1 rounded-lg text-[11px] font-black'
+          : 'btn-3d btn-wood px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#73eff7]';
+        paintRedBtn.className = (usesBudget() ? 'hidden ' : '') + ((!erasing && paintTeam === 'red')
+          ? 'btn-3d btn-red px-2.5 py-1 rounded-lg text-[11px] font-black'
+          : 'btn-3d btn-wood px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#ff85b3]');
+      }
+
+      function updateActionButtons() {
+        if (phase === 'prep') {
+          battleBtn.textContent = '开始行动';
+          adInkOrMeteorBtn.innerHTML = usesBudget()
+            ? '<span class="ad-tag">AD</span><span>+150 军费</span>'
+            : '<span class="ad-tag">AD</span><span>战术空袭</span>';
+        } else if (phase === 'battle') {
+          battleBtn.textContent = '重新部署';
+          adInkOrMeteorBtn.innerHTML = '<span class="ad-tag">AD</span><span>战术空袭</span>';
+        } else {
+          battleBtn.textContent = '再战一局';
+          adInkOrMeteorBtn.innerHTML = '<span class="ad-tag">AD</span><span>战术空袭</span>';
+        }
+        speedBtn.textContent = `${battleSpeed}×`;
+      }
+
+      function renderLevelPills() {
+        levelPillsEl.innerHTML = '';
+        LEVELS.forEach(lv => {
+          const stars = Number(stageStars[lv.id] || 0);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.title = stars > 0 ? `战区 ${lv.id}：${'★'.repeat(stars)}` : `战区 ${lv.id}`;
+          b.className = lv.id === currentLevel
+            ? 'btn-3d btn-gold relative w-6 h-6 rounded-md font-black text-xs leading-none'
+            : 'btn-3d btn-wood relative w-6 h-6 rounded-md font-bold text-xs leading-none text-[#d8c3a0]';
+          b.innerHTML = `${lv.id}${stars > 0 ? `<span class="absolute -top-1 -right-1 text-[8px] leading-none text-[#fee761] drop-shadow-[0_1px_0_#000]">★</span>` : ''}`;
+          b.addEventListener('click', () => { ensureAudio(); loadLevel(lv.id); });
+          levelPillsEl.appendChild(b);
+        });
+      }
+
+      function renderUnitDock() {
+        unitDockEl.innerHTML = '';
+        UNIT_TYPES.forEach(u => {
+          const active = !erasing && selectedTypeId === u.id;
+          const locked = usesBudget() && u.adLocked && !dragonUnlockedThisRound;
+          const upLv = getUpgradeLv(u.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `relative rounded-lg py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer ${
+            active ? 'unit-slot-active' : 'unit-slot'
+          }`;
+          btn.innerHTML = `
+            ${upLv > 0 ? `<span class="absolute top-0.5 right-0.5 px-1 rounded bg-[#fee761] text-[#261606] text-[8px] font-black leading-tight">★${upLv + 1}</span>` : ''}
+            <div class="flex items-center justify-center h-6">${unitIconSvg(u.id)}</div>
+            <div class="text-[11px] font-black text-[#fff3d1] leading-none">${u.name}</div>
+            <div class="text-[10px] font-mono font-bold ${locked ? 'text-[#fee761]' : 'text-[#bfa786]'} leading-none">${locked ? 'AD解锁' : mode === 'sandbox' ? '∞' : u.cost}</div>
+          `;
+          btn.addEventListener('click', () => {
+            ensureAudio();
+            if (locked) {
+              triggerRewardedAd('解锁武直编队', () => {
+                dragonUnlockedThisRound = true;
+                selectedTypeId = 'dragon';
+                erasing = false;
+                renderUnitDock();
+                updateBrushButtons();
+                showToast('🚁 已解锁本局「武装直升机」部署权！');
+              });
+              return;
+            }
+            erasing = false;
+            selectedTypeId = u.id;
+            selectedUnitInfoEl.textContent = `${u.name} · ${u.desc}（军费 ${mode === 'sandbox' ? '无限' : u.cost}）`;
+            renderUnitDock();
+            updateBrushButtons();
+          });
+          unitDockEl.appendChild(btn);
+        });
+
+        // 10th balanced slot: Integrated Eraser RPG Card!
+        const eBtn = document.createElement('button');
+        eBtn.type = 'button';
+        eBtn.className = `relative rounded-lg py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer ${
+          erasing ? 'unit-slot-erase-active' : 'unit-slot'
+        }`;
+        eBtn.innerHTML = `
+          <div class="flex items-center justify-center h-6">
+            <svg class="pixel-icon" width="22" height="22" viewBox="0 0 12 12" fill="none">
+              <rect x="2" y="4" width="8" height="6" fill="#181425"/>
+              <rect x="3" y="5" width="4" height="4" fill="#ff85b3"/>
+              <rect x="7" y="5" width="2" height="4" fill="#e2e8f0"/>
+              <rect x="4" y="2" width="4" height="2" fill="#fee761"/>
+            </svg>
+          </div>
+          <div class="text-[11px] font-black text-[#fff3d1] leading-none">撤编</div>
+          <div class="text-[10px] font-mono font-bold text-[#ff85b3] leading-none">退费</div>
+        `;
+        eBtn.addEventListener('click', () => {
+          ensureAudio();
+          erasing = !erasing;
+          selectedUnitInfoEl.textContent = erasing ? '撤编 · 拖动移除已部署单位并退还军费' : `${getType(selectedTypeId).name} · ${getType(selectedTypeId).desc}`;
+          renderUnitDock();
+          updateBrushButtons();
+        });
+        unitDockEl.appendChild(eBtn);
+      }
+
+      function updateHud() {
+        const blueAlive = units.filter(u => u.team === 'blue' && u.kind !== 'wall').length;
+        const redAlive = units.filter(u => u.team === 'red' && u.kind !== 'wall').length;
+        blueCountEl.textContent = `蓝 ${blueAlive}`;
+        redCountEl.textContent = `红 ${redAlive}`;
+        const tot = Math.max(1, blueAlive + redAlive);
+        blueBarEl.style.width = `${Math.round((blueAlive / tot) * 100)}%`;
+        redBarEl.style.width = `${Math.round((redAlive / tot) * 100)}%`;
+        timerDisplayEl.textContent = formatTime(battleElapsed);
+        inkDisplayEl.textContent = mode === 'sandbox' ? '军费 ∞' : `军费 ${inkBudget}`;
+        coinDisplayEl.textContent = `¥${coins}`;
+        fpsUnitCapEl.textContent = `${units.length}/${MAX_UNITS}`;
+      }
+
+      // Painting Logic
+      function getCanvasPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: Math.max(14, Math.min(width - 14, e.clientX - rect.left)),
+          y: Math.max(16, Math.min(height - 16, e.clientY - rect.top))
+        };
+      }
+
+      function paintAt(x, y) {
+        if (phase !== 'prep') return;
+        if (erasing) {
+          for (let i = units.length - 1; i >= 0; i--) {
+            const u = units[i];
+            if (u.locked) continue;
+            if (Math.hypot(u.x - x, u.y - y) <= u.r + 14) {
+              if (usesBudget()) inkBudget += getType(u.typeId).cost;
+              units.splice(i, 1);
+              updateHud();
+            }
+          }
+          return;
+        }
+        // In campaign / challenge mode, restrict painting to left blue zone
+        if (usesBudget() && x > width * 0.48) {
+          x = width * 0.48;
+        }
+        if (units.length >= MAX_UNITS) {
+          showToast('战场单位已达上限 260！');
+          return;
+        }
+        const spec = getType(selectedTypeId);
+        if (Math.hypot(x - lastPaintX, y - lastPaintY) < spec.brushGap) return;
+        if (usesBudget() && inkBudget < spec.cost) {
+          showToast('军费不足！点下方看广告 +150 军费');
+          return;
+        }
+        if (usesBudget()) inkBudget -= spec.cost;
+        const team = usesBudget() ? 'blue' : paintTeam;
+        units.push(makeUnit(selectedTypeId, team, x, y, false));
+        lastPaintX = x;
+        lastPaintY = y;
+        sfx.paint();
+        // Little ink pop decal
+        decals.push({ x, y, r: spec.r * 1.15, color: team === 'blue' ? 'rgba(37,99,235,0.14)' : 'rgba(225,29,72,0.14)' });
+        if (decals.length > 90) decals.shift();
+        updateHud();
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        ensureAudio();
+        pointerDown = true;
+        lastPaintX = -999;
+        lastPaintY = -999;
+        const pos = getCanvasPos(e);
+        paintAt(pos.x, pos.y);
+      });
+      canvas.addEventListener('pointermove', e => {
+        if (!pointerDown) return;
+        const pos = getCanvasPos(e);
+        paintAt(pos.x, pos.y);
+      });
+      window.addEventListener('pointerup', () => { pointerDown = false; });
+
+      // Combat Helpers
+      function spawnParticles(x, y, color, count = 6, speed = 85) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = speed * (0.4 + Math.random() * 0.8);
+          particles.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            life: 0.25 + Math.random() * 0.35,
+            maxLife: 0.6,
+            r: 2 + Math.random() * 3.5,
+            color
+          });
+        }
+      }
+
+      function addFloatText(x, y, text, color = '#fef08a') {
+        floatingTexts.push({ x, y, text, color, life: 0.9 });
+      }
+
+      let lastShakeAt = 0;
+      function addShake(amount) {
+        const now = performance.now();
+        if (now - lastShakeAt < 220 && amount < 6) return;
+        lastShakeAt = now;
+        screenShake = Math.min(7, Math.max(screenShake, amount));
+      }
+
+      function dealDamage(target, dmg, attackerType = null) {
+        if (target.hp <= 0) return;
+        target.hp -= dmg;
+        target.hitFlash = 0.08;
+        if (target.hp <= 0) {
+          if (target.team === 'red' && target.kind !== 'wall') {
+            if (attackerType === 'barrel') barrelKills++;
+            else if (attackerType) killCounts[attackerType] = (killCounts[attackerType] || 0) + 1;
+          }
+          spawnParticles(target.x, target.y, target.team === 'blue' ? '#38bdf8' : '#fb7185', target.kind === 'dragon' ? 28 : 8, target.kind === 'dragon' ? 160 : 80);
+          decals.push({
+            x: target.x, y: target.y,
+            r: target.kind === 'dragon' ? 26 : 8,
+            color: target.team === 'blue' ? 'rgba(30,64,175,0.18)' : 'rgba(159,18,57,0.18)'
+          });
+          if (decals.length > 100) decals.shift();
+          if (target.kind !== 'wall') {
+            ghosts.push({ x: target.x, y: target.y, team: target.team, life: 0.75, maxLife: 0.75 });
+            sfx.ko();
+          }
+          if (target.kind === 'dragon') {
+            addShake(5.5);
+            sfx.boom();
+            addFloatText(target.x, target.y - 14, '武直击落!', '#fee761');
+          }
+        }
+      }
+
+      function explodeBarrel(b) {
+        if (b.exploded) return;
+        b.exploded = true;
+        b.hp = 0;
+        sfx.boom();
+        addShake(6.5);
+        decals.push({ x: b.x, y: b.y, r: 44, color: 'rgba(28, 20, 14, 0.48)' });
+        spawnParticles(b.x, b.y, '#ef4444', 20, 180);
+        spawnParticles(b.x, b.y, '#f97316', 24, 155);
+        spawnParticles(b.x, b.y, '#fde047', 16, 110);
+        addFloatText(b.x, b.y - 16, '油桶殉爆!', '#fde047');
+        units.forEach(u => {
+          if (u.hp > 0) {
+            const d = Math.hypot(u.x - b.x, u.y - b.y);
+            if (d < 96) {
+              const dmg = Math.round(150 * (1 - d / 120));
+              dealDamage(u, dmg, 'barrel');
+              if (u.kind !== 'wall') {
+                const nx = (u.x - b.x) / (d + 0.01);
+                const ny = (u.y - b.y) / (d + 0.01);
+                u.vx += nx * 52;
+                u.vy += ny * 52;
+              }
+            }
+          }
+        });
+        // Chain reaction to nearby barrels!
+        barrels.forEach(other => {
+          if (!other.exploded && Math.hypot(other.x - b.x, other.y - b.y) < 110) {
+            other.hitFlash = 0.18;
+            setTimeout(() => {
+              if (phase === 'battle' && !other.exploded && barrels.includes(other)) explodeBarrel(other);
+            }, 120);
+          }
+        });
+      }
+
+      function damageBarrelsAt(x, y, radius, dmg) {
+        for (const b of barrels) {
+          if (b.exploded) continue;
+          if (Math.hypot(b.x - x, b.y - y) <= radius + b.r) {
+            b.hp -= dmg;
+            b.hitFlash = 0.1;
+            if (b.hp <= 0) explodeBarrel(b);
+          }
+        }
+      }
+
+      function triggerMeteorStrike() {
+        const enemies = units.filter(u => u.team === 'red' && u.hp > 0);
+        const tx = enemies.length > 0 ? enemies.reduce((s, u) => s + u.x, 0) / enemies.length : width * 0.72;
+        const ty = enemies.length > 0 ? enemies.reduce((s, u) => s + u.y, 0) / enemies.length : height * 0.5;
+        sfx.boom();
+        addShake(7);
+        decals.push({ x: tx, y: ty, r: 58, color: 'rgba(28, 25, 23, 0.42)' });
+        spawnParticles(tx, ty, '#f97316', 32, 200);
+        spawnParticles(tx, ty, '#fde047', 18, 130);
+        addFloatText(tx, ty - 20, '战术空袭 BOOM!', '#fde047');
+        units.forEach(u => {
+          if (u.team === 'red') {
+            const d = Math.hypot(u.x - tx, u.y - ty);
+            if (d < 120) dealDamage(u, Math.round(220 * (1 - d / 145)), 'airstrike');
+          }
+        });
+        damageBarrelsAt(tx, ty, 120, 999);
+        units = units.filter(u => u.hp > 0);
+        updateHud();
+        showToast('✈️ 战术空袭命中敌阵！');
+      }
+
+      function triggerDragonDrop() {
+        const u = makeUnit('dragon', 'blue', width * 0.24, height * (0.35 + Math.random() * 0.3), false);
+        units.push(u);
+        sfx.dragon();
+        addShake(3.5);
+        spawnParticles(u.x, u.y, '#fde047', 22, 130);
+        addFloatText(u.x, u.y - 24, '武直抵近!', '#fde047');
+        updateHud();
+        showToast('🚁 蓝方武装直升机入场支援！');
+      }
+
+      function stepBattle(dt) {
+        const effDt = dt * battleSpeed;
+        simTime += effDt;
+        battleElapsed += effDt;
+
+        for (let i = 0; i < units.length; i++) {
+          const u = units[i];
+          if (u.hp <= 0) continue;
+          if (u.hitFlash > 0) u.hitFlash -= effDt;
+          if (u.atkAnim > 0) u.atkAnim = Math.max(0, u.atkAnim - effDt * 4.2);
+          if (u.cd > 0) u.cd -= effDt;
+          if (u.dustCd > 0) u.dustCd -= effDt;
+          if (u.kind === 'wall') continue;
+
+          // Target selection: Ninjas & Snipers prioritize backline non-wall targets!
+          let best = null;
+          let bestScore = Infinity;
+          for (let j = 0; j < units.length; j++) {
+            const o = units[j];
+            if (o.team === u.team || o.hp <= 0) continue;
+            const d = Math.hypot(o.x - u.x, o.y - u.y);
+            let score = d;
+            if (u.kind === 'ninja' && (o.kind === 'ranged' || o.kind === 'sniper' || o.kind === 'bomber')) score *= 0.52;
+            if (o.kind === 'wall' && u.kind !== 'bomber') score *= 1.15;
+            if (score < bestScore) { bestScore = score; best = o; }
+          }
+          if (!best) { u.targetX = null; u.targetY = null; continue; }
+
+          const dx = best.x - u.x;
+          const dy = best.y - u.y;
+          const dist = Math.hypot(dx, dy) + 0.001;
+          u.facing = dx >= 0 ? 1 : -1;
+          u.targetX = best.x;
+          u.targetY = best.y;
+
+          // Ninja blink dash when closing in!
+          if (u.kind === 'ninja' && !u.dashUsed && dist < 160 && dist > 38) {
+            u.dashUsed = true;
+            u.atkAnim = 1;
+            spawnParticles(u.x, u.y, '#94a3b8', 7, 45);
+            u.x = best.x - (dx / dist) * 18;
+            u.y = best.y - (dy / dist) * 18;
+            spawnParticles(u.x, u.y, u.team === 'blue' ? '#38bdf8' : '#f43f5e', 7, 65);
+          }
+
+          if (dist > u.range + best.r) {
+            u.vx += (dx / dist) * u.speed * 0.18;
+            u.vy += (dy / dist) * u.speed * 0.18;
+            u.movePhase += effDt * (u.kind === 'cavalry' ? 18 : u.kind === 'ninja' ? 16 : 11);
+            // Cavalry & fast units kick up parchment dust puffs!
+            if (u.kind === 'cavalry' && u.dustCd <= 0) {
+              u.dustCd = 0.14;
+              particles.push({
+                x: u.x - u.facing * 8,
+                y: u.y + 7,
+                vx: -u.facing * 20 + (Math.random() - 0.5) * 12,
+                vy: -6 + Math.random() * 6,
+                life: 0.3,
+                maxLife: 0.3,
+                r: 3 + Math.random() * 2,
+                color: 'rgba(180, 148, 104, 0.7)'
+              });
+            }
+          } else if (u.cd <= 0) {
+            u.cd = u.atkCd;
+            u.atkAnim = 1;
+            if (u.kind === 'melee' || u.kind === 'cavalry' || u.kind === 'ninja') {
+              dealDamage(best, u.dmg);
+              sfx.hit();
+              const kb = u.kind === 'cavalry' ? 30 : 9;
+              if (best.kind !== 'wall') {
+                best.vx += (dx / dist) * kb;
+                best.vy += (dy / dist) * kb;
+              }
+              spawnParticles((u.x + best.x) / 2, (u.y + best.y) / 2, '#fef08a', 4, 65);
+            } else if (u.kind === 'ranged') {
+              sfx.arrow();
+              projectiles.push({
+                kind: 'arrow', team: u.team, x: u.x + u.facing * 6, y: u.y - 2,
+                vx: (dx / dist) * 290, vy: (dy / dist) * 290,
+                dmg: u.dmg, life: 0.9, r: 3
+              });
+            } else if (u.kind === 'sniper') {
+              dealDamage(best, u.dmg);
+              sfx.sniper();
+              u.vx -= (dx / dist) * 16;
+              spawnParticles(u.x + u.facing * 14, u.y - 2, '#fde047', 4, 55);
+              projectiles.push({
+                kind: 'beam', team: u.team, x1: u.x + u.facing * 12, y1: u.y - 2, x2: best.x, y2: best.y, life: 0.16
+              });
+            } else if (u.kind === 'flamer') {
+              sfx.flamer();
+              spawnParticles(u.x + (dx / dist) * 14, u.y + (dy / dist) * 14, '#f97316', 6, 125);
+              units.forEach(o => {
+                if (o.team !== u.team && o.hp > 0 && Math.hypot(o.x - best.x, o.y - best.y) < 38) {
+                  dealDamage(o, u.dmg * 0.72);
+                }
+              });
+            } else if (u.kind === 'bomber') {
+              sfx.mortarLaunch();
+              projectiles.push({
+                kind: 'bomb', team: u.team, x: u.x, y: u.y - 8,
+                tx: best.x, ty: best.y, sx: u.x, sy: u.y - 8,
+                t: 0, dur: Math.max(0.32, Math.min(0.65, dist / 280)), dmg: u.dmg
+              });
+            } else if (u.kind === 'dragon') {
+              sfx.dragon();
+              spawnParticles(u.x + u.facing * 24, u.y - 6, '#fb923c', 11, 155);
+              projectiles.push({
+                kind: 'fireball', team: u.team, x: u.x + u.facing * 22, y: u.y - 6,
+                vx: (dx / dist) * 230, vy: (dy / dist) * 230,
+                dmg: u.dmg, life: 0.95, r: 9
+              });
+            }
+          }
+
+          // Soft separation so armies stay legible & don't collapse into 1 pixel
+          for (let j = i + 1; j < units.length; j++) {
+            const o = units[j];
+            if (o.hp <= 0) continue;
+            const sdx = o.x - u.x;
+            const sdy = o.y - u.y;
+            const sd = Math.hypot(sdx, sdy) + 0.01;
+            const minD = u.r + o.r + 2;
+            if (sd < minD) {
+              const push = (minD - sd) * 0.35;
+              if (u.kind !== 'wall') { u.x -= (sdx / sd) * push; u.y -= (sdy / sd) * push; }
+              if (o.kind !== 'wall') { o.x += (sdx / sd) * push; o.y += (sdy / sd) * push; }
+            }
+          }
+
+          u.vx *= 0.8;
+          u.vy *= 0.8;
+          u.x = Math.max(u.r + 6, Math.min(width - u.r - 6, u.x + u.vx * effDt));
+          u.y = Math.max(u.r + 6, Math.min(height - u.r - 6, u.y + u.vy * effDt));
+        }
+
+        // Projectiles
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+          const p = projectiles[i];
+          if (p.kind === 'beam') {
+            p.life -= effDt;
+            if (p.life <= 0) projectiles.splice(i, 1);
+            continue;
+          }
+          if (p.kind === 'bomb') {
+            p.t += effDt;
+            const frac = Math.min(1, p.t / p.dur);
+            p.x = p.sx + (p.tx - p.sx) * frac;
+            p.y = p.sy + (p.ty - p.sy) * frac - Math.sin(frac * Math.PI) * 58;
+            if (frac >= 1) {
+              sfx.boom();
+              decals.push({ x: p.tx, y: p.ty, r: 26, color: 'rgba(41,37,36,0.28)' });
+              spawnParticles(p.tx, p.ty, '#f97316', 14, 120);
+              spawnParticles(p.tx, p.ty, '#fde047', 8, 70);
+              units.forEach(o => {
+                if (o.team !== p.team && o.hp > 0 && Math.hypot(o.x - p.tx, o.y - p.ty) < 54) {
+                  dealDamage(o, p.dmg, p.attackerType);
+                }
+              });
+              damageBarrelsAt(p.tx, p.ty, 56, p.dmg * 1.8);
+              projectiles.splice(i, 1);
+            }
+            continue;
+          }
+          p.x += p.vx * effDt;
+          p.y += p.vy * effDt;
+          p.life -= effDt;
+          let hit = false;
+          for (const b of barrels) {
+            if (!b.exploded && Math.hypot(b.x - p.x, b.y - p.y) < b.r + p.r + 2) {
+              damageBarrelsAt(p.x, p.y, p.r + 4, p.dmg * 1.3);
+              hit = true;
+              break;
+            }
+          }
+          if (!hit) {
+            for (const o of units) {
+              if (o.team !== p.team && o.hp > 0 && Math.hypot(o.x - p.x, o.y - p.y) < o.r + p.r + 2) {
+                if (p.kind === 'fireball') {
+                  spawnParticles(p.x, p.y, '#fb923c', 12, 95);
+                  units.forEach(k => {
+                    if (k.team !== p.team && k.hp > 0 && Math.hypot(k.x - p.x, k.y - p.y) < 42) dealDamage(k, p.dmg * 0.8, p.attackerType);
+                  });
+                  damageBarrelsAt(p.x, p.y, 44, p.dmg * 1.6);
+                } else {
+                  dealDamage(o, p.dmg, p.attackerType);
+                }
+                hit = true;
+                break;
+              }
+            }
+          }
+          if (hit || p.life <= 0) projectiles.splice(i, 1);
+        }
+
+        // Particles & Floating text
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx * effDt;
+          pt.y += pt.vy * effDt;
+          pt.vx *= 0.92;
+          pt.vy *= 0.92;
+          pt.life -= effDt;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.y -= 26 * effDt;
+          ft.life -= effDt;
+          if (ft.life <= 0) floatingTexts.splice(i, 1);
+        }
+
+        units = units.filter(u => u.hp > 0);
+
+        // Dramatic mid-battle enemy reinforcement wave (all campaign levels 1-5)!
+        const blueLeft = units.filter(u => u.team === 'blue' && u.kind !== 'wall').length;
+        const redLeft = units.filter(u => u.team === 'red' && u.kind !== 'wall').length;
+        if (mode === 'campaign' && !waveSpawned && initialRedCount > 0 && redLeft <= Math.ceil(initialRedCount * 0.55)) {
+          const cfg = LEVELS[currentLevel - 1];
+          if (cfg && typeof cfg.reinforce === 'function') {
+            waveSpawned = true;
+            const wave = cfg.reinforce(width, height);
+            wave.forEach(wUnit => {
+              units.push(wUnit);
+              spawnParticles(wUnit.x, wUnit.y, '#e43b44', 10, 90);
+            });
+            sfx.horn();
+            addShake(3);
+            addFloatText(width * 0.72, height * 0.2, '敌军援军抵达！', '#ff85b3');
+            showToast('🚨 红方号角吹响，敌军增援入场！');
+          }
+        }
+
+        updateHud();
+
+        // Check end of battle (ignore walls!)
+        const finalRedLeft = units.filter(u => u.team === 'red' && u.kind !== 'wall').length;
+        if (blueLeft === 0 || finalRedLeft === 0) {
+          phase = 'ended';
+          screenShake = 0;
+          updateActionButtons();
+          const blueWon = blueLeft > 0 && finalRedLeft === 0;
+          if (blueWon) sfx.win(); else sfx.lose();
+          // Brief cinematic linger so the final explosion & pixel ghosts settle before the modal opens
+          const endSnapshot = battleElapsed;
+          setTimeout(() => {
+            if (phase === 'ended' && battleElapsed === endSnapshot) {
+              showBattleResult(blueWon, blueLeft, finalRedLeft);
+            }
+          }, 650);
+        }
+      }
+
+      function showBattleResult(blueWon, blueLeft, redLeft) {
+        const cfg = LEVELS[currentLevel - 1] || LEVELS[0];
+        const reward = mode === 'campaign' ? (blueWon ? cfg.reward : 15) : mode === 'challenge' ? (blueWon ? 120 : 25) : 30;
+        coins += reward;
+        const starsEl = document.getElementById('resultStars');
+        if (mode === 'campaign' && blueWon) {
+          const ratio = initialBlueCount > 0 ? blueLeft / initialBlueCount : 0;
+          const stars = ratio >= 0.55 ? 3 : ratio >= 0.25 ? 2 : 1;
+          if (stars > Number(stageStars[currentLevel] || 0)) stageStars[currentLevel] = stars;
+          starsEl.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+          starsEl.className = 'text-2xl tracking-widest leading-none text-[#fee761] drop-shadow-[0_2px_0_#140d09]';
+          renderLevelPills();
+        } else {
+          starsEl.className = 'hidden';
+        }
+        persist();
+        // Compute MVP unit or barrel chain-kill!
+        let mvpLabel = '—';
+        let bestKills = 0;
+        for (const [k, v] of Object.entries(killCounts)) {
+          if (v > bestKills) {
+            bestKills = v;
+            mvpLabel = k === 'airstrike' ? `空袭(${v})` : `${getType(k).name}(${v})`;
+          }
+        }
+        if (barrelKills > bestKills) mvpLabel = `油桶(${barrelKills})`;
+        const durStr = formatTime(battleElapsed);
+        document.getElementById('resultEmoji').textContent = blueWon ? '🏆' : '💥';
+        document.getElementById('resultTitle').textContent = mode === 'challenge'
+          ? (blueWon ? `破阵成功！击败「${activeChallenger}」` : `差一点！再调兵复仇「${activeChallenger}」`)
+          : (blueWon ? (mode === 'campaign' ? '战区攻克！战术完胜' : '蓝军赢得演习！') : (mode === 'campaign' ? '防线失守！调整部署再战' : '红军反杀全场！'));
+        document.getElementById('resultSub').textContent = mode === 'challenge'
+          ? (blueWon ? `激战 ${durStr}！点下方把你的获胜阵型反手甩给好友！` : `激战 ${durStr}！试试看广告 +150 军费或去军械库升级兵种！`)
+          : (blueWon ? `本局激战 ${durStr}！你的现代特遣队成功击溃敌军` : `本局激战 ${durStr}！试试引爆油桶或在军械库强化兵种`);
+        document.getElementById('resultCoins').textContent = `+¥${reward}`;
+        document.getElementById('resultAlive').textContent = blueWon ? `蓝 ${blueLeft} 人` : `红 ${redLeft} 人`;
+        document.getElementById('resultMvp').textContent = mvpLabel;
+        const adBtn = document.getElementById('resultAdBtn');
+        adBtn.disabled = false;
+        adBtn.textContent = `📺 看广告双倍领金币（再得 +¥${reward}）`;
+        adBtn.dataset.reward = String(reward);
+        document.getElementById('resultNextBtn').classList.toggle('hidden', mode !== 'campaign' || !blueWon || currentLevel >= LEVELS.length);
+        resultModal.classList.remove('hidden');
+        updateHud();
+      }
+
+      // Rendering — Authentic Crisp 16-bit Pixel Art Battlefield!
+      function drawArena() {
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        if (screenShake > 0.3) {
+          ctx.translate(Math.round((Math.random() - 0.5) * screenShake), Math.round((Math.random() - 0.5) * screenShake));
+        }
+
+        // Elevated 16-bit Golden-Hour Desert Warzone!
+        const tileSz = 24;
+        for (let gy = 0; gy < Math.ceil(height / tileSz); gy++) {
+          const band = Math.sin(gy * 0.42) > 0.25 ? 1 : 0;
+          for (let gx = 0; gx < Math.ceil(width / tileSz); gx++) {
+            const alt = (gx + gy) % 2 === 0;
+            const hash = ((gx * 73 + gy * 137) & 31);
+            ctx.fillStyle = band
+              ? (alt ? '#ccb182' : '#c3a776')
+              : (alt ? '#be9f6f' : '#b49565');
+            ctx.fillRect(gx * tileSz, gy * tileSz, tileSz, tileSz);
+            if (hash === 3 || hash === 19) {
+              ctx.fillStyle = '#997c52';
+              ctx.fillRect(gx * tileSz + 6, gy * tileSz + 10, 5, 3);
+              ctx.fillRect(gx * tileSz + 12, gy * tileSz + 13, 3, 2);
+            } else if (hash === 11) {
+              ctx.fillStyle = '#6d7e4b';
+              ctx.fillRect(gx * tileSz + 9, gy * tileSz + 9, 4, 3);
+              ctx.fillRect(gx * tileSz + 11, gy * tileSz + 6, 3, 3);
+              ctx.fillStyle = '#4e5d34';
+              ctx.fillRect(gx * tileSz + 10, gy * tileSz + 12, 4, 2);
+            } else if (hash === 26) {
+              ctx.fillStyle = '#8b7150';
+              ctx.fillRect(gx * tileSz + 4, gy * tileSz + 6, 7, 2);
+              ctx.fillRect(gx * tileSz + 13, gy * tileSz + 15, 6, 2);
+            } else if (hash === 7) {
+              ctx.fillStyle = 'rgba(255, 240, 200, 0.16)';
+              ctx.fillRect(gx * tileSz + 2, gy * tileSz + 4, 8, 2);
+            }
+          }
+        }
+
+        // Asphalt tactical supply highway with gravel shoulders & markings
+        const midX = Math.round(width * 0.5);
+        for (let gy = 0; gy < Math.ceil(height / 16); gy++) {
+          // Gravel shoulder
+          ctx.fillStyle = gy % 2 === 0 ? '#7c7160' : '#716655';
+          ctx.fillRect(midX - 25, gy * 16, 50, 16);
+          // Asphalt roadbed
+          ctx.fillStyle = gy % 2 === 0 ? '#3f4750' : '#384048';
+          ctx.fillRect(midX - 19, gy * 16, 38, 16);
+          // Crisp painted edge lines
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+          ctx.fillRect(midX - 17, gy * 16, 2, 16);
+          ctx.fillRect(midX + 15, gy * 16, 2, 16);
+          // Asphalt cracks
+          if ((gy * 17) % 9 === 0) {
+            ctx.fillStyle = '#242a31';
+            ctx.fillRect(midX - 12, gy * 16 + 6, 7, 2);
+            ctx.fillRect(midX + 5, gy * 16 + 11, 8, 2);
+          }
+          // Amber dashed centerline
+          if (gy % 2 === 0) {
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(midX - 1, gy * 16 + 3, 2, 9);
+          }
+        }
+
+        // Prep mode holographic tactical deployment grid + hazard frontline
+        if (phase === 'prep') {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+          ctx.fillRect(0, 0, Math.round(width * 0.48), height);
+          ctx.fillStyle = 'rgba(244, 63, 94, 0.11)';
+          ctx.fillRect(Math.round(width * 0.52), 0, Math.round(width * 0.48), height);
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.14)';
+          for (let gx = 24; gx < width * 0.48; gx += 24) ctx.fillRect(gx, 0, 1, height);
+          for (let gy = 24; gy < height; gy += 24) ctx.fillRect(0, gy, Math.round(width * 0.48), 1);
+          for (let y = 0; y < height; y += 12) {
+            ctx.fillStyle = (Math.floor(y / 12) % 2 === 0) ? '#fbbf24' : '#0f172a';
+            ctx.fillRect(midX - 2, y, 4, 12);
+          }
+        }
+
+        // Pixelated decals (square craters & battle stains!)
+        for (const d of decals) {
+          const sz = Math.max(6, Math.round(d.r * 1.4 / 3) * 3);
+          ctx.fillStyle = d.color;
+          ctx.fillRect(Math.round(d.x - sz / 2), Math.round(d.y - sz / 2), sz, sz);
+          ctx.fillRect(Math.round(d.x - sz / 2 + 3), Math.round(d.y - sz / 2 - 3), Math.max(3, sz - 6), 3);
+          ctx.fillRect(Math.round(d.x - sz / 2 + 3), Math.round(d.y + sz / 2), Math.max(3, sz - 6), 3);
+        }
+
+        // Stepped pixel laser sights for snipers during battle
+        if (phase === 'battle') {
+          for (const u of units) {
+            if (u.kind === 'sniper' && u.targetX !== null && u.cd < 0.7) {
+              const steps = 14;
+              ctx.fillStyle = u.team === 'blue' ? 'rgba(115,239,247,0.7)' : 'rgba(255,133,179,0.7)';
+              for (let s = 1; s < steps; s++) {
+                if (s % 2 === 0) continue;
+                const px = Math.round(u.x + (u.targetX - u.x) * (s / steps));
+                const py = Math.round(u.y + (u.targetY - u.y) * (s / steps));
+                ctx.fillRect(px - 1, py - 1, 3, 3);
+              }
+              ctx.fillStyle = '#fee761';
+              ctx.fillRect(Math.round(u.targetX - 3), Math.round(u.targetY - 3), 6, 6);
+            }
+          }
+        }
+
+        // 16-bit Explosive Red Fuel Barrels on the battlefield!
+        for (const b of barrels) {
+          if (b.exploded) continue;
+          if (b.hitFlash > 0) b.hitFlash = Math.max(0, b.hitFlash - 0.02);
+          const bx = Math.round(b.x);
+          const by = Math.round(b.y);
+          ctx.fillStyle = 'rgba(20, 14, 10, 0.35)';
+          ctx.fillRect(bx - 8, by + 6, 16, 4);
+          if (phase === 'prep' && Math.sin(simTime * 5 + bx) > -0.2) {
+            ctx.fillStyle = 'rgba(254, 231, 97, 0.5)';
+            ctx.fillRect(bx - 11, by - 10, 22, 2);
+            ctx.fillRect(bx - 11, by + 10, 22, 2);
+          }
+          ctx.fillStyle = '#181425';
+          ctx.fillRect(bx - 7, by - 9, 14, 17);
+          ctx.fillStyle = b.hitFlash > 0 ? '#ffffff' : '#dc2626';
+          ctx.fillRect(bx - 6, by - 7, 12, 13);
+          ctx.fillStyle = b.hitFlash > 0 ? '#fef08a' : '#ef4444';
+          ctx.fillRect(bx - 5, by - 7, 4, 13);
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(bx - 6, by - 8, 12, 2);
+          ctx.fillRect(bx - 6, by + 6, 12, 2);
+          ctx.fillStyle = '#fee761';
+          ctx.fillRect(bx - 6, by - 2, 12, 3);
+          ctx.fillStyle = '#181425';
+          ctx.fillRect(bx - 1, by - 1, 2, 2);
+          if (b.hp < b.maxHp) {
+            ctx.fillStyle = '#181425';
+            ctx.fillRect(bx - 8, by - 14, 16, 4);
+            ctx.fillStyle = '#f97316';
+            ctx.fillRect(bx - 7, by - 13, Math.max(1, Math.round(14 * (b.hp / b.maxHp))), 2);
+          }
+        }
+
+        // Sort units by Y for authentic 2.5D top-down pixel overlap!
+        units.sort((a, b) => a.y - b.y);
+        for (const u of units) {
+          const isBlue = u.team === 'blue';
+          const hit = u.hitFlash > 0;
+          const cheering = phase === 'ended';
+          const moving = phase === 'battle' && Math.hypot(u.vx, u.vy) > 6;
+          const frame = u.kind === 'wall' ? 0
+            : (phase === 'battle' ? Math.floor(u.movePhase * 0.45 + simTime * (u.kind === 'dragon' ? 5 : 2.5)) : Math.floor(simTime * (u.kind === 'dragon' ? 4 : 1.6) + u.bobSeed)) % 2;
+
+          // Choose crisp integer scale per unit class
+          const pxScale = u.kind === 'dragon' ? 3 : u.kind === 'cavalry' ? 2.5 : u.kind === 'wall' ? 2 : 2.5;
+          const spr = getPixelSprite(u.kind, u.team, frame, hit);
+          const drawW = Math.round(spr.width * pxScale);
+          const drawH = Math.round(spr.height * pxScale);
+
+          // Squash & stretch pop when newly painted!
+          const popScale = u.spawnPop < 1 ? (0.45 + Math.sin(u.spawnPop * Math.PI * 0.72) * 0.68) : 1;
+          const hop = u.kind === 'wall' ? 0
+            : cheering ? -Math.round(Math.abs(Math.sin(simTime * 11 + u.bobSeed)) * 7)
+            : moving ? -Math.round(Math.abs(Math.sin(u.movePhase)) * 3)
+            : u.atkAnim > 0.35 ? -2 : 0;
+          const lungeX = u.kind === 'wall' ? 0 : Math.round(u.facing * u.atkAnim * (u.kind === 'cavalry' ? 5 : 3));
+
+          // Crisp rectangular pixel shadow
+          const shW = Math.round(drawW * 0.72);
+          const shH = u.kind === 'dragon' ? 8 : 5;
+          ctx.fillStyle = 'rgba(24, 20, 37, 0.34)';
+          ctx.fillRect(Math.round(u.x - shW / 2), Math.round(u.y + drawH * 0.36), shW, shH);
+
+          // Draw crisp pixel sprite
+          ctx.save();
+          ctx.translate(Math.round(u.x + lungeX), Math.round(u.y + hop));
+          ctx.scale(u.kind === 'wall' ? popScale : u.facing * popScale, popScale);
+          ctx.drawImage(spr, -Math.round(drawW / 2), -Math.round(drawH / 2), drawW, drawH);
+
+          // Crisp pixel attack slash / muzzle flash / flame puff!
+          if (u.atkAnim > 0.25) {
+            if (u.kind === 'melee' || u.kind === 'cavalry') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(Math.round(drawW * 0.32), -10, 4, 16);
+              ctx.fillRect(Math.round(drawW * 0.32) + 4, -6, 3, 12);
+            } else if (u.kind === 'ninja') {
+              ctx.fillStyle = isBlue ? '#73eff7' : '#ff85b3';
+              ctx.fillRect(Math.round(drawW * 0.15), -11, 4, 4);
+              ctx.fillRect(Math.round(drawW * 0.25), -7, 4, 4);
+              ctx.fillRect(Math.round(drawW * 0.35), -3, 4, 4);
+              ctx.fillRect(Math.round(drawW * 0.25), 1, 4, 4);
+              ctx.fillRect(Math.round(drawW * 0.15), 5, 4, 4);
+            } else if (u.kind === 'sniper' || u.kind === 'flamer' || u.kind === 'dragon') {
+              ctx.fillStyle = '#fee761';
+              ctx.fillRect(Math.round(drawW * 0.42), -5, 8, 8);
+              ctx.fillStyle = '#fe8f32';
+              ctx.fillRect(Math.round(drawW * 0.48), -7, 5, 12);
+            }
+          }
+          ctx.restore();
+
+          // Victory pixel sparkle crown above happy survivors!
+          if (cheering && Math.sin(simTime * 10 + u.bobSeed) > 0.25) {
+            ctx.fillStyle = '#fee761';
+            ctx.fillRect(Math.round(u.x - 2), Math.round(u.y + hop - drawH * 0.58 - 6), 4, 4);
+            ctx.fillRect(Math.round(u.x - 6), Math.round(u.y + hop - drawH * 0.58 - 2), 3, 3);
+            ctx.fillRect(Math.round(u.x + 3), Math.round(u.y + hop - drawH * 0.58 - 2), 3, 3);
+          }
+
+          // Damage cracks overlay on castle wall
+          if (u.kind === 'wall' && u.hp < u.maxHp * 0.72) {
+            ctx.fillStyle = '#181425';
+            ctx.fillRect(Math.round(u.x - 3), Math.round(u.y - 6), 3, 6);
+            ctx.fillRect(Math.round(u.x), Math.round(u.y), 3, 6);
+          }
+
+          // Stepped pixel HP bar with crisp dark outline
+          if (u.hp < u.maxHp) {
+            const bw = u.kind === 'dragon' ? 42 : 18;
+            const bx = Math.round(u.x - bw / 2);
+            const by = Math.round(u.y + hop - drawH / 2 - 7);
+            ctx.fillStyle = '#181425';
+            ctx.fillRect(bx - 1, by - 1, bw + 2, 5);
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(bx, by, bw, 3);
+            ctx.fillStyle = isBlue ? '#73eff7' : '#ff6b81';
+            ctx.fillRect(bx, by, Math.max(1, Math.round(bw * Math.max(0, u.hp / u.maxHp))), 3);
+          }
+        }
+
+        // Cute rising pixel ghost souls on KO!
+        for (const g of ghosts) {
+          const gs = getPixelSprite('ghost', g.team, 0, false);
+          ctx.globalAlpha = Math.max(0, g.life / g.maxLife) * 0.85;
+          ctx.drawImage(gs, Math.round(g.x - 8), Math.round(g.y - 8), 16, 14);
+        }
+        ctx.globalAlpha = 1;
+
+        // Chunky Pixel Projectiles
+        for (const p of projectiles) {
+          if (p.kind === 'beam') {
+            ctx.globalAlpha = Math.max(0, p.life / 0.16);
+            const steps = 16;
+            ctx.fillStyle = p.team === 'blue' ? '#73eff7' : '#ff85b3';
+            for (let s = 0; s <= steps; s++) {
+              const bx = Math.round(p.x1 + (p.x2 - p.x1) * (s / steps));
+              const by = Math.round(p.y1 + (p.y2 - p.y1) * (s / steps));
+              ctx.fillRect(bx - 2, by - 2, 4, 4);
+            }
+            ctx.globalAlpha = 1;
+          } else if (p.kind === 'arrow') {
+            const ang = Math.atan2(p.vy, p.vx);
+            ctx.save(); ctx.translate(Math.round(p.x), Math.round(p.y)); ctx.rotate(ang);
+            ctx.fillStyle = '#5a3420'; ctx.fillRect(-6, -1, 10, 3);
+            ctx.fillStyle = '#fee761'; ctx.fillRect(3, -2, 4, 5);
+            ctx.fillStyle = p.team === 'blue' ? '#73eff7' : '#ff85b3'; ctx.fillRect(-8, -2, 3, 5);
+            ctx.restore();
+          } else if (p.kind === 'bomb') {
+            const bx = Math.round(p.x); const by = Math.round(p.y);
+            ctx.fillStyle = '#181425'; ctx.fillRect(bx - 5, by - 5, 10, 10);
+            ctx.fillStyle = '#64748b'; ctx.fillRect(bx - 3, by - 3, 3, 3);
+            ctx.fillStyle = Math.floor(simTime * 20) % 2 === 0 ? '#fe8f32' : '#fee761';
+            ctx.fillRect(bx, by - 9, 4, 4);
+          } else if (p.kind === 'fireball') {
+            const fx = Math.round(p.x); const fy = Math.round(p.y);
+            ctx.fillStyle = '#e43b44'; ctx.fillRect(fx - 8, fy - 8, 16, 16);
+            ctx.fillStyle = '#fe8f32'; ctx.fillRect(fx - 6, fy - 6, 12, 12);
+            ctx.fillStyle = '#fee761'; ctx.fillRect(fx - 3, fy - 3, 6, 6);
+          }
+        }
+
+        // Chunky Square Pixel Particles
+        for (const pt of particles) {
+          ctx.fillStyle = pt.color;
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          const sz = Math.max(3, Math.round(pt.r * 1.4));
+          ctx.fillRect(Math.round(pt.x - sz / 2), Math.round(pt.y - sz / 2), sz, sz);
+        }
+        ctx.globalAlpha = 1;
+
+        // Crisp hard-shadow floating pixel text
+        ctx.font = '900 13px monospace';
+        ctx.textAlign = 'center';
+        for (const ft of floatingTexts) {
+          ctx.globalAlpha = Math.max(0, ft.life / 0.9);
+          ctx.fillStyle = '#181425';
+          ctx.fillText(ft.text, Math.round(ft.x) + 2, Math.round(ft.y) + 2);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
+        }
+        ctx.globalAlpha = 1;
+
+        // Ambient drifting golden desert dust motes + cinematic sunset vignette
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.28)';
+        for (let i = 0; i < 14; i++) {
+          const dx = ((i * 97 + simTime * (14 + (i % 5) * 4)) % (width + 20)) - 10;
+          const dy = (i * 53 + Math.sin(simTime * 0.8 + i) * 14) % height;
+          ctx.fillRect(Math.round(dx), Math.round(dy), i % 3 === 0 ? 3 : 2, 2);
+        }
+        const sunGlow = ctx.createRadialGradient(width * 0.08, height * 0.08, 10, width * 0.08, height * 0.08, width * 0.65);
+        sunGlow.addColorStop(0, 'rgba(251, 191, 36, 0.14)');
+        sunGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = sunGlow;
+        ctx.fillRect(0, 0, width, height);
+        const vig = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.34, width / 2, height / 2, Math.max(width, height) * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(9,13,17,0.34)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.restore();
+      }
+
+      function loop(ts) {
+        if (!lastFrame) lastFrame = ts;
+        const dt = Math.min(0.05, (ts - lastFrame) / 1000);
+        lastFrame = ts;
+        // Advance spawn squash-and-stretch pop & ghost puffs in all phases!
+        for (const u of units) {
+          if (u.spawnPop < 1) u.spawnPop = Math.min(1, u.spawnPop + dt * 5);
+        }
+        for (let i = ghosts.length - 1; i >= 0; i--) {
+          ghosts[i].y -= 28 * dt;
+          ghosts[i].x += Math.sin(simTime * 10 + i) * 14 * dt;
+          ghosts[i].life -= dt;
+          if (ghosts[i].life <= 0) ghosts.splice(i, 1);
+        }
+        if (screenShake > 0) {
+          screenShake *= Math.pow(0.002, dt);
+          if (screenShake < 0.25) screenShake = 0;
+        }
+        if (phase === 'battle') {
+          stepBattle(dt);
+        } else {
+          simTime += dt;
+        }
+        drawArena();
+        requestAnimationFrame(loop);
+      }
+
+      // Simulated Rewarded Video Ad Hook (tt.createRewardedVideoAd / wx.createRewardedVideoAd)
+      function triggerRewardedAd(label, onReward) {
+        ensureAudio();
+        document.getElementById('adPlacementLabel').textContent = `正在播放广告位：${label}`;
+        const bar = document.getElementById('adProgressBar');
+        bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = 'adBar 2s linear forwards';
+        const cd = document.getElementById('adCountdown');
+        let sec = 2; cd.textContent = `${sec}s`;
+        adModal.classList.remove('hidden');
+        const iv = setInterval(() => { sec--; cd.textContent = `${Math.max(0, sec)}s`; }, 1000);
+        setTimeout(() => {
+          clearInterval(iv);
+          adModal.classList.add('hidden');
+          adWatchCount += 1;
+          persist();
+          sfx.coin();
+          onReward();
+        }, 2050);
+      }
+
+      // UI Events
+      document.getElementById('startCampaignBtn').addEventListener('click', () => {
+        ensureAudio(); startModal.classList.add('hidden'); resizeCanvas(); loadLevel(1);
+      });
+      document.getElementById('startSandboxBtn').addEventListener('click', () => {
+        ensureAudio(); startModal.classList.add('hidden'); resizeCanvas(); loadSandbox('ninja_vs_dragon');
+      });
+      document.getElementById('modeCampaignBtn').addEventListener('click', () => { ensureAudio(); loadLevel(currentLevel); });
+      document.getElementById('modeSandboxBtn').addEventListener('click', () => { ensureAudio(); loadSandbox('ninja_vs_dragon'); });
+
+      paintBlueBtn.addEventListener('click', () => { erasing = false; paintTeam = 'blue'; updateBrushButtons(); });
+      paintRedBtn.addEventListener('click', () => { erasing = false; paintTeam = 'red'; updateBrushButtons(); });
+      document.getElementById('clearBtn').addEventListener('click', () => {
+        if (phase !== 'prep') return;
+        let refund = 0;
+        units = units.filter(u => {
+          if (u.locked) return true;
+          if (usesBudget()) refund += getType(u.typeId).cost;
+          return false;
+        });
+        inkBudget += refund;
+        decals = [];
+        updateHud();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => { ensureAudio(); loadSandbox(btn.dataset.preset); });
+      });
+
+      battleBtn.addEventListener('click', () => {
+        ensureAudio();
+        if (phase === 'prep') {
+          const b = units.filter(u => u.team === 'blue' && u.kind !== 'wall').length;
+          const r = units.filter(u => u.team === 'red' && u.kind !== 'wall').length;
+          if (b === 0 || r === 0) {
+            showToast('蓝红双方都至少要有 1 个作战兵种才能开战！');
+            return;
+          }
+          blueprint = units.map(u => ({ typeId: u.typeId, team: u.team, x: u.x, y: u.y, locked: u.locked }));
+          blueprintBarrels = barrels.map(b => ({ x: b.x, y: b.y }));
+          initialBlueCount = b;
+          initialRedCount = r;
+          killCounts = {};
+          barrelKills = 0;
+          battleElapsed = 0;
+          waveSpawned = false;
+          phase = 'battle';
+          sfx.horn();
+          hintPillEl.textContent = '交火开始！引爆红油桶，或点下方空袭 / 武直支援';
+          updateModeUI();
+        } else {
+          // Instant restore from blueprint!
+          phase = 'prep';
+          battleElapsed = 0;
+          waveSpawned = false;
+          projectiles = []; particles = []; floatingTexts = []; ghosts = []; decals = [];
+          units = blueprint.map(bp => makeUnit(bp.typeId, bp.team, bp.x, bp.y, bp.locked));
+          barrels = blueprintBarrels.map(b => makeBarrel(b.x, b.y));
+          resultModal.classList.add('hidden');
+          hintPillEl.textContent = '已恢复部署，可继续微调再行动！';
+          updateModeUI();
+          updateHud();
+        }
+      });
+
+      speedBtn.addEventListener('click', () => {
+        battleSpeed = battleSpeed === 1 ? 2 : battleSpeed === 2 ? 3 : 1;
+        updateActionButtons();
+      });
+
+      adInkOrMeteorBtn.addEventListener('click', () => {
+        if (phase === 'ended') {
+          showToast('先点「再打一局」重新开战哦！');
+          return;
+        }
+        if (phase === 'prep' && usesBudget()) {
+          triggerRewardedAd('+150 军费扩编', () => {
+            inkBudget += 150;
+            updateHud();
+            showToast('💰 军费 +150，继续扩编部队吧！');
+          });
+        } else {
+          triggerRewardedAd('呼叫战术空袭', () => { triggerMeteorStrike(); });
+        }
+      });
+
+      document.getElementById('adDragonBtn').addEventListener('click', () => {
+        if (phase === 'ended') {
+          showToast('先点「再打一局」再呼叫武直！');
+          return;
+        }
+        if (phase === 'prep' && mode === 'sandbox') {
+          triggerDragonDrop();
+          return;
+        }
+        triggerRewardedAd('呼叫武直支援', () => {
+          dragonUnlockedThisRound = true;
+          triggerDragonDrop();
+          renderUnitDock();
+        });
+      });
+
+      document.getElementById('resultAdBtn').addEventListener('click', () => {
+        const btn = document.getElementById('resultAdBtn');
+        if (btn.disabled) return;
+        const rwd = Number(btn.dataset.reward || 0);
+        triggerRewardedAd('结算双倍领金币', () => {
+          coins += rwd;
+          persist();
+          updateHud();
+          btn.disabled = true;
+          btn.textContent = '已双倍领取！';
+          showToast(`再入账 +¥${rwd}！`);
+        });
+      });
+      document.getElementById('resultReplayBtn').addEventListener('click', () => {
+        resultModal.classList.add('hidden');
+        phase = 'prep';
+        battleElapsed = 0;
+        waveSpawned = false;
+        projectiles = []; particles = []; floatingTexts = []; ghosts = []; decals = [];
+        units = blueprint.map(bp => makeUnit(bp.typeId, bp.team, bp.x, bp.y, bp.locked));
+        barrels = blueprintBarrels.map(b => makeBarrel(b.x, b.y));
+        updateModeUI();
+        updateHud();
+      });
+      document.getElementById('resultNextBtn').addEventListener('click', () => {
+        resultModal.classList.add('hidden');
+        loadLevel(Math.min(LEVELS.length, currentLevel + 1));
+      });
+
+      document.getElementById('muteBtn').addEventListener('click', e => {
+        muted = !muted;
+        e.currentTarget.textContent = muted ? '🔇' : '🔊';
+      });
+      document.getElementById('adStatsBtn').addEventListener('click', () => {
+        document.getElementById('statAdCount').textContent = `${adWatchCount} 次`;
+        document.getElementById('statAdRev').textContent = `¥${(adWatchCount * 0.08).toFixed(2)}`;
+        adStatsModal.classList.remove('hidden');
+      });
+      document.getElementById('closeAdStatsBtn').addEventListener('click', () => adStatsModal.classList.add('hidden'));
+
+      // Async Friend Challenge Modal Logic (Douyin Share Loop)
+      const challengeModal = document.getElementById('challengeModal');
+      const tabSendBtn = document.getElementById('tabSendChallenge');
+      const tabJoinBtn = document.getElementById('tabJoinChallenge');
+      const sendPanel = document.getElementById('sendChallengePanel');
+      const joinPanel = document.getElementById('joinChallengePanel');
+      const challengerNameInput = document.getElementById('challengerNameInput');
+      const challengeCodeOut = document.getElementById('challengeCodeOut');
+      const challengeCodeIn = document.getElementById('challengeCodeIn');
+      const shareCardTitle = document.getElementById('shareCardTitle');
+      const shareCardCount = document.getElementById('shareCardCount');
+      const shareCardBudget = document.getElementById('shareCardBudget');
+
+      function refreshChallengeExport() {
+        const res = encodeChallenge(challengerNameInput.value.trim() || '指挥官');
+        if (!res) {
+          challengeCodeOut.value = '';
+          shareCardTitle.textContent = '先在左侧战区部署蓝军，再生成你的挑战书！';
+          shareCardCount.textContent = '共 0 兵';
+          shareCardBudget.textContent = '同等军费 0';
+          return;
+        }
+        challengeCodeOut.value = res.code;
+        shareCardTitle.textContent = `「${res.name}」布好了价值 ${res.budget} 军费的现代防线，敢不敢来破？`;
+        shareCardCount.textContent = `共 ${res.count} 兵`;
+        shareCardBudget.textContent = `同等军费 ${res.budget}`;
+      }
+
+      function setChallengeTab(tab) {
+        const isSend = tab === 'send';
+        sendPanel.classList.toggle('hidden', !isSend);
+        joinPanel.classList.toggle('hidden', isSend);
+        tabSendBtn.className = isSend
+          ? 'py-1.5 rounded-md font-black cursor-pointer transition bg-[#fee761] text-[#261606]'
+          : 'py-1.5 rounded-md font-black cursor-pointer transition text-[#d8c3a0]';
+        tabJoinBtn.className = !isSend
+          ? 'py-1.5 rounded-md font-black cursor-pointer transition bg-[#fee761] text-[#261606]'
+          : 'py-1.5 rounded-md font-black cursor-pointer transition text-[#d8c3a0]';
+        if (isSend) refreshChallengeExport();
+      }
+
+      function openChallengeModal(tab = 'send') {
+        ensureAudio();
+        setChallengeTab(tab);
+        challengeModal.classList.remove('hidden');
+      }
+
+      document.getElementById('challengeBtn').addEventListener('click', () => {
+        const hasBlue = units.some(u => u.team === 'blue') || blueprint.some(u => u.team === 'blue');
+        openChallengeModal(hasBlue ? 'send' : 'join');
+      });
+      document.getElementById('resultChallengeBtn').addEventListener('click', () => {
+        resultModal.classList.add('hidden');
+        openChallengeModal('send');
+      });
+      document.getElementById('closeChallengeBtn').addEventListener('click', () => challengeModal.classList.add('hidden'));
+      tabSendBtn.addEventListener('click', () => setChallengeTab('send'));
+      tabJoinBtn.addEventListener('click', () => setChallengeTab('join'));
+      challengerNameInput.addEventListener('input', refreshChallengeExport);
+
+      document.getElementById('copyChallengeBtn').addEventListener('click', () => {
+        const code = challengeCodeOut.value.trim();
+        if (!code) {
+          showToast('先部署至少 1 名蓝方兵力再生成挑战码！');
+          return;
+        }
+        const doReward = () => {
+          if (code !== lastSharedCode) {
+            lastSharedCode = code;
+            coins += 100;
+            persist();
+            updateHud();
+            sfx.coin();
+            showToast('✅ 已复制挑战码！模拟分享奖励 +¥100');
+          } else {
+            showToast('✅ 已重新复制挑战码，快发给好友！');
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(doReward).catch(() => {
+            challengeCodeOut.select();
+            document.execCommand('copy');
+            doReward();
+          });
+        } else {
+          challengeCodeOut.select();
+          document.execCommand('copy');
+          doReward();
+        }
+      });
+
+      document.getElementById('demoArmorBtn').addEventListener('click', () => {
+        challengeModal.classList.add('hidden');
+        loadChallenge(makeDemoChallenge('armor'));
+        showToast('🔥 已加载「铁甲老王」破甲重装阵，布阵迎战！');
+      });
+      document.getElementById('demoSniperBtn').addEventListener('click', () => {
+        challengeModal.classList.add('hidden');
+        loadChallenge(makeDemoChallenge('sniper'));
+        showToast('🎯 已加载「鹰眼阿杰」狙击火网阵，布阵迎战！');
+      });
+      document.getElementById('loadChallengeBtn').addEventListener('click', () => {
+        try {
+          const data = decodeChallenge(challengeCodeIn.value);
+          challengeModal.classList.add('hidden');
+          loadChallenge(data);
+          showToast(`⚔ 已加载「${data.name}」的阵型，开战破阵！`);
+        } catch (err) {
+          showToast(`无法读取：${err.message}`);
+        }
+      });
+
+      // Armory Unit Upgrade Shop Logic (v2.0 Meta Progression)
+      const armoryModal = document.getElementById('armoryModal');
+      const armoryListEl = document.getElementById('armoryList');
+      const armoryCoinsEl = document.getElementById('armoryCoins');
+
+      function applyUpgradeToDeployedBlue(typeId) {
+        const spec = getType(typeId);
+        const starLv = getUpgradeLv(typeId);
+        const st = getUpgradedStats(spec, starLv);
+        units.forEach(u => {
+          if (u.team === 'blue' && u.typeId === typeId && phase === 'prep') {
+            u.hp = st.hp;
+            u.maxHp = st.hp;
+            u.dmg = st.dmg;
+            u.atkCd = st.atkCd;
+            u.starLv = starLv;
+          }
+        });
+      }
+
+      function renderArmory() {
+        armoryCoinsEl.textContent = `¥${coins}`;
+        armoryListEl.innerHTML = '';
+        UNIT_TYPES.forEach(u => {
+          const lv = getUpgradeLv(u.id);
+          const cost = getUpgradeCost(u.id);
+          const cur = getUpgradedStats(u, lv);
+          const nxt = cost !== null ? getUpgradedStats(u, lv + 1) : null;
+          const row = document.createElement('div');
+          row.className = 'wood-panel rounded-xl px-2.5 py-2 flex items-center gap-2.5';
+          const iconSrc = getPixelSprite(u.kind, 'blue', 0, false).toDataURL();
+          const statTxt = u.dmg > 0
+            ? (nxt ? `HP ${cur.hp}→<span class="text-[#86efac]">${nxt.hp}</span> · 攻 ${cur.dmg}→<span class="text-[#86efac]">${nxt.dmg}</span>` : `HP ${cur.hp} · 攻 ${cur.dmg} · 满级`)
+            : (nxt ? `HP ${cur.hp}→<span class="text-[#86efac]">${nxt.hp}</span>` : `HP ${cur.hp} · 满级`);
+          row.innerHTML = `
+            <div class="w-10 h-10 rounded-lg bg-[#0f130f] border border-[#4a5443] flex items-center justify-center shrink-0">
+              <img src="${iconSrc}" class="pixel-icon h-7 w-auto" alt="${u.name}" />
+            </div>
+            <div class="min-w-0 flex-1 leading-tight">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-black text-[#f4f7ef]">${u.name}</span>
+                <span class="text-[10px] font-black text-[#fee761] tracking-tighter">${'★'.repeat(lv + 1)}${'☆'.repeat(MAX_UPGRADE - lv)}</span>
+              </div>
+              <div class="text-[10px] font-mono text-[#c9d4be] mt-0.5 truncate">${statTxt}</div>
+            </div>
+            <button type="button" data-upg="${u.id}" ${cost === null ? 'disabled' : ''}
+              class="btn-3d ${cost === null ? 'btn-wood opacity-60 cursor-default' : coins >= cost ? 'btn-gold' : 'btn-wood opacity-75'} px-2.5 py-1.5 rounded-lg text-[11px] font-black shrink-0 whitespace-nowrap">
+              ${cost === null ? '已满级' : `升级 ¥${cost}`}
+            </button>
+          `;
+          const btn = row.querySelector('button');
+          if (cost !== null) {
+            btn.addEventListener('click', () => {
+              ensureAudio();
+              if (coins < cost) {
+                showToast('金币不足！可看下方广告领 +200 金币');
+                return;
+              }
+              coins -= cost;
+              upgrades[u.id] = lv + 1;
+              persist();
+              applyUpgradeToDeployedBlue(u.id);
+              sfx.coin();
+              renderArmory();
+              renderUnitDock();
+              updateHud();
+              showToast(`⬆️ ${u.name} 升至 ★${lv + 2}！战力大幅提升`);
+            });
+          }
+          armoryListEl.appendChild(row);
+        });
+      }
+
+      document.getElementById('armoryBtn').addEventListener('click', () => {
+        ensureAudio();
+        renderArmory();
+        armoryModal.classList.remove('hidden');
+      });
+      document.getElementById('closeArmoryBtn').addEventListener('click', () => armoryModal.classList.add('hidden'));
+      document.getElementById('armoryAdCoinBtn').addEventListener('click', () => {
+        triggerRewardedAd('军械库领金币', () => {
+          coins += 200;
+          persist();
+          renderArmory();
+          updateHud();
+          showToast('💰 金币 +200，快去强化你的王牌兵种！');
+        });
+      });
+
+      // ===== Cinematic Splash / Intro Video Engine (Canvas2D + High-Res Key Art + Synced Audio) =====
+      const introOverlay = document.getElementById('introOverlay');
+      const introCanvas = document.getElementById('introCanvas');
+      const introCtx = introCanvas.getContext('2d');
+      const introCaptionEl = document.getElementById('introCaption');
+      const introProgressEl = document.getElementById('introProgress');
+      const introTimecodeEl = document.getElementById('introTimecode');
+      const introSoundBtn = document.getElementById('introSoundBtn');
+      const INTRO_DUR = 6.6;
+      const introImgRadar = new Image();
+      const introImgBattle = new Image();
+      introImgRadar.src = './assets/intro_radar.jpg';
+      introImgBattle.src = './assets/intro_battle.jpg';
+      const introEmbers = Array.from({ length: 42 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: 0.04 + Math.random() * 0.14,
+        vy: -(0.08 + Math.random() * 0.22),
+        sz: 1.5 + (i % 4) * 1.1,
+        hue: i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#fb923c' : '#ef4444'
+      }));
+      let introRunning = false;
+      let introStartTs = 0;
+      let introRaf = 0;
+      let introBeatPlayed = { s0: false, s1: false, s2: false, s3: false };
+      let introAudioOn = false;
+
+      function playIntroCue(kind) {
+        if (!introAudioOn || muted) return;
+        ensureAudio();
+        if (kind === 'radar') {
+          playNote(68, 1.3, 'sine', 0.22, 46, 260, 0);
+          playNote(1380, 0.14, 'sine', 0.07, null, 3400, 0.1);
+          playNote(1380, 0.14, 'sine', 0.06, null, 3400, 0.55);
+          playNoise(0.35, 1800, 600, 0.04, 'bandpass', 1.8, 0);
+        } else if (kind === 'outpost') {
+          playNote(73.42, 1.8, 'triangle', 0.14, 65.41, 320, 0);
+          playNoise(1.4, 340, 180, 0.055, 'lowpass', 1.0, 0);
+        } else if (kind === 'clash') {
+          sfx.boom();
+          playNote(110, 0.45, 'sawtooth', 0.08, 40, 620, 0);
+          for (let i = 0; i < 4; i++) {
+            playNoise(0.05, 3800, 700, 0.11, 'bandpass', 1.0, 0.18 + i * 0.11);
+          }
+          playNoise(0.18, 280, 110, 0.09, 'lowpass', 1.2, 0.6);
+          playNoise(0.18, 260, 100, 0.08, 'lowpass', 1.2, 0.85);
+        } else if (kind === 'slam') {
+          sfx.boom();
+          [130.81, 196.0, 261.63, 392.0].forEach(f => {
+            playNote(f, 0.9, 'triangle', 0.12, f * 0.99, 1800, 0.04);
+          });
+        }
+      }
+
+      function drawCover(c, img, w, h, zoom = 1, panX = 0, panY = 0) {
+        if (!img.complete || !img.naturalWidth) return false;
+        const ir = img.naturalWidth / img.naturalHeight;
+        const cr = w / h;
+        let dw, dh;
+        if (ir > cr) { dh = h * zoom; dw = dh * ir; }
+        else { dw = w * zoom; dh = dw / ir; }
+        const ox = (w - dw) / 2 + panX * (dw - w) * 0.5;
+        const oy = (h - dh) / 2 + panY * (dh - h) * 0.5;
+        c.drawImage(img, ox, oy, dw, dh);
+        return true;
+      }
+
+      function stopIntro() {
+        introRunning = false;
+        if (introRaf) cancelAnimationFrame(introRaf);
+        introOverlay.style.opacity = '0';
+        introOverlay.style.pointerEvents = 'none';
+        setTimeout(() => introOverlay.classList.add('hidden'), 480);
+      }
+
+      function tickIntro(ts) {
+        if (!introRunning) return;
+        if (!introStartTs) introStartTs = ts;
+        const t = (ts - introStartTs) / 1000;
+        if (t >= INTRO_DUR) {
+          stopIntro();
+          return;
+        }
+        const rect = introCanvas.getBoundingClientRect();
+        const cw = Math.max(300, Math.round(rect.width));
+        const ch = Math.max(500, Math.round(rect.height));
+        const idpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (introCanvas.width !== Math.round(cw * idpr) || introCanvas.height !== Math.round(ch * idpr)) {
+          introCanvas.width = Math.round(cw * idpr);
+          introCanvas.height = Math.round(ch * idpr);
+        }
+        const c = introCtx;
+        c.setTransform(idpr, 0, 0, idpr, 0, 0);
+        c.fillStyle = '#070b0f';
+        c.fillRect(0, 0, cw, ch);
+
+        const mm = String(Math.floor(t)).padStart(2, '0');
+        const ff = String(Math.floor((t % 1) * 30)).padStart(2, '0');
+        introTimecodeEl.textContent = `00:${mm}:${ff}`;
+        introProgressEl.style.width = `${Math.min(100, (t / INTRO_DUR) * 100).toFixed(1)}%`;
+
+        if (t < 1.25) {
+          if (!introBeatPlayed.s0) { introBeatPlayed.s0 = true; playIntroCue('radar'); }
+          const p = t / 1.25;
+          introCaptionEl.textContent = '卫星链路已建立 · 锁定战区 SECTOR-07';
+          // Tactical radar rings + sweeping sonar cone
+          const cx = cw / 2, cy = ch * 0.47;
+          const R = Math.min(cw, ch) * 0.36;
+          c.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+          c.lineWidth = 1;
+          for (let x = 0; x < cw; x += 32) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, ch); c.stroke(); }
+          for (let y = 0; y < ch; y += 32) { c.beginPath(); c.moveTo(0, y); c.lineTo(cw, y); c.stroke(); }
+          for (let ri = 1; ri <= 3; ri++) {
+            c.strokeStyle = `rgba(56, 189, 248, ${0.28 + ri * 0.1})`;
+            c.lineWidth = ri === 3 ? 2 : 1;
+            c.beginPath(); c.arc(cx, cy, R * (ri / 3) * (0.4 + p * 0.6), 0, Math.PI * 2); c.stroke();
+          }
+          const ang = t * 5.2 - Math.PI / 2;
+          const grad = c.createRadialGradient(cx, cy, 2, cx, cy, R);
+          grad.addColorStop(0, 'rgba(56,189,248,0.45)');
+          grad.addColorStop(1, 'rgba(56,189,248,0.02)');
+          c.fillStyle = grad;
+          c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, ang - 0.55, ang); c.closePath(); c.fill();
+          c.strokeStyle = '#fbbf24';
+          c.lineWidth = 2;
+          c.beginPath(); c.moveTo(cx - 18, cy); c.lineTo(cx - 6, cy); c.moveTo(cx + 6, cy); c.lineTo(cx + 18, cy);
+          c.moveTo(cx, cy - 18); c.lineTo(cx, cy - 6); c.moveTo(cx, cy + 6); c.lineTo(cx, cy + 18); c.stroke();
+          // Boot emblem
+          c.globalAlpha = Math.min(1, p * 2.2);
+          c.fillStyle = '#fde047';
+          c.font = '900 13px monospace';
+          c.textAlign = 'center';
+          c.fillText('TACTICAL WARZONE COMMAND', cx, cy + R + 28);
+          c.globalAlpha = 1;
+        } else if (t < 3.35) {
+          if (!introBeatPlayed.s1) { introBeatPlayed.s1 = true; playIntroCue('outpost'); }
+          const p = (t - 1.25) / 2.1;
+          introCaptionEl.textContent = '前线雷达失联 · 特遣装甲连全速逼近';
+          drawCover(c, introImgRadar, cw, ch, 1.05 + p * 0.14, -0.35 + p * 0.55, 0.25 - p * 0.35);
+          // Warm dust light sweep
+          const g = c.createLinearGradient(0, 0, cw, ch);
+          g.addColorStop(0, 'rgba(14,165,233,0.16)');
+          g.addColorStop(0.5, 'rgba(0,0,0,0)');
+          g.addColorStop(1, 'rgba(251,146,60,0.22)');
+          c.fillStyle = g;
+          c.fillRect(0, 0, cw, ch);
+          // Crossfade from radar
+          if (p < 0.16) {
+            c.fillStyle = `rgba(7,11,15,${(1 - p / 0.16).toFixed(2)})`;
+            c.fillRect(0, 0, cw, ch);
+          }
+        } else if (t < 5.35) {
+          if (!introBeatPlayed.s2) { introBeatPlayed.s2 = true; playIntroCue('clash'); }
+          const p = (t - 3.35) / 2.0;
+          introCaptionEl.textContent = '火力全开 · 引爆红油桶 · 夺回制空权';
+          const shake = Math.max(0, 1 - p * 2.2) * 10;
+          c.save();
+          if (shake > 0.3) c.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+          drawCover(c, introImgBattle, cw, ch, 1.18 - p * 0.1, 0.2 - p * 0.35, -0.1 + p * 0.2);
+          // Live diagonal tracer streaks fired by Apache!
+          for (let i = 0; i < 4; i++) {
+            const tp = ((p * 2.8 + i * 0.26) % 1);
+            const x0 = cw * (0.48 - i * 0.03) + tp * cw * 0.45;
+            const y0 = ch * (0.37 + i * 0.025) + tp * ch * 0.22;
+            c.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+            c.lineWidth = 2.5;
+            c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + 28, y0 + 14); c.stroke();
+          }
+          // Flying glowing embers
+          for (const em of introEmbers) {
+            const ex = ((em.x + p * em.vx * 1.4) % 1) * cw;
+            const ey = ((em.y + p * em.vy * 1.6 + 2) % 1) * ch;
+            c.fillStyle = em.hue;
+            c.globalAlpha = 0.85;
+            c.fillRect(ex, ey, em.sz, em.sz);
+          }
+          c.globalAlpha = 1;
+          c.restore();
+          // Impact flash on cut!
+          if (p < 0.18) {
+            c.fillStyle = `rgba(254, 215, 170, ${((1 - p / 0.18) * 0.85).toFixed(2)})`;
+            c.fillRect(0, 0, cw, ch);
+          }
+        } else {
+          if (!introBeatPlayed.s3) { introBeatPlayed.s3 = true; playIntroCue('slam'); }
+          const p = (t - 5.35) / (INTRO_DUR - 5.35);
+          introCaptionEl.textContent = 'DRAW · DEPLOY · CONQUER';
+          drawCover(c, introImgBattle, cw, ch, 1.08 + p * 0.04, 0, 0);
+          c.fillStyle = `rgba(8, 12, 18, ${(0.52 + p * 0.24).toFixed(2)})`;
+          c.fillRect(0, 0, cw, ch);
+          const scale = p < 0.22 ? 1.65 - (p / 0.22) * 0.65 : 1 + Math.sin(p * Math.PI) * 0.02;
+          c.save();
+          c.translate(cw / 2, ch * 0.46);
+          c.scale(scale, scale);
+          c.textAlign = 'center';
+          c.font = '900 12px monospace';
+          c.fillStyle = '#38bdf8';
+          c.fillText('PEN WARZONE · v3.0', 0, -40);
+          c.font = '900 50px sans-serif';
+          c.fillStyle = '#090d11';
+          c.fillText('笔尖战区', 3, 6);
+          const tg = c.createLinearGradient(0, -34, 0, 14);
+          tg.addColorStop(0, '#fef9c3');
+          tg.addColorStop(0.55, '#fbbf24');
+          tg.addColorStop(1, '#d97706');
+          c.fillStyle = tg;
+          c.fillText('笔尖战区', 0, 2);
+          c.font = '900 12px sans-serif';
+          c.fillStyle = '#e2e8f0';
+          c.fillText('现代战争 · 16-BIT 像素推演', 0, 34);
+          c.restore();
+        }
+        introRaf = requestAnimationFrame(tickIntro);
+      }
+
+      function startIntro(withSound = false) {
+        introBeatPlayed = { s0: false, s1: false, s2: false, s3: false };
+        introStartTs = 0;
+        introRunning = true;
+        if (withSound) {
+          introAudioOn = true;
+          muted = false;
+          ensureAudio();
+          introSoundBtn.textContent = '🔊 配乐已开';
+        }
+        introOverlay.classList.remove('hidden');
+        introOverlay.style.pointerEvents = 'auto';
+        introOverlay.style.opacity = '1';
+        if (introRaf) cancelAnimationFrame(introRaf);
+        introRaf = requestAnimationFrame(tickIntro);
+      }
+
+      introSoundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        introAudioOn = !introAudioOn;
+        if (introAudioOn) {
+          muted = false;
+          ensureAudio();
+          introSoundBtn.textContent = '🔊 配乐已开';
+          playIntroCue('radar');
+        } else {
+          introSoundBtn.textContent = '🔇 开启配乐';
+        }
+      });
+      document.getElementById('introSkipBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        ensureAudio();
+        stopIntro();
+      });
+      document.getElementById('replayIntroBtn').addEventListener('click', () => startIntro(true));
+
+      window.addEventListener('resize', resizeCanvas);
+      // Hydrate UI crest & welcome diorama with real 16-bit pixel sprites!
+      document.getElementById('headerCrestImg').src = getPixelSprite('cavalry', 'blue', 0, false).toDataURL();
+      document.getElementById('heroLeftImg').src = getPixelSprite('cavalry', 'blue', 1, false).toDataURL();
+      document.getElementById('heroRightImg').src = getPixelSprite('dragon', 'red', 0, false).toDataURL();
+
+      resizeCanvas();
+      updateModeUI();
+      renderUnitDock();
+      renderLevelPills();
+      updateHud();
+      requestAnimationFrame(loop);
+      startIntro(false);
+    })();
+  </script>
+</body>
+</html>
