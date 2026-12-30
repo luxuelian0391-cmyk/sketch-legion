@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>笔尖战区 3D · 八大战区 · 战地影音版 5.3</title>
+  <title>笔尖战区 3D · 八大战区 · 连环压制版 5.4</title>
   <script src="./tailwindcss.min.js"></script>
   <script src="./three.min.js"></script>
   <style>
@@ -441,6 +441,25 @@ body[data-paused=yes] #pausedFlag{display:block}
       #filmMix button{font-size:11px;padding:0 8px}
     }
     @media(max-width:330px){#filmSkies button{padding:0 6px}#filmMix button{padding:0 5px}}
+    /* Suppression training and debrief */
+    #pressureDrill{position:absolute;right:16px;bottom:16px;color:#a5f6ee;letter-spacing:.07em;min-height:41px;text-shadow:0 1px #001620;padding:0 14px;border:1px solid #77ede0a6;background:#092028e8;backdrop-filter:blur(10px);font-size:14px;box-shadow:0 4px 15px #0004}
+    #pressureDrill:hover{background:#104452}
+    #sandboxPresets button{flex:none}
+    body[data-drill=yes] #sandboxPresets [data-preset=pressure]{background:#113d4c;color:#aafff5;border-color:#7ed6da}
+    #drillBrief{display:none;pointer-events:none;z-index:23;position:fixed;left:50%;top:calc(max(var(--outer),env(safe-area-inset-top)) + 104px);transform:translateX(-50%);width:max-content;max-width:95vw;font-size:12px;line-height:1.55;color:#effaff;background:#0a1a28e8;border:1px solid #7ec7d456;padding:6px 14px;border-radius:7px;text-align:center;box-shadow:0 4px 9px #0003}
+    body[data-phase=prep][data-drill=yes] #drillBrief{display:block}
+    #drillBrief b,#guideModal strong{color:#87efea}
+    #fieldReport #pinNews{border-color:currentColor;color:#98f6ff;font-weight:700;max-width:calc(100vw - 140px)}
+    #fieldReport #pinNews[data-team=red]{color:#ff9c98}
+    #pressureSummary{width:100%;table-layout:fixed;font-size:12px;font-weight:700;background:#07121d99;border-radius:9px;overflow:hidden;font-variant-numeric:tabular-nums}
+    #pressureSummary th,#pressureSummary td{padding:2px 0}
+    #pressureSummary thead{background:#2a3c50aa;color:#c5d4e2;font-size:11px}
+    #pressureSummary tbody tr:first-child{color:#79e3ff}
+    #pressureSummary tbody tr:last-child{color:#ffa19d}
+    #guideModal p{font-size:13px}#guideModal section{touch-action:pan-y}
+    @media (max-width:690px){#drillBrief{font-size:11px;padding:5px 8px}#pressureDrill,#warPreview{font-size:12px;min-height:36px;padding:0 10px;letter-spacing:0;bottom:10px}#warPreview{left:10px}#pressureDrill{right:10px}}
+    @media (max-height:560px) and (orientation:landscape){#drillBrief{top:86px;font-size:10px;padding:3px 7px}}
+    @media (max-width:480px) and (orientation:landscape){#pressureDrill{bottom:54px;left:10px;right:auto}}
   </style>
 </head>
 <body>
@@ -485,12 +504,13 @@ body[data-paused=yes] #pausedFlag{display:block}
       <span id="hintPill"></span>
     </div>
   </header>
+  <div id="drillBrief"><b>两翼机枪夹击，中路喷火兵接力。</b>开局半速，观察红军后撤。</div>
   <div id="liveInfo" class="ops">
     <button id="mapSwitch" type="button" class="panel" title="点击切换全景与实地视角">
       <canvas id="liveMap" width="336" height="180" aria-label="红蓝实时位置"></canvas>
       <span id="radarLabel">战术全景</span>
     </button>
-    <div id="fieldReport"><span id="waveInfo"></span><span id="suppressInfo"></span><span id="orderLive"></span></div>
+    <div id="fieldReport"><span id="waveInfo"></span><span id="suppressInfo"></span><span id="pinNews" aria-live="polite"></span><span id="orderLive"></span></div>
   </div>
   <div id="filmMix" class="ops"><button id="filmAudio" aria-label="切换战场声音模式">纯音效</button></div>
   <div id="filmSkies" class="ops" role="group" aria-label="预演天气">
@@ -509,7 +529,8 @@ body[data-paused=yes] #pausedFlag{display:block}
   <!-- Sandbox Preset Floating Strip (only visible in sandbox prep) -->
   <div id="sandboxPresets" class="hidden fixed bottom-[158px] inset-x-0 z-20 flex justify-center px-2 pointer-events-none">
     <div class="flex items-center gap-1.5 overflow-x-auto dock-scroll pointer-events-auto">
-      <button data-preset="ninja_vs_dragon" class="preset-btn btn-3d px-2.5 py-1 rounded-full bg-[#0d141c]/90 border-amber-400/60 text-[11px] font-black text-amber-300 whitespace-nowrap">36特种兵 vs 3武直</button>
+      <button data-preset="pressure" class="preset-btn btn-3d px-2.5 py-1 text-[11px] font-black whitespace-nowrap">连环压制</button>
+      <button data-preset="ninja_vs_dragon" class="preset-btn btn-3d px-2.5 py-1 rounded-full bg-[#0d141c]/90 border-amber-400/60 text-[11px] font-black text-amber-300 whitespace-nowrap" title="36 名特种兵对抗 3 架武直">特种兵突袭</button>
       <button data-preset="wall_siege" class="preset-btn btn-3d px-2.5 py-1 rounded-full bg-[#0d141c]/90 border-sky-400/60 text-[11px] font-black text-sky-300 whitespace-nowrap">装甲突破战</button>
       <button data-preset="chaos" class="preset-btn btn-3d px-2.5 py-1 rounded-full bg-[#0d141c]/90 border-rose-400/60 text-[11px] font-black text-rose-300 whitespace-nowrap">百人现代会战</button>
     </div>
@@ -560,7 +581,11 @@ body[data-paused=yes] #pausedFlag{display:block}
       <div><h2>兵种克制表</h2><button id="closeGuideBtn">关闭</button></div>
       <p>克制命中多造成 25% 伤害，红蓝双方规则相同。</p>
       <table><thead><tr><th>兵种</th><th>克制目标</th><th>当心对手</th></tr></thead><tbody id="matchups"></tbody></table>
-      <p><b style="color:#ffd05d">﹀ 黄色箭头表示受压制</b><br>持续 1.2 秒，移速降低 35%，攻击恢复慢 28%。随后有 2 秒保护。沙袋拦截机枪弹，机枪伤害降低 28%，不受压制。</p>
+      <p><b style="color:#ffd05d">﹀ 受压制</b>　克制命中压制 1.2 秒，移速降低 35%，攻击恢复慢 28%。沙袋免疫压制，受到的机枪伤害降低 28%。</p>
+      <p><strong>交叉火力</strong>　两名射手在 1 秒内从相差至少 60° 的方向命中，可直接压制，另加 0.35 秒。</p>
+      <p><strong>接力压制</strong>　直接压制期间，换另一兵种补射，延长 0.65 秒。夹击、接力每轮各算一次，合计最长 2.2 秒。</p>
+      <p><strong>连锁压制</strong>　首次夹击或接力可波及目标附近最多两名地面队友，压制 0.65 秒，不额外扣血，不再传递。武直不参与传递。</p>
+      <p><b style="color:#ff947c">︿ 士气崩溃</b>　步兵每次受压制、接力或夹击各积 1 点压力。满 3 点停火后撤 1.1 秒，6 秒未增加则清零。压制和后撤都结束后，免疫压制 2 秒。</p>
     </section>
   </div>
 
@@ -592,6 +617,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     <div id="homePanel" class="panel">
       <div class="coverArt">
         <img src="./assets/intro_battle.jpg" alt="笔尖战区 · 武直突袭" />
+        <button id="pressureDrill" title="试试两翼夹击和接力压制">压制演练　↗</button>
         <button id="warPreview" title="实机自动交战，不计战绩"><span aria-hidden="true">▶</span> 战地预演</button>
         <button id="replayIntroBtn">▷　重播开场</button>
       </div>
@@ -609,7 +635,7 @@ body[data-paused=yes] #pausedFlag{display:block}
           <button id="homeChallenge">好友挑战</button>
         </div>
         <button id="hqHome"><b>战术指挥部　↗</b><span id="hqHomeInfo"></span></button>
-        <div class="edition"><a href="./classic.html">切换 2D 版</a><button id="inspectHome">3D 兵种检阅</button><span>战地影音版　5.3</span></div>
+        <div class="edition"><a href="./classic.html">切换 2D 版</a><button id="inspectHome">3D 兵种检阅</button><span>连环压制版　5.4</span></div>
       </div>
     </div>
   </div>
@@ -640,6 +666,10 @@ body[data-paused=yes] #pausedFlag{display:block}
       <div id="resultStars" class="hidden text-2xl tracking-widest leading-none text-amber-300">★★★</div>
       <h3 id="resultTitle" class="text-xl font-black text-amber-300 tracking-wide">防线突破！</h3>
       <div id="resultSub" class="hud-well rounded-xl px-3 py-2 text-xs font-bold leading-relaxed text-slate-200"></div>
+      <table id="pressureSummary" aria-label="双方造成的战术效果次数">
+        <thead><tr><th>战术复盘</th><th>接力</th><th>夹击</th><th>连锁</th><th>击退</th></tr></thead>
+        <tbody><tr><th scope="row">蓝军</th><td id="scorebluerelay">0</td><td id="scorebluecross">0</td><td id="scorebluechain">0</td><td id="scorebluerout">0</td></tr><tr><th scope="row">红军</th><td id="scoreredrelay">0</td><td id="scoreredcross">0</td><td id="scoreredchain">0</td><td id="scoreredrout">0</td></tr></tbody>
+      </table>
       <div class="grid grid-cols-3 gap-1.5 text-xs">
         <div class="hud-well rounded-xl p-2">
           <div class="text-slate-400 font-bold text-[10px]">战役赏金</div>
@@ -3523,20 +3553,168 @@ body[data-paused=yes] #pausedFlag{display:block}
       setTimeout(() => el.remove(), 940);
     }
 
-    // Combat & Explosions
-    function dealDamage(u, dmg, attackerType = null) {
-      if (u.hp <= 0) return;
-      if (attackerType === 'archer' && u.typeId === 'wall') dmg *= 0.72;
-      if (COUNTERS[attackerType]?.includes(u.typeId)) {
-        dmg *= 1.25;
-        if (u.kind !== 'wall' && battleElapsed >= (u.suppressReady || 0)) {
-          u.suppressed = 1.2;
-          u.suppressReady = battleElapsed + 3.2;
-          if (u.team === 'red') battleCounters++;
+    // Combat time only. Temporary state lives on the current units, never in a formation or save.
+    const pinRules={normal:1.2,relay:.65,flank:.35,limit:2.2,grace:2,arcWindow:1,radius:3.8,
+      shock:.65,regroup:6,fallback:1.1};
+    const newReport=()=>({direct:0,relay:0,cross:0,chain:0,rout:0});
+    let pressureLog={blue:newReport(),red:newReport()},isDrill=false;
+    const spillQueue=[],pressureEdges=[],briefEvents=[];
+    function clearPressure(){
+      pressureLog={blue:newReport(),red:newReport()};
+      spillQueue.length=pressureEdges.length=briefEvents.length=0;
+      battleCounters=0;
+      ui('pinNews').textContent='';
+      ui('suppressInfo').textContent='';
+    }
+    const rivalOf=team=>team==='red'?'blue':'red';
+    const firingPoint=u=>({uid:u.uid,team:u.team,typeId:u.typeId,x:u.x,z:u.z});
+    const infantry=u=>u.kind!=='wall'&&u.kind!=='cavalry'&&u.kind!=='dragon';
+    const routing=u=>battleElapsed<(u.routUntil||0);
+    const labels54={relay:'接力',cross:'夹击',chain:'连锁',rout:'击退'};
+    const eventTone={relay:0x65e4ff,cross:0xffbe48,chain:0xffd15e,rout:0xff805b};
+    function reportPressure(target,key){
+      const side=rivalOf(target.team);
+      pressureLog[side][key]++;
+      if(key==='direct')return;
+      const recent=briefEvents.find(e=>e.team===side&&battleElapsed-e.time<=.38);
+      if(recent){
+        recent[key]=(recent[key]||0)+1;
+        recent.end=battleElapsed+1.85;
+      }else{
+        briefEvents.push({team:side,time:battleElapsed,end:battleElapsed+1.85,[key]:1});
+        if(briefEvents.length>8)briefEvents.shift();
+      }
+    }
+    function linkPressure(a,b,key){
+      if(!a||!b)return;
+      if(pressureEdges.length>=28)pressureEdges.shift();
+      pressureEdges.push({x:a.x,z:a.z,tx:b.x,tz:b.z,key,t:battleElapsed});
+    }
+    function shakeResolve(u,amount,source){
+      if(!infantry(u)||routing(u))return;
+      const t=battleElapsed;
+      if(t>=(u.calmAt||0))u.strain=0;
+      u.calmAt=t+pinRules.regroup;
+      u.strain=(u.strain||0)+amount;
+      if(u.strain<3)return;
+      u.strain=0;u.routUntil=t+pinRules.fallback;
+      u.suppressReady=Math.max(u.suppressReady,u.routUntil+pinRules.grace);
+      const home=u.team==='blue'?-1:1;
+      const dx=source?u.x-source.x:home,dz=source?u.z-source.z:0;
+      const m=Math.max(.12,Math.hypot(dx,dz));
+      let x=dx/m+home*.78,z=dz/m+((u.uid%2)*2-1)*.23;
+      if(Math.abs(u.x)>HALF_W-3&&u.x*x>0){x=0;z=u.z>0?-1:1}
+      if(Math.abs(u.z)>HALF_D-3&&u.z*z>0)z=-Math.sign(u.z)*.56;
+      const length=Math.max(.01,Math.hypot(x,z));
+      u.escapeX=x/length;u.escapeZ=z/length;
+      u.vx*=.15;u.vz*=.15;u.atkAnim=0;
+      if(u.laser)u.laser.visible=false;
+      reportPressure(u,'rout');
+      linkPressure(u,{x:u.x+u.escapeX*3,z:u.z+u.escapeZ*3},'rout');
+    }
+    function beginPin(u,duration,kind,source){
+      const p=u.pinState={start:battleElapsed,first:source.typeId,relay:false,cross:false,spread:false,kind};
+      u.pinUntil=battleElapsed+duration;u.suppressed=duration;
+      u.suppressReady=u.pinUntil+pinRules.grace;
+      if(u.team==='red')battleCounters++;
+      reportPressure(u,kind);
+      return p;
+    }
+    function pressureHit(u,type,source,counter){
+      const t=battleElapsed;
+      if(u.hp<=0||u.kind==='wall'||!type||type==='barrel'||type==='airstrike'||routing(u))return;
+      let p=t<u.pinUntil?u.pinState:null;
+      if(p?.kind==='chain'||!p&&t<(u.suppressReady||0))return;
+      const valid=source&&source.team===rivalOf(u.team)&&source.typeId===type&&source.uid!=null;
+      let flank=null;
+      if(valid){
+        // Shooter coordinates are captured at launch, even for a projectile that outlives its owner.
+        const recent=u.hitOrigins||(u.hitOrigins=[]);
+        const dx=source.x-u.x,dz=source.z-u.z,len=Math.hypot(dx,dz);
+        for(let i=recent.length-1;i>=0;i--){
+          const last=recent[i];
+          if(t-last.t>pinRules.arcWindow||last.uid===source.uid){recent.splice(i,1);continue}
+          if(!flank&&len>.4&&dx*last.nx+dz*last.nz<=len*.5+1e-7)flank=last;
+        }
+        if(len>.4){
+          recent.push({t,uid:source.uid,x:source.x,z:source.z,nx:dx/len,nz:dz/len});
+          if(recent.length>8)recent.shift();
         }
       }
+      let stress=0;
+      if(!p){
+        if(!counter&&!flank)return;
+        p=beginPin(u,pinRules.normal,'direct',{typeId:type});
+        stress++;
+      }else if(valid&&!p.relay&&type!==p.first){
+        p.relay=true;stress++;
+        reportPressure(u,'relay');
+        linkPressure(source,u,'relay');
+      }
+      if(flank&&!p.cross){
+        p.cross=true;stress++;
+        reportPressure(u,'cross');
+        linkPressure(flank,u,'cross');linkPressure(source,u,'cross');
+      }
+      if(!stress)return;
+      const duration=pinRules.normal+(p.relay?pinRules.relay:0)+(p.cross?pinRules.flank:0);
+      u.pinUntil=p.start+Math.min(pinRules.limit,duration);
+      u.suppressed=u.pinUntil-t;u.suppressReady=u.pinUntil+pinRules.grace;
+      if((p.cross||p.relay)&&!p.spread){
+        p.spread=true;
+        spillQueue.push({u,source});
+      }
+      shakeResolve(u,stress,source);
+    }
+    function resolveShock(){
+      // Resolve after all direct impacts so splash damage cannot steal a direct pin in this tick.
+      for(const {u,source} of spillQueue){
+        if(u.hp<=0||u.kind==='dragon')continue;
+        const near=[];
+        for(const a of units){
+          if(a===u||a.hp<=0||a.team!==u.team||a.kind==='wall'||a.kind==='dragon'||
+             battleElapsed<(a.suppressReady||0)||routing(a))continue;
+          const d=(a.x-u.x)**2+(a.z-u.z)**2;
+          if(d<=pinRules.radius**2)near.push({a,d});
+        }
+        near.sort((a,b)=>a.d-b.d||a.a.uid-b.a.uid);
+        for(let i=0;i<Math.min(near.length,2);i++){
+          const {a}=near[i];
+          beginPin(a,pinRules.shock,'chain',source);
+          linkPressure(u,a,'chain');
+          shakeResolve(a,1,source);
+        }
+      }
+      spillQueue.length=0;
+    }
+    function runFallback(u){
+      u.mesh.root.rotation.y=Math.atan2(u.escapeX,u.escapeZ);
+      const pace=Math.min(4.1,Math.max(2.55,u.speed*.95));
+      u.vx+=u.escapeX*pace*.25;
+      u.vz+=u.escapeZ*pace*.25;
+      u.cd=Math.max(u.cd,.16);
+      if(u.laser)u.laser.visible=false;
+    }
+    function stagePressureDrill(){
+      // Real editable sandbox deployment. Two oblique streams and a shorter-range middle lane.
+      const put=(id,team,x,z)=>units.push(spawnUnit(id,team,x,z));
+      put('archer','blue',-7,-8);put('archer','blue',-7,8);
+      put('flamer','blue',-10,0);
+      put('soldier','blue',-14,-2);put('soldier','blue',-14,2);
+      put('soldier','red',4,0);
+      put('soldier','red',6.7,-1.1);put('soldier','red',6.7,1.1);
+      put('archer','red',15,-2.65);put('archer','red',15,2.65);
+    }
+
+    // Combat & Explosions
+    function dealDamage(u, dmg, attackerType = null, source = null) {
+      if (u.hp <= 0) return;
+      if (attackerType === 'archer' && u.typeId === 'wall') dmg *= 0.72;
+      const counter=COUNTERS[attackerType]?.includes(u.typeId);
+      if(counter)dmg*=1.25;
       if(orderKind==='guard' && mode==='campaign' && battleElapsed<orderUntil && u.team==='blue' && u.kind!=='wall')dmg*=.65;
       u.hp -= dmg;
+      if(u.hp>0&&dmg>0)pressureHit(u,attackerType,source,counter);
       u.hitFlash = 0.08;u.hitAt=battleElapsed;
       if (u.hp <= 0) {
         if (u.team === 'red' && u.kind !== 'wall') {
@@ -4682,6 +4860,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       document.body.dataset.elite=eliteRun?'yes':'no';syncOrder();
       document.body.dataset.mode=mode;
       document.body.dataset.phase=phase;
+      document.body.dataset.drill=isDrill?"yes":"no";
       document.body.dataset.paused=paused && phase==='battle'?'yes':'no';
       ui('modeCampaignBtn').setAttribute('aria-pressed',mode==='campaign');
       ui('modeSandboxBtn').setAttribute('aria-pressed',mode==='sandbox');
@@ -4721,7 +4900,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     }
     function resetRound(){
       resetOrder(); resetInputState(); closeMenus(); sessionId++; simDebt=0; paused=false;
-      battleCounters=0; waveIndex=0; reserveUsed=false; hudAt=-1; lastRadarMs=-1;
+      clearPressure(); waveIndex=0; reserveUsed=false; hudAt=-1; lastRadarMs=-1;
       screenShake=0; battleSpeed=1; camZoom=1; camYaw=camPitch=0;
       if(lockedUnit(getType(selectedTypeId)))selectedTypeId='soldier';
       touchDown=null; pendingStroke=null; brushEnd=null;
@@ -4729,7 +4908,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       clearTimeout(toastTimer); toastEl.classList.add('hidden');
     }
     function newMission(){
-      resetRound();historyStack.length=0;formationIndex=0;
+      isDrill=false;resetRound();historyStack.length=0;formationIndex=0;
       if(mode==='sandbox')paintTeam='blue';
     }
     let briefingAtStart="";
@@ -4880,13 +5059,62 @@ body[data-paused=yes] #pausedFlag{display:block}
       .5,.27,0, 0,0,0, 0,-.31,0, .5,.27,0, 0,-.31,0, .5,-.04,0
     ],3));
     const pinPaint=new THREE.MeshBasicMaterial({color:0xffd332,side:THREE.DoubleSide,toneMapped:false});
+    const pinInk={},lineInk={};
+    for(const [key,color] of Object.entries(eventTone)){
+      pinInk[key]=new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,toneMapped:false});
+      lineInk[key]='#'+color.toString(16).padStart(6,'0');
+    }
+    // One draw call for all tactical arrows. Muted in the ground and cinematic views.
+    const linkGeo=new THREE.BufferGeometry();
+    const linkCoords=new THREE.BufferAttribute(new Float32Array(28*27),3).setUsage(THREE.DynamicDrawUsage);
+    const linkColors=new THREE.BufferAttribute(new Float32Array(28*36),4).setUsage(THREE.DynamicDrawUsage);
+    linkGeo.setAttribute('position',linkCoords);linkGeo.setAttribute('color',linkColors);
+    const pinLines=new THREE.Mesh(linkGeo,new THREE.MeshBasicMaterial({side:THREE.DoubleSide,
+      vertexColors:true,transparent:true,opacity:1,depthWrite:false,toneMapped:false
+    }));
+    pinLines.visible=false;pinLines.frustumCulled=false;pinLines.renderOrder=4;scene.add(pinLines);
+    function syncLinks54(){
+      pinLines.visible=false;
+      if(filming||phase!=='battle'||camMode!=='drone'||!pressureEdges.length)return;
+      let n=0;
+      for(const e of pressureEdges){
+        const age=battleElapsed-e.t;
+        if(age>=.92)continue;
+        const dx=e.tx-e.x,dz=e.tz-e.z,L=Math.hypot(dx,dz);
+        if(L<.3)continue;
+        const x=dx/L,z=dz/L,head=Math.min(.6,L*.25);
+        const k=Math.min(1,age*10),tx=e.x+k*dx,tz=e.z+k*dz;
+        const c=pinInk[e.key].color,a=Math.min(1,(.92-age)*3);
+        const h=Math.min(head,L*k*.42),w=Math.min(h*.23,.071),bx=tx-h*x,bz=tz-h*z;
+        const tip=h*.42;
+        linkCoords.setXYZ(n,e.x-z*w,.38,e.z+x*w);
+        linkCoords.setXYZ(n+1,e.x+z*w,.38,e.z-x*w);
+        linkCoords.setXYZ(n+2,bx-z*w,.38,bz+x*w);
+        linkCoords.setXYZ(n+3,bx-z*w,.38,bz+x*w);
+        linkCoords.setXYZ(n+4,e.x+z*w,.38,e.z-x*w);
+        linkCoords.setXYZ(n+5,bx+z*w,.38,bz-x*w);
+        linkCoords.setXYZ(n+6,bx-z*tip,.38,bz+x*tip);
+        linkCoords.setXYZ(n+7,bx+z*tip,.38,bz-x*tip);
+        linkCoords.setXYZ(n+8,tx,.38,tz);
+        for(let j=0;j<9;j++)linkColors.setXYZW(n+j,c.r,c.g,c.b,a);
+        n+=9;
+      }
+      if(!n)return;
+      linkGeo.setDrawRange(0,n);
+      linkCoords.needsUpdate=linkColors.needsUpdate=true;
+      pinLines.visible=true;
+    }
     function pinFlag(u){
-      if(u.suppressed>0 && phase==='battle'){
+      if((u.suppressed>0||routing(u)) && phase==='battle'){
         if(!u.pin){
           u.pin=new THREE.Mesh(chevronGeo,pinPaint);
           u.pin.position.z=.04;u.mesh.hpGroup.add(u.pin);
         }
-        u.pin.visible=true;u.pin.position.y=.57+.10*Math.sin(simTime*11);
+        const away=routing(u),state=u.pinState;
+        u.pin.material=away?pinInk.rout:state?.relay?pinInk.relay:state?.cross?pinInk.cross:pinPaint;
+        u.pin.rotation.z=away?Math.PI:0;
+        u.pin.scale.setScalar(away?1.33:u.strain>=2?1.16:1);
+        u.pin.visible=true;u.pin.position.y=.62+.10*Math.sin(simTime*11);
       }else if(u.pin)u.pin.visible=false;
     }
     const mapCanvas=ui('liveMap'), overlay=mapCanvas.getContext('2d');
@@ -4902,6 +5130,11 @@ body[data-paused=yes] #pausedFlag{display:block}
       for(let i=0;i<12;i++)c.fillRect(i*w/12,0,1,h);
       for(let i=0;i<7;i++)c.fillRect(0,i*h/7,w,1);
       c.fillStyle='#e4edf35c';c.fillRect(w/2-1,0,2,h);
+      if(phase==='battle')for(const edge of pressureEdges){
+        if(battleElapsed-edge.t>=.92)continue;
+        c.strokeStyle=lineInk[edge.key];c.lineWidth=2.6;
+        c.beginPath();c.moveTo(X(edge.x),Z(edge.z));c.lineTo(X(edge.tx),Z(edge.tz));c.stroke();
+      }
       for(const u of units){
         const x=X(u.x),y=Z(u.z);
         c.fillStyle=u.warden?'#ffd045':u.team==='blue'?'#55dfff':'#ff6067';
@@ -4920,10 +5153,25 @@ body[data-paused=yes] #pausedFlag{display:block}
       }else if(mode==='campaign')info=waveSpawned?'最后一波':'警戒红方增援';
       ui('waveInfo').textContent=phase==='battle'?info:'战斗结束';
       ui('orderLive').textContent=phase==='battle'&&orderUntil>battleElapsed?chosenOrder().title+'　'+Math.ceil(orderUntil-battleElapsed)+'s':'';
-      ui('suppressInfo').textContent='压制 '+battleCounters+' 次';
+      ui('suppressInfo').textContent='蓝军压制 '+battleCounters+' 次'+(pressureLog.blue.chain?' · 连锁 '+pressureLog.blue.chain:'');
+      const news=ui('pinNews');
+      let headline='';
+      if(phase==='battle'){
+        let latest=null;
+        for(const event of briefEvents)if(event.end>battleElapsed&&(!latest||event.end>=latest.end))latest=event;
+        if(latest){
+          news.dataset.team=latest.team;
+          headline=(latest.team==='blue'?'蓝军 ':'红军 ')+['cross','chain','relay','rout']
+            .filter(k=>latest[k]).map(k=>labels54[k]+(latest[k]>1?' ×'+latest[k]:'')).join(' · ');
+        }
+      }
+      if(news.textContent!==headline)news.textContent=headline;
       ui('radarLabel').textContent=camMode==='drone'?'切回实地':'切换全景';
     }
     function bootOps(){
+      ui('pressureDrill').onclick=()=>{
+        ensureAudio();startModal.classList.add('hidden');loadSandbox('pressure');
+      };
       updateCareer();
       ui('homeChallenge').onclick=()=>{ensureAudio();openChallenge(false,true)};
       ui('quickBtn').onclick=()=>{ensureAudio();suggestedDeployment()};
@@ -5042,7 +5290,9 @@ body[data-paused=yes] #pausedFlag{display:block}
       waveSpawned = false; dragonUnlockedThisRound = true;
       camMode = 'drone'; camYaw = 0; camPitch = 0; camZoom = 1;
       newMission(); clearEntities(); blueprint=[]; blueprintBarrels=[]; inkBudget = 9999; erasing = false;
-      if(preset==='convoy'){stageConvoy()}
+      isDrill=preset==='pressure';
+      if(isDrill)stagePressureDrill();
+      else if(preset==='convoy'){stageConvoy()}
       else if (preset === 'ninja_vs_dragon') {
         for (let i = 0; i < 36; i++) units.push(spawnUnit('ninja', 'blue', wx(0.08 + (i % 6) * 0.045), wz(0.16 + Math.floor(i / 6) * 0.13)));
         units.push(spawnUnit('dragon', 'red', wx(0.78), wz(0.5)), spawnUnit('dragon', 'red', wx(0.85), wz(0.24)), spawnUnit('dragon', 'red', wx(0.85), wz(0.76)));
@@ -5063,7 +5313,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         units.push(spawnUnit('dragon', 'blue', wx(0.16), wz(0.3)), spawnUnit('dragon', 'blue', wx(0.16), wz(0.7)), spawnUnit('dragon', 'red', wx(0.84), wz(0.3)), spawnUnit('dragon', 'red', wx(0.84), wz(0.7)));
         [0.22, 0.4, 0.6, 0.78].forEach(fz => spawnBarrel(wx(0.5), wz(fz)));
       }
-      stageTagEl.textContent = '演习沙盒';
+      stageTagEl.textContent = isDrill?'压制演练':'演习沙盒';
       hintPillEl.textContent = '无限军费！开战直接切入 3D 实地战场！';
       updateModeUI(); renderUnitDock(); updateHud();
     }
@@ -5463,12 +5713,17 @@ body[data-paused=yes] #pausedFlag{display:block}
     function stepBattle(dt) {
       const effDt = dt;
       simTime += effDt; battleElapsed += effDt;
+      if(isDrill&&battleSpeed===.5&&battleElapsed>=3){
+        battleSpeed=1;speedBtn.textContent='1×';
+      }
       for(const b of barrels) if(b.igniteAt && !b.exploded && b.igniteAt<=battleElapsed)explodeBarrel(b);
 
       for (let i = 0; i < units.length; i++) {
         const u = units[i];
         if (u.hp <= 0) continue;
-        if (u.suppressed > 0) u.suppressed = Math.max(0, u.suppressReady - battleElapsed - 2);
+        if(u.suppressed>0)u.suppressed=Math.max(0,u.pinUntil-battleElapsed);
+        if(u.strain>0&&battleElapsed>=u.calmAt)u.strain=0;
+        const retreat=routing(u);
         const pinned = u.suppressed > 0;
         const rush=orderKind==='rush' && mode==='campaign' && battleElapsed<orderUntil && u.team==='blue';
         u.cd -= effDt * (pinned ? 0.72 : 1) * (rush ? 1.55 : 1);
@@ -5500,14 +5755,15 @@ body[data-paused=yes] #pausedFlag{display:block}
         }else u.mesh.root.rotation.y = yaw;
 
         // Spec-ops ambush dash!
-        if (u.kind === 'ninja' && !u.dashUsed && dist < 12 && dist > 3.2) {
+        if (!retreat && u.kind === 'ninja' && !u.dashUsed && dist < 12 && dist > 3.2) {
           u.dashUsed = true;
           spawnFxParticles(u.x, 1.0, u.z, 0x94a3b8, 6, 4, 0.22);
           u.x = best.x - (dx / dist) * 1.8; u.z = best.z - (dz / dist) * 1.8;
           spawnFxParticles(u.x, 1.0, u.z, u.team === 'blue' ? 0x2dd4bf : 0xfb7185, 6, 5, 0.22);
         }
 
-        if (u.kind !== 'wall' && dist > u.range + best.r) {
+        if(retreat)runFallback(u);
+        else if (u.kind !== 'wall' && dist > u.range + best.r) {
           const drive = u.speed * 0.22 * (pinned ? 0.65 : 1);
           u.vx += (dx / dist) * drive;
           u.vz += (dz / dist) * drive;
@@ -5518,9 +5774,10 @@ body[data-paused=yes] #pausedFlag{display:block}
           }
         } else if (u.kind !== 'wall' && u.cd <= 0) {
           u.cd = u.atkCd; u.atkAnim = 1;
+          const origin=firingPoint(u);
           combatFX.fire(u,dx/dist,dz/dist);
           if (u.kind === 'melee' || u.kind === 'cavalry' || u.kind === 'ninja') {
-            dealDamage(best, u.dmg, u.typeId);
+            dealDamage(best, u.dmg, u.typeId,origin);
             damageBarrelsAt(best.x, best.z, 1.8, u.dmg * 0.7);
 
             if (best.kind !== 'wall') { const kb = u.kind === 'cavalry' ? 2.6 : 0.9; best.vx += (dx / dist) * kb; best.vz += (dz / dist) * kb; }
@@ -5528,30 +5785,30 @@ body[data-paused=yes] #pausedFlag{display:block}
           } else if (u.kind === 'ranged') {
 
             const bm = new THREE.Mesh(G.sphere, M.headlight); bm.scale.set(.067,.067,1.12); bm.position.set(u.flashX,u.flashY,u.flashZ); bm.rotation.y = yaw; scene.add(bm);
-            projectiles.push({ kind: 'bullet', mesh: bm, tipX:u.flashX-u.x,tipY:u.flashY,tipZ:u.flashZ-u.z,team: u.team, attackerType: u.typeId, x: u.x, y: 1.0, z: u.z, vx: (dx / dist) * 32, vz: (dz / dist) * 32, dmg: u.dmg, life: 0.95, r: 0.35 });
+            projectiles.push({ kind: 'bullet', mesh: bm, tipX:u.flashX-u.x,tipY:u.flashY,tipZ:u.flashZ-u.z,team: u.team, attackerType: u.typeId, origin, x: u.x, y: 1.0, z: u.z, vx: (dx / dist) * 32, vz: (dz / dist) * 32, dmg: u.dmg, life: 0.95, r: 0.35 });
           } else if (u.kind === 'sniper') {
-            dealDamage(best, u.dmg, u.typeId); damageBarrelsAt(best.x, best.z, 2.0, u.dmg * 1.4);
+            dealDamage(best, u.dmg, u.typeId,origin); damageBarrelsAt(best.x, best.z, 2.0, u.dmg * 1.4);
             const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(u.flashX,u.flashY,u.flashZ), new THREE.Vector3(best.x, best.kind==='dragon'?5.25:1, best.z)]);
             const beam = new THREE.Line(geo, u.team === 'blue' ? sharedFx.blueBeam : sharedFx.redBeam);
             scene.add(beam); projectiles.push({ kind: 'beam', mesh: beam, life: 0.18 });
           } else if (u.kind === 'flamer') {
 
-            units.forEach(o => { if (o.team !== u.team && o.hp > 0 && Math.hypot(o.x - best.x, o.z - best.z) < 3.6) dealDamage(o, u.dmg * 0.72, u.typeId); });
+            units.forEach(o => { if (o.team !== u.team && o.hp > 0 && Math.hypot(o.x - best.x, o.z - best.z) < 3.6) dealDamage(o, u.dmg * 0.72, u.typeId,origin); });
             damageBarrelsAt(best.x, best.z, 3.6, u.dmg * 1.8);
           } else if (u.kind === 'bomber') {
 
             const bm = new THREE.Mesh(combatFX.shell, M.gunTrim); bm.scale.set(.28,.59,.28); bm.position.set(u.flashX,u.flashY,u.flashZ); scene.add(bm);
-            projectiles.push({ kind: 'bomb', mesh: bm, team: u.team, attackerType: u.typeId, sx: u.flashX, sy:u.flashY, sz: u.flashZ, tx: best.x, tz: best.z, t: 0, dur: Math.max(0.45, Math.min(0.85, dist / 24)), dmg: u.dmg });
+            projectiles.push({ kind: 'bomb', mesh: bm, team: u.team, attackerType: u.typeId, origin, sx: u.flashX, sy:u.flashY, sz: u.flashZ, tx: best.x, tz: best.z, t: 0, dur: Math.max(0.45, Math.min(0.85, dist / 24)), dmg: u.dmg });
           } else if (u.kind === 'dragon') {
 
             const bm = new THREE.Mesh(combatFX.shell, M.missileWhite); bm.scale.set(.32,1.04,.32); bm.position.set(u.x, 4.7, u.z); scene.add(bm);
             const tDist = Math.hypot(best.x - u.x, best.z - u.z) + 0.01;
             const dur = Math.max(0.32, tDist / 26);
-            projectiles.push({ kind: 'rocket', mesh: bm, team: u.team, attackerType: u.typeId, sx: u.x, sy: 4.7, sz: u.z, tx: best.x, tz: best.z, t: 0, dur, dmg: u.dmg });
+            projectiles.push({ kind: 'rocket', mesh: bm, team: u.team, attackerType: u.typeId, origin, sx: u.x, sy: 4.7, sz: u.z, tx: best.x, tz: best.z, t: 0, dur, dmg: u.dmg });
           }
         }
 
-        if (u.kind === 'sniper') updateSniperSight(u, best);
+        if (!retreat&&u.kind === 'sniper') updateSniperSight(u, best);
 
         // Soft separation
         for (let j = i + 1; j < units.length; j++) {
@@ -5598,7 +5855,7 @@ body[data-paused=yes] #pausedFlag{display:block}
             units.forEach(o => {
               if (o.team !== p.team && o.hp > 0) {
                 const d = Math.hypot(o.x - p.tx, o.z - p.tz);
-                if (d < rad) dealDamage(o, p.kind === 'airstrike' ? Math.round(p.dmg * (1 - d / (rad + 3))) : p.dmg, p.attackerType || 'airstrike');
+                if (d < rad) dealDamage(o, p.kind === 'airstrike' ? Math.round(p.dmg * (1 - d / (rad + 3))) : p.dmg, p.attackerType || 'airstrike',p.origin);
               }
             });
             damageBarrelsAt(p.tx, p.tz, rad, p.kind === 'airstrike' ? 999 : p.dmg * 1.8);
@@ -5617,7 +5874,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         if (!hit) {
           for (const o of units) {
             if (o.team !== p.team && o.hp > 0 && Math.hypot(o.x - p.x, o.z - p.z) < o.r + p.r) {
-              dealDamage(o, p.dmg, p.attackerType);
+              dealDamage(o, p.dmg, p.attackerType,p.origin);
               if ((o.kind === 'cavalry' || o.kind === 'wall') && Math.random() < 0.35) {
                 fieldMix.cue('clang',o.x,1,o.z,.94);
               }
@@ -5629,6 +5886,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         if (hit || p.life <= 0) { scene.remove(p.mesh); projectiles.splice(i, 1); }
       }
 
+      resolveShock();
       units = units.filter(u => u.hp > 0);
       updateBgmIntensity();
 
@@ -5701,7 +5959,10 @@ body[data-paused=yes] #pausedFlag{display:block}
         : (blueWon ? '战区攻克！战术完胜' : '防线失守！调整部署再战');
       const lesson=blueWon ? (mode==='campaign' && currentLevel===8 ? '八大战区最后一役，熔炉要塞已攻克。':'可将开战时的阵型发给好友挑战。') :
         (mode==='campaign' && cfg.advice ? cfg.advice : '试试根据克制表换兵，保护后排。');
-      ui('resultSub').textContent='用时 '+formatTime(battleElapsed)+'　·　压制 '+battleCounters+' 次　'+lesson;
+      ui('resultSub').textContent='用时 '+formatTime(battleElapsed)+'　·　蓝军压制 '+battleCounters+' 次　'+lesson;
+      for(const side of ['blue','red'])for(const key of Object.keys(labels54)){
+        ui('score'+side+key).textContent=pressureLog[side][key];
+      }
       document.getElementById('resultCoins').textContent = `+¥${reward}`;
       document.getElementById('resultAlive').textContent = blueWon ? `蓝 ${blueLeft} 人` : `红 ${redLeft} 人`;
       document.getElementById('resultMvp').textContent = mvp;
@@ -5921,7 +6182,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         if (u.mesh.muzzle) u.mesh.muzzle.visible = false;
         pinFlag(u);
         u.mesh.hpGroup.visible=false;
-        if(!filming&&u.hp<u.maxHp&&(camMode==='drone'||u.suppressed>0||u.warden||u.hp/u.maxHp<.28||battleElapsed-(u.hitAt??-10)<.72)){
+        if(!filming&&((phase==='battle'&&(u.suppressed>0||routing(u)))||(u.hp<u.maxHp&&(camMode==='drone'||u.warden||u.hp/u.maxHp<.28||battleElapsed-(u.hitAt??-10)<.72)))){
           u.mesh.hpGroup.scale.setScalar(camMode==='drone'?1:.74);
           u.mesh.hpGroup.visible = true;
           u.mesh.hpGroup.lookAt(camera.position);
@@ -6036,7 +6297,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       for(const b of barrels)if(!b.exploded)
         b.mesh.root.visible=!filming||camera.position.y>2.3||Math.hypot(camera.position.x-b.x,camera.position.z-b.z)>1.42;
       syncUnitBatches();
-      syncTeamRings();
+      syncTeamRings();syncLinks54();
       if(filming){if(orderFXBatch)orderFXBatch.points.visible=false}
       else{updateOrderFX();drawMap(ts)}
       forecast53.draw(dt);
@@ -6088,7 +6349,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         const b = units.filter(u => u.team === 'blue' && u.kind !== 'wall').length;
         const r = units.filter(u => u.team === 'red' && u.kind !== 'wall').length;
         if (!b || !r) { showToast('蓝红双方都至少要有 1 个作战兵种才能开战！'); return; }
-        sessionId++;simDebt=0;hudAt=-1;battleCounters=0;waveIndex=0;reserveUsed=false;
+        sessionId++;simDebt=0;hudAt=-1;clearPressure();waveIndex=0;reserveUsed=false;
         resetOrder();resetInputState();closeMenus();briefingAtStart=hintPillEl.textContent;blueprint=units.map(packUnit);
         clearTimeout(toastTimer);toastEl.classList.add('hidden');
         blueprintBarrels = barrels.map(b0 => ({ x: b0.x, z: b0.z }));
@@ -6096,7 +6357,8 @@ body[data-paused=yes] #pausedFlag{display:block}
         killCounts = {}; barrelKills = 0; battleElapsed = 0; waveSpawned = false;
         phase = 'battle';
         // Dramatic instant swoop straight into the on-the-ground battlefield!!
-        camMode = 'ground'; camYaw = 0; camPitch = 0; camZoom = 1;
+        if(isDrill)battleSpeed=.5;
+        camMode = isDrill?'drone':'ground'; camYaw = 0; camPitch = 0; camZoom = 1;
         sfx.horn(); addShake(0.35);
         startBattleBgm();
         updateModeUI();
@@ -6104,7 +6366,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         setPaused(true);showToast('已暂停，再点一次「重新部署」可恢复开局阵型');
       }else restoreBattle();
     });
-    speedBtn.addEventListener('click',()=>{battleSpeed=battleSpeed%3+1;updateModeUI()});
+    speedBtn.addEventListener('click',()=>{battleSpeed=battleSpeed===.5?1:battleSpeed%3+1;updateModeUI()});
     adInkOrMeteorBtn.addEventListener('click',()=>supportAction(false));
     ui('adDragonBtn').addEventListener('click',()=>supportAction(true));
 
