@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>笔尖战区 3D · 八大战区 · 军棋与益智残局 5.5</title>
+  <title>笔尖战区 3D · 八大战区 · 实战指挥版 5.6</title>
   <script src="./tailwindcss.min.js"></script>
   <script src="./three.min.js"></script>
   <style>
@@ -464,19 +464,15 @@ body[data-paused=yes] #pausedFlag{display:block}
     .homeChoices{gap:7px}
     .homeChoices button{padding:0 3px;font-size:13px}
     #homePanel #puzzleHome{color:#a7f8e0;border-color:#58daba6b;background:linear-gradient(120deg,#10413e,#14343a)}
-    .homeFirst{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
-    .homeFirst #armyHome{background:linear-gradient(120deg,#174967,#15405e);color:#bcf1ff;border-color:#6edbf697;font-size:16px;font-weight:850;letter-spacing:1px}
-    .homeFirst button{padding:0 3px}
-    #homePanel #armyHome:hover,#homePanel #puzzleHome:hover{filter:brightness(1.24)}
-    @media(max-width:760px){#puzzleHome svg{display:none}.homeFirst #startCampaignBtn,.homeFirst #armyHome{font-size:14px;letter-spacing:0}.homeChoices button{font-size:12px}}
-    #puzzleModal,#armyModal{
+    @media(max-width:760px){#puzzleHome svg{display:none}.homeChoices button{font-size:12px}}
+    #puzzleModal{
       --board:min(496px,54vw,calc(100dvh - 136px));--teal:#7cf0cd;--silver:#b4ccda;
       position:fixed;inset:0;z-index:66;overflow-y:auto;overscroll-behavior:contain;
       display:flex;align-items:safe center;justify-content:safe center;touch-action:pan-y;
       background:radial-gradient(ellipse at 34% 32%,#163853cf,transparent 64%),linear-gradient(135deg,#071622fa,#070d14fa);
       padding:10px;
     }
-    #puzzleModal.hidden,#armyModal.hidden{display:none!important}
+    #puzzleModal.hidden{display:none!important}
     .pzBox{position:relative;width:calc(var(--board) + 385px);max-width:96vw;
       padding:0 24px 24px;border-radius:21px;border:1px solid #94cce837;box-shadow:0 23px 82px #0008,inset 0 1px #ccf4ff16;
       background:linear-gradient(125deg,#1b3041,#101f2f 51%,#0e1926)}
@@ -491,8 +487,8 @@ body[data-paused=yes] #pausedFlag{display:block}
     .pzMap{grid-area:map;align-self:center;position:relative;width:min(100%,var(--board));aspect-ratio:1;height:auto;padding:9px;border-radius:13px;background:#061724;
       border:1px solid #7fd2ef54;box-shadow:inset 0 1px 9px #0006,0 3px 4px #0003}
     .pzFrame{width:100%;height:auto;aspect-ratio:1;position:relative}
-    #puzzleGrid,#armyGrid{display:grid;position:absolute;inset:0;width:100%;height:100%;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:4px;isolation:isolate}
-    #puzzleGrid button,#armyGrid button{
+    #puzzleGrid{display:grid;position:absolute;inset:0;width:100%;height:100%;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:4px;isolation:isolate}
+    #puzzleGrid button{
       position:relative;min-width:0;min-height:0;padding:0;opacity:1;touch-action:manipulation;outline-offset:1px;
       border:1px solid #91cae126;border-radius:8px;background:radial-gradient(ellipse at 50% 120%,#253f51,#162e40 80%);color:white;
       box-shadow:inset 0 1px #ddfaff0b;transition:border-color .15s,background-color .15s}
@@ -528,28 +524,28 @@ body[data-paused=yes] #pausedFlag{display:block}
     .pzKey{display:flex;gap:10px;flex-wrap:wrap;color:#bbcdd7;font-size:12px;margin-top:14px}
     .pzKey b{padding:2px 4px;margin-right:4px;background:#69333d;color:#ffc6c1;border-radius:4px}
     .pzKey #puzzleWall b{background:#4e4538;color:#ffe5b8}
-    #puzzleMessage,#armyMessage{min-height:63px;padding:10px 12px;border:1px solid #5885ab47;border-radius:9px;background:#071420a6;
+    #puzzleMessage{min-height:63px;padding:10px 12px;border:1px solid #5885ab47;border-radius:9px;background:#071420a6;
       display:flex;align-items:center;line-height:1.6;color:#c1d9ed}
-    #puzzleMessage[data-state=won],#armyMessage[data-state=won]{background:#0d3c37;color:var(--teal)}
+    #puzzleMessage[data-state=won]{background:#0d3c37;color:var(--teal)}
     #puzzleMessage[data-state=hint]{color:var(--sun)}
     .pzButtons{display:flex;gap:7px;margin-top:14px}
     .pzButtons button{flex:1;min-width:0;padding:0 3px;min-height:42px}
     .pzButtons #puzzleHint{background:#4f422e;color:#ffd482;border-color:#f0ba634d}
     .pzButtons button:last-child,.pzButtons #puzzleHint{flex:1.35}
     .pzButtons #puzzleUndo span{font-size:19px}
-    @media(min-width:701px) and (max-width:872px){#puzzleModal,#armyModal{--board:min(calc(96vw - 352px),calc(100dvh - 114px))}.pzPlay{column-gap:18px}.pzBox{padding:0 16px 16px}}
+    @media(min-width:701px) and (max-width:872px){#puzzleModal{--board:min(calc(96vw - 352px),calc(100dvh - 114px))}.pzPlay{column-gap:18px}.pzBox{padding:0 16px 16px}}
     @media(max-height:535px) and (orientation:landscape){
-      #puzzleModal,#armyModal{--board:min(calc(100dvh - 74px),calc(98vw - 302px));padding:3px}
+      #puzzleModal{--board:min(calc(100dvh - 74px),calc(98vw - 302px));padding:3px}
       .pzBox{max-width:99vw;border-radius:12px;padding:0 12px 10px;width:calc(var(--board) + 350px)}
       .pzHead{height:44px;margin-bottom:7px}.pzHead h2{font-size:16px}.pzHead svg{width:21px}
       .pzPlay{column-gap:16px}.pzMap{padding:5px}
       #puzzleStages button{height:28px;min-height:26px}.pzName{margin:6px 0}.pzName h3{font-size:18px}
       .pzStats,.pzKey,.pzGuide{font-size:11px;line-height:1.45}.pzGuide{margin:5px 0}.pzKey{margin-top:6px;gap:6px}
-      #puzzleMessage,#armyMessage{min-height:41px;padding:5px 8px;font-size:11px;line-height:1.4}
+      #puzzleMessage{min-height:41px;padding:5px 8px;font-size:11px;line-height:1.4}
       .pzButtons{margin-top:6px}.pzButtons button{font-size:12px;min-height:31px}
     }
     @media(max-width:700px) and (min-height:536px),(orientation:portrait) and (max-width:700px){
-      #puzzleModal,#armyModal{--board:min(93vw,calc(100dvh - 324px),440px);padding:5px}
+      #puzzleModal{--board:min(93vw,calc(100dvh - 324px),440px);padding:5px}
       .pzBox{padding:0 10px 12px;width:min(99vw,485px);max-width:99vw;border-radius:14px}
       .pzHead{height:49px;gap:6px;margin-bottom:9px}.pzHead h2{font-size:16px;letter-spacing:0}.pzHead svg{width:19px}
       .pzHead>span{font-size:10px}.pzHead button{font-size:11px;padding:0 7px;gap:4px}
@@ -559,65 +555,36 @@ body[data-paused=yes] #pausedFlag{display:block}
       #puzzleStages{grid-column:1/-1}#puzzleStages button{height:31px;min-height:30px}
       .pzStats{font-size:11px;gap:9px;justify-content:flex-end}.pzStats b{font-size:12px;padding:0}
       .pzGuide{margin:8px 0;font-size:12px;line-height:1.5}.pzKey{margin:6px 0 2px;font-size:11px;gap:9px}
-      #puzzleMessage,#armyMessage{min-height:48px;font-size:12px;line-height:1.45;padding:6px 9px}
+      #puzzleMessage{min-height:48px;font-size:12px;line-height:1.45;padding:6px 9px}
       .pzButtons{margin-top:8px}.pzButtons button{min-height:37px}
     }
     @media(max-width:370px){.pzStats{gap:4px;font-size:10px}.pzName h3{font-size:14px}#puzzleNo{display:none}.pzHead>span{font-size:9px}}
-    @media(max-height:610px) and (orientation:portrait){#puzzleModal,#armyModal{--board:min(92vw,285px)}}
-    @media(orientation:landscape) and (max-width:595px){#puzzleModal,#armyModal{--board:max(215px,calc(96vw - 300px))}.pzPlay{column-gap:7px}.pzBox{padding:0 6px 7px}.pzKey{gap:4px}}
+    @media(max-height:610px) and (orientation:portrait){#puzzleModal{--board:min(92vw,285px)}}
+    @media(orientation:landscape) and (max-width:595px){#puzzleModal{--board:max(215px,calc(96vw - 300px))}.pzPlay{column-gap:7px}.pzBox{padding:0 6px 7px}.pzKey{gap:4px}}
 
-    #armyGrid{--n:5;gap:5px}
-    #armyGrid button{border-radius:10px;background:#162d3f}
-    #armyGrid button[data-team=empty]{background:radial-gradient(circle,#648aa1 1.7px,transparent 2px),linear-gradient(135deg,#193548,#132b3c)}
-    #armyGrid button[data-team=blue]{background:linear-gradient(145deg,#267aaf,#133c63);border-color:#76c9fb99;box-shadow:inset 0 -4px #082b4d, inset 0 2px #c3ebff49}
-    #armyGrid button[data-team=red]{background:linear-gradient(145deg,#b45457,#642533);border-color:#ffabab70;box-shadow:inset 0 -4px #4d1627,inset 0 2px #ffb3ad45}
-    #armyGrid button[data-team=back]{background:repeating-linear-gradient(130deg,#c5ecfd04 0 4px,#01152218 4px 8px),linear-gradient(140deg,#415565,#243849);box-shadow:inset 0 -4px #122333,inset 0 2px #b9e5ff35;border-color:#98b2c373}
-    .armyPiece{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;gap:1px}
-    .armyPiece b{display:block;position:absolute;bottom:7%;font-size:clamp(12px,calc(var(--board) * .034),18px);font-weight:850;letter-spacing:.07em;text-shadow:0 1px 4px #030911}
-    .armyPiece img,.armyPiece svg{position:absolute;top:2%;height:64%;width:96%;object-fit:contain;filter:drop-shadow(0 2px 3px #040a0e99) brightness(1.2)}
-    .armyPiece svg{height:48%;top:10%;color:#ffe2a1;filter:drop-shadow(0 3px 2px #08132066)}
-    #armyGrid [data-team=back] svg{color:#9ab5c9;top:23%}
-    .armyPiece small{position:absolute;top:5%;left:6%;color:#fff;font-size:clamp(10px,calc(var(--board) * .03),14px);line-height:1;font-weight:900;text-shadow:0 1px 2px #021420}
-    #armyGrid button[data-recent=from]{outline:1px dashed #b8e3ff88;outline-offset:-5px}
-    #armyGrid button[data-recent=to]::before{content:"";position:absolute;right:6%;top:7%;background:#fff;border-radius:50%;box-shadow:0 0 8px #fff;width:6px;height:6px}
-    #armyGrid button[data-mark=move]::after{content:"";width:28%;height:28%;border-radius:50%;background:#75e9d0;box-shadow:0 0 0 6px #53ffda22,0 0 15px #3bfbd859}
-    #armyGrid button[data-mark=attack]{outline:3px solid #ffcf59;outline-offset:-2px}
-    #armyGrid button[data-mark=picked]{outline:3px solid #8effe4;outline-offset:-2px;background:linear-gradient(145deg,#298ca4,#125573)}
-    #armyGrid button:not(:disabled):hover{filter:brightness(1.24)}
-    #armyGrid button:focus-visible,#puzzleGrid button:focus-visible{outline:2px solid white;outline-offset:1px}
-    #armyModal .pzMap{background:#0a1723}
-    #armyModes{display:grid;grid-template-columns:1fr 1fr;gap:5px;border:1px solid #4961734a;background:#0a1825;padding:3px;border-radius:10px}
-    #armyModes button{background:none;color:var(--silver);border-color:transparent;min-height:35px}
-    #armyModes button[aria-pressed=true]{background:#1b4a63;color:#acf2ff;border-color:#87e4fd52}
-    #armyTurn{font-size:24px;letter-spacing:.04em;font-weight:850;color:#8ae3ff;margin:20px 0 9px}
-    #armyTurn[data-side=red]{color:#ff9c97}#armyTurn[data-side=draw]{color:#ffdc94}
-    #armyObjective{color:#d5e5ee;font-size:14px}
-    #armyReserve{color:#82d9ce;font-size:12px;margin-top:9px;font-weight:550}
-    #armyReserve[data-risk=yes]{color:#ffd17e}
-    @media(max-height:535px) and (orientation:landscape){#armyReserve{font-size:11px;margin-top:5px}}
-    @media(max-width:700px) and (min-height:536px),(orientation:portrait) and (max-width:700px){#armyReserve{grid-column:1/-1;text-align:center;margin:4px 0 0;font-size:11px}}
-    .armyRank{color:#ffe1a1;font-weight:800;margin-bottom:8px;letter-spacing:.025em}
-    #armyMessage[data-state=hint]{color:var(--sun)}
-    #armyAgain:not(.gold){border-color:#65baca73;color:#8ae8fb}
-    #armyRules{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;isolation:isolate;z-index:5;padding:14px;background:#091a2a;line-height:1.6;color:#bbd1e0;font-size:13px}
-    #armyRules strong{color:var(--sun);font-size:17px}
-    #armyRules p{margin:10px 0}
-    #armyRulesBack{color:var(--teal)}
-    @media(max-height:535px) and (orientation:landscape){
-      #armyModes button{min-height:27px}#armyTurn{font-size:17px;margin:8px 0 3px}#armyObjective{font-size:12px}
-      .armyRank{margin-bottom:4px;font-size:12px}#armyRules{font-size:12px;padding:8px}#armyRules p{margin:6px 0}
-    }
-    @media(max-width:700px) and (min-height:536px),(orientation:portrait) and (max-width:700px){
-      #armyModal .pzTop{display:grid;grid-template-columns:auto 1fr;gap:2px 6px}
-      #armyModes{grid-row:1/3;align-self:center}#armyModes button{min-height:31px;padding:0 11px}
-      #armyTurn{text-align:right;font-size:15px;margin:0}#armyObjective{text-align:right;font-size:11px}
-      .armyRank{font-size:13px;margin-bottom:3px}#armyGrid{gap:3px}#armyRules{font-size:12px;padding:8px}
-    }
-    @media(max-width:366px){#armyModes button{padding:0 6px}#armyObjective{font-size:10px}}
-    @media(prefers-reduced-motion:no-preference){
-      #armyGrid [data-recent=to] .armyPiece{animation:pieceLand .27s ease-out}
-      @keyframes pieceLand{0%{opacity:.45;transform:scale(.75)}70%{transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
-    }
+    #fieldPad,#fieldPick{display:flex;align-items:center;justify-content:space-between;gap:7px;pointer-events:auto}
+    #fieldPad{margin-bottom:6px}
+    #fieldPad button{width:25%;padding:0 4px;font-weight:850}
+    #focusBtn{background:#563337;color:#ffc1a5;border-color:#f39c8077}
+    #retreatBtn{background:#143c51;color:#9ae6ff;border-color:#5ce4ff69}
+    #fieldPad button:disabled{opacity:.73}
+    #fieldTip{font-size:12px;color:#c6dce9;text-align:center}
+    #fieldPick{flex-wrap:wrap}
+    #fieldPick button{flex:1}
+    #fieldPick #tacticGo{flex:1.5}
+    #fieldName{width:100%;text-align:center;color:#fff;font-size:14px}
+    #fieldExplain{width:100%;font-size:12px;line-height:1.5;text-align:center;color:#b6e6f5}
+    #fieldSurface{position:fixed;inset:0;display:none;cursor:crosshair;touch-action:manipulation;z-index:30}
+    .fieldMark{pointer-events:none;z-index:22;position:fixed;transform:translate(-50%,-50%);border:2px solid currentColor;color:#ffc050;width:37px;height:37px;border-radius:100%;box-shadow:0 0 2px 1px #070f17a3,inset 0 0 4px #07131b8c}
+    .fieldMark:before,.fieldMark:after{content:"";position:absolute;top:50%;left:50%;background:currentColor;transform:translate(-50%,-50%);width:49px;height:2px;mask:linear-gradient(90deg,#000 0 21%,transparent 21% 79%,#000 79% 100%)}
+    .fieldMark:after{transform:translate(-50%,-50%) rotate(90deg)}
+    .fieldMark[hidden],#fieldSummary[hidden],#fieldPad[hidden],#fieldPick[hidden]{display:none!important}
+    #withdrawMark{color:#6affda}
+    body:is([data-picking=focus],[data-picking=retreat]) #fieldSurface{display:block}
+    body:is([data-picking=focus],[data-picking=retreat]) :is(#actions,#pausedFlag,#camControls,#liveInfo,#command,#orbitHint){display:none!important}
+    #fieldSummary{color:#a4eadc;font-size:12px;line-height:1.4}
+    @media(max-width:680px),(max-height:510px){#fieldTip,#fieldExplain{font-size:11px}#fieldPick{gap:4px}#fieldName{font-size:12px}#fieldPad{margin-bottom:4px}#fieldPad button{font-size:12px;min-height:28px}#fieldPick button{font-size:12px;min-height:30px}}
+    @media(max-height:520px) and (orientation:landscape){#fieldName,#fieldExplain{width:49%;line-height:18px}#fieldName{text-align:left}#fieldExplain{text-align:right}}
 
   </style>
 </head>
@@ -707,6 +674,9 @@ body[data-paused=yes] #pausedFlag{display:block}
     <button id="camResetBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-[10px] font-black text-emerald-300 flex items-center justify-center touch-manipulation" title="重置视角 (快捷键 R)">复</button>
   </div>
 
+  <div id="fieldSurface" aria-hidden="true"></div>
+  <div class="fieldMark" id="focusMark" aria-hidden="true" hidden></div>
+  <div class="fieldMark" id="withdrawMark" aria-hidden="true" hidden></div>
   <footer class="ops">
     <div class="panel deck">
       <div id="unitIntel">
@@ -716,6 +686,17 @@ body[data-paused=yes] #pausedFlag{display:block}
         <button id="guideBtn">克制表 ↗</button>
       </div>
       <div id="unitDock"></div>
+      <div id="fieldPad" hidden>
+        <button id="focusBtn" title="选一名红军，射程内的友军优先攻击 6 秒">集火</button>
+        <span id="fieldTip">点两侧按钮暂停选人</span>
+        <button id="retreatBtn" title="选一名蓝军地面单位，停火后撤 2 秒">后撤</button>
+      </div>
+      <div id="fieldPick" hidden>
+        <b id="fieldName" aria-live="polite"></b>
+        <span id="fieldExplain"></span>
+        <button id="tacticCancel">取消</button><button id="tacticNext" class="cool">换人</button>
+        <button id="tacticGo" class="gold">执行</button>
+      </div>
       <div id="actions">
         <button id="quickBtn" class="cool">一键布阵</button>
         <button id="undoBtn" title="撤销上一笔 · ⌘Z 或 Ctrl+Z">撤销</button>
@@ -723,7 +704,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         <button id="armoryBtn">强化</button>
         <button id="orderBtn" hidden>指令</button>
         <button id="pauseBtn">暂停</button>
-        <button id="speedBtn" title="F 切换模拟速度">1×</button>
+        <button id="speedBtn" title="点按或按 F 切换 0.8、1、2、3 倍速">0.8×</button>
         <button id="camModeBtn" title="切换 3D 机位">俯瞰</button>
         <button id="supportBtn"  aria-expanded="false">支援</button>
         <div id="supportPanel" class="popMenu panel" hidden>
@@ -741,6 +722,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       <p>克制命中多造成 25% 伤害，红蓝双方规则相同。</p>
       <table><thead><tr><th>兵种</th><th>克制目标</th><th>当心对手</th></tr></thead><tbody id="matchups"></tbody></table>
       <p><b style="color:#ffd05d">﹀ 受压制</b>　克制命中压制 1.2 秒，移速降低 35%，攻击恢复慢 28%。沙袋免疫压制，受到的机枪伤害降低 28%。</p>
+      <p><strong>战中指挥</strong>　在战役或沙盒点「集火」或「后撤」，自动暂停。点场上单位或「换人」后再执行。集火时，射程内的友军优先攻击选定红军 6 秒。后撤让一名蓝军地面单位停火退回 2 秒，适合把受压的前排换下来。两项分别冷却 9 秒和 7 秒。</p>
       <p><strong>交叉火力</strong>　两名射手在 1 秒内从相差至少 60° 的方向命中，可直接压制，另加 0.35 秒。</p>
       <p><strong>接力压制</strong>　直接压制期间，换另一兵种补射，延长 0.65 秒。夹击、接力每轮各算一次，合计最长 2.2 秒。</p>
       <p><strong>连锁压制</strong>　首次夹击或接力可波及目标附近最多两名地面队友，压制 0.65 秒，不额外扣血，不再传递。武直不参与传递。</p>
@@ -788,17 +770,14 @@ body[data-paused=yes] #pausedFlag{display:block}
           <div><span id="nextMission"></span><b id="starTotal">★ 0 / 24</b></div>
           <div id="progressMarks"></div>
         </div>
-        <div class="homeFirst">
-          <button id="startCampaignBtn" class="gold">开始战役</button>
-          <button id="armyHome"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30V3m0 1c7-6 12 6 21 0v14c-9 6-14-6-21 0M1 29h10"/></svg>军棋对弈</button>
-        </div>
+        <button id="startCampaignBtn" class="gold">开始战役</button>
         <div class="homeChoices">
           <button id="puzzleHome"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="17" height="17" rx="2"/><path d="M1.5 7.2h17m-17 5.6h17M7.2 1.5v17m5.6-17v17"/><path fill="currentColor" d="M8 8h4v4H8z"/></svg>益智残局</button>
           <button id="startSandboxBtn">自由沙盒</button>
           <button id="homeChallenge">好友挑战</button>
         </div>
         <button id="hqHome"><b>战术指挥部　↗</b><span id="hqHomeInfo"></span></button>
-        <div class="edition"><a href="./classic.html">切换 2D 版</a><button id="inspectHome">3D 兵种检阅</button><span>军棋版　5.5</span></div>
+        <div class="edition"><a href="./classic.html">切换 2D 版</a><button id="inspectHome">3D 兵种检阅</button><span>实战指挥版　5.6</span></div>
       </div>
     </div>
   </div>
@@ -840,54 +819,6 @@ body[data-paused=yes] #pausedFlag{display:block}
     </section>
   </div>
 
-  <div id="armyModal" class="ops hidden" role="dialog" aria-modal="true" aria-labelledby="armyTitle">
-    <section class="pzBox">
-      <header class="pzHead">
-        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M6 30V3m0 1c7-6 12 6 21 0v14c-9 6-14-6-21 0M1 29h10"/></svg>
-        <h2 id="armyTitle">军棋对弈</h2><span id="armyCount"></span>
-        <button id="armyExit">返回首页 <span aria-hidden="true">×</span></button>
-      </header>
-      <div class="pzPlay">
-        <div class="pzTop">
-          <nav id="armyModes" aria-label="军棋模式"><button id="armyOpen">明棋</button><button id="armyDark">翻棋</button></nav>
-          <div id="armyTurn"></div>
-          <div id="armyObjective"></div>
-          <div id="armyReserve"></div>
-        </div>
-        <div class="pzMap">
-          <div class="pzFrame">
-            <div id="armyGrid" role="group" aria-label="五行五列军棋棋盘"></div>
-            <div id="armyRules" tabindex="-1" hidden>
-              <strong>迷你军棋 · 夺旗</strong>
-              <p>你执蓝棋先走，电脑执红棋。每手上下左右走一格，不能斜走或跳子。点亮点移动，点金框进攻。</p>
-              <p>明棋全部公开。翻棋只公开旗和雷，每手可以翻一枚暗子或走一步明棋。翻开的蓝子归你、红子归电脑，翻子就算一手。电脑与玩家看到的信息相同。</p>
-              <p>司令 ＞ 师长 ＞ 团长 ＞ 排长 ＞ 工兵。同级相遇一起出局，小子不能主动吃大子。炸弹与任何兵或雷一起出局，工兵能安全排雷。</p>
-              <p>地雷和军旗不能移动。先除掉对方地雷，才能夺旗。夺旗或让对方无棋可走即胜。</p>
-              <p>双方地雷都在且都无法排雷、同一局面同一方行棋出现三次，或满 120 手仍未分胜负，均为和棋。悔棋退回到上一次蓝军行动前。</p>
-              <button id="armyRulesBack">继续对弈</button>
-            </div>
-          </div>
-        </div>
-        <div class="pzGuide">
-          <div class="armyRank"><b>司令</b> › 师长 › 团长 › 排长 › 工兵</div>
-          <p id="armyGuide"></p>
-        </div>
-        <div class="pzBottom">
-          <div id="armyMessage" role="status" aria-live="polite" aria-atomic="true"></div>
-          <div class="pzButtons" id="armyActions">
-            <button id="armyHelp">规则</button>
-            <button id="armyUndo">悔棋</button>
-            <button id="armyAgain">新开一局</button>
-          </div>
-          <div class="pzButtons" id="armyDecision" hidden>
-            <button id="armyCancel">保留当前局</button>
-            <button class="gold" id="armyConfirm">确认重开</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
   <div id="showroom" class="hidden ops" role="dialog" aria-label="兵种检阅">
     <div class="bayTitle"><span id="galleryIndex"></span><h2 id="galleryName"></h2><b id="galleryStats"></b></div>
     <div class="bayControls"><button id="bayZoom">缩放</button><button id="bayBack">返回</button></div>
@@ -914,6 +845,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       <div id="resultStars" class="hidden text-2xl tracking-widest leading-none text-amber-300">★★★</div>
       <h3 id="resultTitle" class="text-xl font-black text-amber-300 tracking-wide">防线突破！</h3>
       <div id="resultSub" class="hud-well rounded-xl px-3 py-2 text-xs font-bold leading-relaxed text-slate-200"></div>
+      <div id="fieldSummary" hidden></div>
       <table id="pressureSummary" aria-label="双方造成的战术效果次数">
         <thead><tr><th>战术复盘</th><th>接力</th><th>夹击</th><th>连锁</th><th>击退</th></tr></thead>
         <tbody><tr><th scope="row">蓝军</th><td id="scorebluerelay">0</td><td id="scorebluecross">0</td><td id="scorebluechain">0</td><td id="scorebluerout">0</td></tr><tr><th scope="row">红军</th><td id="scoreredrelay">0</td><td id="scoreredcross">0</td><td id="scoreredchain">0</td><td id="scoreredrout">0</td></tr></tbody>
@@ -3124,6 +3056,8 @@ body[data-paused=yes] #pausedFlag{display:block}
     let mode = 'campaign'; // 'campaign' | 'sandbox' | 'challenge'
     let currentLevel = 1;
     let phase = 'prep'; // 'prep' | 'battle' | 'ended'
+    // Only wall-clock pacing changes. All combat clocks remain in simulation seconds.
+    const matchSpeeds=[.8,1,2,3];
     let battleSpeed = 1;
     let battleElapsed = 0;
     let waveSpawned = false;
@@ -4143,6 +4077,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       paintHQ();hq.classList.remove('hidden');
     }
     function resetOrder(){
+      clearFieldTactics();
       orderUsed=false;orderUntil=0;orderKind='';resetOrderFX();
       ui('orderLive').textContent='';
     }
@@ -4909,7 +4844,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       try {
         renderer.setClearColor(0x000000,0);
         renderer.setRenderTarget(target);
-        const portraits=UNIT_TYPES.concat(['soldier','cavalry','archer','ninja','sniper','flamer'].map(id=>({...getType(id),opponent:true})));
+        const portraits=UNIT_TYPES.concat(['soldier','cavalry'].map(id=>({...getType(id),opponent:true})));
         for(const t of portraits){
           const m=createUnitMesh(t.kind,t.opponent?'red':'blue',0);
           display.add(m.body);
@@ -5105,7 +5040,154 @@ body[data-paused=yes] #pausedFlag{display:block}
       });
     }
 
+    // Two optional field commands. No changes to spawn data, saves or friend matches.
+    const fieldTactics={};
+    function clearFieldTactics(){
+      Object.assign(fieldTactics,{pick:'',selected:null,candidates:[],view:null,marked:null,withdrawn:null,
+        focusUntil:0,focusReady:0,retreatReady:0,focusOrders:0,retreatOrders:0,focusDown:0,retreatDone:0,
+        nextLabel:-1});
+      document.body.dataset.picking='no';
+      ui('fieldPick').hidden=ui('fieldPad').hidden=ui('focusMark').hidden=ui('withdrawMark').hidden=true;
+      ui('fieldSummary').hidden=true;
+    }
+    const fieldAllowed=()=>phase==='battle'&&!filming&&!demoActive&&mode!=='challenge';
+    const withdrawing=u=>battleElapsed<(u.withdrawUntil||0);
+    function canConcentrate(u,t){
+      return u.team==='blue'&&u.hp>0&&u.kind!=='wall'&&!routing(u)&&!withdrawing(u)
+        &&(u.x-t.x)**2+(u.z-t.z)**2<=(u.range+t.r-.002)**2;
+    }
+    const inReach=t=>units.reduce((n,u)=>n+(canConcentrate(u,t)?1:0),0);
+    function fieldButtons(force=false){
+      const a=fieldTactics,s=ui('fieldPad');
+      s.hidden=!fieldAllowed()||!!a.pick;
+      if(s.hidden||(!force&&battleElapsed<a.nextLabel))return;
+      a.nextLabel=battleElapsed+.2;
+      for(const [key,title] of [['focus','集火'],['retreat','后撤']]){
+        const wait=Math.max(0,Math.ceil(a[key+'Ready']-battleElapsed)),b=ui(key+'Btn');
+        b.disabled=wait>0;
+        const text=title+(wait?' '+wait+'s':'');
+        if(b.textContent!==text)b.textContent=text;
+      }
+      const exposed=units.find(u=>u.team==='blue'&&u.hp>0&&u.kind!=='wall'&&u.kind!=='dragon'&&(u.suppressed>0||u.hp/u.maxHp<.32)&&!routing(u));
+      const hint=a.marked?'集火 '+getType(a.marked.typeId).name+' · '+Math.ceil(a.focusUntil-battleElapsed)+'s':
+        a.withdrawn?getType(a.withdrawn.typeId).name+' 正在后撤':
+        exposed&&battleElapsed>=a.retreatReady?'受压或残血，可后撤':
+        units.some(u=>u.team==='red'&&u.kind==='dragon')?'狙击手可优先集火武直':
+        units.some(u=>u.team==='red'&&u.kind==='bomber')?'迫击炮入射程后优先集火':'点两侧按钮暂停选人';
+      if(ui('fieldTip').textContent!==hint)ui('fieldTip').textContent=hint;
+    }
+    function pickText(){
+      const a=fieldTactics,u=a.selected,focus=a.pick==='focus';
+      const n=focus?inReach(u):0;
+      const detail=focus?(n?n+' 名友军可打':'暂未进入射程'):(u.suppressed>0?'正受压制':'后撤时停火');
+      ui('fieldName').textContent=(focus?'红军':'蓝军')+getType(u.typeId).name+' · '+Math.ceil(u.hp*100/u.maxHp)+'%　'+detail;
+      ui('fieldExplain').textContent=focus?'点红军换目标，射程内优先攻击 6 秒':'点蓝军换人，向后方撤离 2 秒';
+      ui('tacticNext').disabled=a.candidates.length<2;
+      ui('tacticGo').textContent=focus?'执行集火':'执行后撤';
+    }
+    function pickField(kind){
+      const a=fieldTactics,focus=kind==='focus';
+      if(!fieldAllowed()||a.pick||isAnyModalOpen()||battleElapsed<a[kind+'Ready'])return;
+      const options=units.filter(u=>u.hp>0&&u.kind!=='wall'&&(focus?u.team==='red':
+        u.team==='blue'&&u.kind!=='dragon'&&!routing(u)&&!withdrawing(u)&&u.x>-HALF_W+1.5));
+      if(!options.length){showToast(focus?'当前没有可集火的目标':'没有可后撤的地面单位');return}
+      const score=u=>focus?Math.min(4,inReach(u))*5+(u.warden?4:0)+(u.kind==='bomber'||u.kind==='dragon'||u.kind==='sniper'?3:0)
+        +(u.suppressed>0?2:0)-u.hp/u.maxHp:(u.suppressed>0?4:0)+(1-u.hp/u.maxHp)*3+u.x/ARENA_W;
+      const priority=new Map(options.map(u=>[u,score(u)]));
+      options.sort((u,v)=>priority.get(v)-priority.get(u)||u.uid-v.uid);
+      a.view={camMode,camYaw,camPitch,camZoom,paused};a.pick=kind;a.candidates=options;a.selected=options[0];
+      closeMenus();resetInputState();clearTimeout(toastTimer);toastEl.classList.add('hidden');
+      camMode='drone';camYaw=camPitch=0;camZoom=1;
+      document.body.dataset.picking=kind;
+      setPaused(true);updateModeUI();pickText();
+      ui('fieldPick').hidden=false;ui('tacticGo').focus({preventScroll:true});
+    }
+    function leaveField(commit){
+      const a=fieldTactics,t=a.selected,v=a.view;
+      if(!a.pick||!v)return;
+      const focus=a.pick==='focus';
+      if(commit&&fieldAllowed()&&t&&t.hp>0&&units.includes(t)){
+        if(focus){
+          a.marked=t;a.focusUntil=battleElapsed+6;a.focusReady=battleElapsed+9;a.focusOrders++;
+        }else{
+          t.withdrawUntil=battleElapsed+2;t.vx*=.25;t.vz*=.25;t.atkAnim=0;
+          if(t.laser)t.laser.visible=false;
+          a.withdrawn=t;a.retreatReady=battleElapsed+7;a.retreatOrders++;
+        }
+        sfx.paint();
+      }
+      a.pick='';a.selected=null;a.view=null;a.candidates=[];
+      ui('fieldPick').hidden=true;document.body.dataset.picking='no';
+      camMode=v.camMode;camYaw=v.camYaw;camPitch=v.camPitch;camZoom=v.camZoom;
+      setPaused(v.paused||!!document.hidden);updateModeUI();
+    }
+    function withdrawUnit(u,dt){
+      // Reverse toward the deployment side. Suppression still slows movement and fire is held.
+      const drive=Math.min(4.8,Math.max(2.9,u.speed))* .24*(u.suppressed>0?.65:1);
+      if(u.x>-HALF_W+1.15){
+        u.vx-=drive;u.movePhase+=dt*11;
+        if(!u.mesh.drive)u.mesh.root.rotation.y=-Math.PI/2;
+      }
+      u.cd=Math.max(u.cd,.12);u.atkAnim=0;
+      if(u.laser)u.laser.visible=false;
+    }
+    function resolveField(){
+      const a=fieldTactics;
+      if(a.marked){
+        if(a.marked.hp<=0){
+          if(battleElapsed<=a.focusUntil)a.focusDown++;
+          a.marked=null;
+        }else if(battleElapsed>=a.focusUntil)a.marked=null;
+      }
+      if(a.withdrawn){
+        if(a.withdrawn.hp<=0)a.withdrawn=null;
+        else if(!withdrawing(a.withdrawn)){a.retreatDone++;a.withdrawn=null}
+      }
+    }
+    const fieldProjection=new THREE.Vector3();
+    function screenUnit(u){
+      return fieldProjection.set(u.x,u.kind==='dragon'?5.36:1,u.z).project(camera);
+    }
+    function fieldMarks(){
+      const a=fieldTactics;
+      if(!fieldAllowed()){ui('focusMark').hidden=ui('withdrawMark').hidden=true;return}
+      if(!a.pick&&!a.marked&&!a.withdrawn&&ui('focusMark').hidden&&ui('withdrawMark').hidden)return;
+      camera.updateMatrixWorld();
+      function mark(el,u){
+        if(!u){el.hidden=true;return}
+        const p=screenUnit(u);
+        el.hidden=p.z<-1||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1;
+        el.style.left=((1+p.x)*50)+'%';el.style.top=((1-p.y)*50)+'%';
+      }
+      mark(ui('focusMark'),a.pick?(a.pick==='focus'?a.selected:null):a.marked);
+      mark(ui('withdrawMark'),a.pick?(a.pick==='retreat'?a.selected:null):a.withdrawn);
+    }
+    function bindField(){
+      ui('focusBtn').onclick=()=>pickField('focus');
+      ui('retreatBtn').onclick=()=>pickField('retreat');
+      ui('tacticNext').onclick=()=>{
+        const a=fieldTactics;if(!a.pick)return;
+        a.selected=a.candidates[(a.candidates.indexOf(a.selected)+1)%a.candidates.length];pickText();
+      };
+      ui('tacticGo').onclick=()=>leaveField(true);
+      ui('tacticCancel').onclick=()=>leaveField(false);
+      ui('fieldSurface').onclick=e=>{
+        const a=fieldTactics;if(!a.pick)return;
+        let closest=null,best=38;
+        camera.updateMatrixWorld();
+        for(const u of a.candidates){
+          const p=screenUnit(u);
+          if(p.z<-1||p.z>1)continue;
+          const d=Math.hypot((1+p.x)*window.innerWidth/2-e.clientX,(1-p.y)*window.innerHeight/2-e.clientY);
+          if(d<best){closest=u;best=d}
+        }
+        if(closest){a.selected=closest;pickText()}
+        else ui('fieldExplain').textContent='请点'+(a.pick==='focus'?'红军':'蓝军')+'单位，也可以点「换人」';
+      };
+    }
+
     function refreshControls(){
+      fieldButtons(true);
       document.body.dataset.elite=eliteRun?'yes':'no';syncOrder();
       document.body.dataset.mode=mode;
       document.body.dataset.phase=phase;
@@ -5369,7 +5451,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     const mapCanvas=ui('liveMap'), overlay=mapCanvas.getContext('2d');
     function drawMap(ts){
       if(phase==='prep'||ts-lastRadarMs<85)return;
-      lastRadarMs=ts;
+      lastRadarMs=ts;fieldButtons();
       const c=overlay,w=mapCanvas.width,h=mapCanvas.height;
       const X=x=>8+(x+HALF_W)*(w-16)/ARENA_W, Z=z=>8+(z+HALF_D)*(h-16)/ARENA_D;
       c.fillStyle='#0d1c29';c.fillRect(0,0,w,h);
@@ -5455,6 +5537,13 @@ body[data-paused=yes] #pausedFlag{display:block}
       });
       document.addEventListener('visibilitychange',()=>{if(document.hidden){resetInputState();setPaused(true)}});
       document.addEventListener('keydown',e=>{
+        if(fieldTactics.pick){
+          if(e.key==='Escape'){e.preventDefault();leaveField(false)}
+          if(e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();leaveField(true)}
+          if(e.code==='Space')e.preventDefault();
+          if(e.key==='ArrowRight')ui('tacticNext').click();
+          return;
+        }
         if(e.key==='Escape'){hq.classList.add('hidden');armoryModal.classList.add('hidden');guide.classList.add('hidden');closeMenus();if(iRun)stopIntro();return}
         if(isAnyModalOpen()||e.repeat||e.altKey)return;
         if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z' && phase==='prep'){e.preventDefault();undoStroke()}
@@ -5695,7 +5784,7 @@ body[data-paused=yes] #pausedFlag{display:block}
 
     const introOverlayEl = document.getElementById('introOverlay');
     function isAnyModalOpen() {
-      return !armyModal.classList.contains('hidden') || !puzzleModal.classList.contains('hidden') || openBay() || !hq.classList.contains('hidden') || !guide.classList.contains('hidden') || (introOverlayEl && !introOverlayEl.classList.contains('hidden'))
+      return !!fieldTactics.pick || !puzzleModal.classList.contains('hidden') || openBay() || !hq.classList.contains('hidden') || !guide.classList.contains('hidden') || (introOverlayEl && !introOverlayEl.classList.contains('hidden'))
         || !startModal.classList.contains('hidden')
         || !resultModal.classList.contains('hidden')
         || !armoryModal.classList.contains('hidden')
@@ -5963,7 +6052,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       const effDt = dt;
       simTime += effDt; battleElapsed += effDt;
       if(isDrill&&battleSpeed===.5&&battleElapsed>=3){
-        battleSpeed=1;speedBtn.textContent='1×';
+        battleSpeed=matchSpeeds[0];speedBtn.textContent=battleSpeed+'×';
       }
       for(const b of barrels) if(b.igniteAt && !b.exploded && b.igniteAt<=battleElapsed)explodeBarrel(b);
 
@@ -5972,7 +6061,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         if (u.hp <= 0) continue;
         if(u.suppressed>0)u.suppressed=Math.max(0,u.pinUntil-battleElapsed);
         if(u.strain>0&&battleElapsed>=u.calmAt)u.strain=0;
-        const retreat=routing(u);
+        const retreat=routing(u),pullOut=withdrawing(u);
         const pinned = u.suppressed > 0;
         const rush=orderKind==='rush' && mode==='campaign' && battleElapsed<orderUntil && u.team==='blue';
         u.cd -= effDt * (pinned ? 0.72 : 1) * (rush ? 1.55 : 1);
@@ -5991,6 +6080,10 @@ body[data-paused=yes] #pausedFlag{display:block}
           if (u.kind === 'sniper' && o.kind === 'dragon' && sc <= (u.range + o.r) ** 2) sc -= 1024;
           if (sc < bestScore) { bestScore = sc; best = o; }
         }
+        const mark=fieldTactics.marked;
+        if(mark&&mark.hp>0&&battleElapsed<fieldTactics.focusUntil&&canConcentrate(u,mark)){
+          best=mark;
+        }
         if (!best) {
           if (u.laser) u.laser.visible = false;
           continue;
@@ -6004,7 +6097,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         }else u.mesh.root.rotation.y = yaw;
 
         // Spec-ops ambush dash!
-        if (!retreat && u.kind === 'ninja' && !u.dashUsed && dist < 12 && dist > 3.2) {
+        if (!pullOut && !retreat && u.kind === 'ninja' && !u.dashUsed && dist < 12 && dist > 3.2) {
           u.dashUsed = true;
           spawnFxParticles(u.x, 1.0, u.z, 0x94a3b8, 6, 4, 0.22);
           u.x = best.x - (dx / dist) * 1.8; u.z = best.z - (dz / dist) * 1.8;
@@ -6012,6 +6105,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         }
 
         if(retreat)runFallback(u);
+        else if(pullOut)withdrawUnit(u,effDt);
         else if (u.kind !== 'wall' && dist > u.range + best.r) {
           const drive = u.speed * 0.22 * (pinned ? 0.65 : 1);
           u.vx += (dx / dist) * drive;
@@ -6057,7 +6151,7 @@ body[data-paused=yes] #pausedFlag{display:block}
           }
         }
 
-        if (!retreat&&u.kind === 'sniper') updateSniperSight(u, best);
+        if (!retreat&&!pullOut&&u.kind === 'sniper') updateSniperSight(u, best);
 
         // Soft separation
         for (let j = i + 1; j < units.length; j++) {
@@ -6136,6 +6230,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       }
 
       resolveShock();
+      resolveField();
       units = units.filter(u => u.hp > 0);
       updateBgmIntensity();
 
@@ -6208,6 +6303,17 @@ body[data-paused=yes] #pausedFlag{display:block}
         : (blueWon ? '战区攻克！战术完胜' : '防线失守！调整部署再战');
       const lesson=blueWon ? (mode==='campaign' && currentLevel===8 ? '八大战区最后一役，熔炉要塞已攻克。':'可将开战时的阵型发给好友挑战。') :
         (mode==='campaign' && cfg.advice ? cfg.advice : '试试根据克制表换兵，保护后排。');
+      const recap=fieldTactics;
+      ui('fieldSummary').hidden=!(recap.focusOrders||recap.retreatOrders);
+      const actions=[];
+      if(recap.focusOrders)actions.push('集火期间击破 '+recap.focusDown+'/'+recap.focusOrders);
+      if(recap.retreatOrders)actions.push('完成后撤 '+recap.retreatDone+'/'+recap.retreatOrders);
+      ui('fieldSummary').textContent=actions.join('　·　');
+      const review=recap.retreatDone<recap.retreatOrders?'下次可在前排刚受压时后撤，别等到残血。':
+        recap.focusDown<recap.focusOrders?'等两名以上友军进入射程，再集火同一目标。':
+        pressureLog.red.chain>=3?'对方多次打出连锁，下次把前排分开布置。':
+        !pressureLog.blue.cross?'试试把机枪手分在两翼，夹击中路。':'';
+      if(review&&mode!=='challenge'&&(recap.retreatOrders||recap.focusOrders))ui('fieldSummary').textContent+='　'+review;
       ui('resultSub').textContent='用时 '+formatTime(battleElapsed)+'　·　蓝军压制 '+battleCounters+' 次　'+lesson;
       for(const side of ['blue','red'])for(const key of Object.keys(labels54)){
         ui('score'+side+key).textContent=pressureLog[side][key];
@@ -6515,7 +6621,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         frameTacticalView(false);
       }
 
-      const lerpF = cameraDt === 0 ? 1 : 1 - Math.exp(-(orbiting ? 14 : 7.5) * cameraDt);
+      const lerpF = fieldTactics.pick||cameraDt === 0 ? 1 : 1 - Math.exp(-(orbiting ? 14 : 7.5) * cameraDt);
       camPos.lerp(desiredPos, lerpF);
       camTarget.lerp(desiredTarget, lerpF);
 
@@ -6546,7 +6652,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       for(const b of barrels)if(!b.exploded)
         b.mesh.root.visible=!filming||camera.position.y>2.3||Math.hypot(camera.position.x-b.x,camera.position.z-b.z)>1.42;
       syncUnitBatches();
-      syncTeamRings();syncLinks54();
+      syncTeamRings();syncLinks54();fieldMarks();
       if(filming){if(orderFXBatch)orderFXBatch.points.visible=false}
       else{updateOrderFX();drawMap(ts)}
       forecast53.draw(dt);
@@ -6606,7 +6712,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         killCounts = {}; barrelKills = 0; battleElapsed = 0; waveSpawned = false;
         phase = 'battle';
         // Dramatic instant swoop straight into the on-the-ground battlefield!!
-        if(isDrill)battleSpeed=.5;
+        battleSpeed=demoActive?1:(isDrill?.5:matchSpeeds[0]);
         camMode = isDrill?'drone':'ground'; camYaw = 0; camPitch = 0; camZoom = 1;
         sfx.horn(); addShake(0.35);
         startBattleBgm();
@@ -6615,7 +6721,11 @@ body[data-paused=yes] #pausedFlag{display:block}
         setPaused(true);showToast('已暂停，再点一次「重新部署」可恢复开局阵型');
       }else restoreBattle();
     });
-    speedBtn.addEventListener('click',()=>{battleSpeed=battleSpeed===.5?1:battleSpeed%3+1;updateModeUI()});
+    speedBtn.addEventListener('click',()=>{
+      if(phase!=='battle'||filming||fieldTactics.pick)return;
+      battleSpeed=matchSpeeds[(matchSpeeds.indexOf(battleSpeed)+1)%matchSpeeds.length];
+      updateModeUI();
+    });
     adInkOrMeteorBtn.addEventListener('click',()=>supportAction(false));
     ui('adDragonBtn').addEventListener('click',()=>supportAction(true));
 
@@ -7849,387 +7959,16 @@ body[data-paused=yes] #pausedFlag{display:block}
       });
     }
 
-    const Army55=(()=>{
-      const names={'1':'工兵','2':'排长','3':'团长','4':'师长','5':'司令',B:'炸弹',M:'地雷',F:'军旗'};
-      const kinds=['','1','2','3','4','5','B','M','F'], B=6,M=7,F=8,H=9;
-      const sides=['red','blue'], color=s=>s===1?'blue':'red', sign=c=>c==='blue'?1:-1;
-      const near=Array.from({length:25},(_,i)=>[i-5,i+5,i%5?i-1:-1,i%5<4?i+1:25].filter(j=>j>=0&&j<25));
-      const dist=Array.from({length:25},(_,i)=>Array.from({length:25},(_,j)=>Math.abs(i%5-j%5)+Math.abs((i/5|0)-(j/5|0))));
-      function shuffle(a,r){
-        for(let i=a.length-1;i>0;i--){
-          const j=Math.min(i,Math.floor(r()*(i+1)));
-          [a[i],a[j]]=[a[j],a[i]];
-        }
-        return a;
-      }
-      // Mask before reading either attribute. All rules, search and history use this public board.
-      const visible=board=>board.map(p=>!p?0:p.hidden?H:sign(p.team)*kinds.indexOf(p.kind));
-      const key=(b,s)=>s+'|'+b.join(',');
-      const action=m=>({from:m/25|0,to:m%25});
-      function newGame(dark=false,random=Math.random){
-        const board=Array(25).fill(null);
-        // Balanced formations: three rear pieces around F/M, four in front,
-        // and a free lane for each commander. Opponents are rotated 180 degrees.
-        const formations=['B514132','B151342','15B4321','511B324','151423B','5B11342','B151432','1154B32'];
-        const f=formations[Math.min(formations.length-1,Math.floor(random()*formations.length))];
-        const mirror=random()<.5;
-        const rear=f[0]+'FM'+f.slice(1,3), gap=rear.indexOf('5');
-        const pattern=rear+f.slice(3,3+gap)+'.'+f.slice(3+gap);
-        const slots=[];
-        for(const team of sides){
-          for(let i=0;i<10;i++){
-            const kind=pattern[i];
-            if(kind==='.')continue;
-            const pos=mirror?i+4-2*(i%5):i;
-            const j=team==='red'?pos:24-pos;
-            const active=kind!=='F'&&kind!=='M';
-            if(active)slots.push(j);
-            board[j]={team,kind,hidden:dark&&active};
-          }
-        }
-        if(dark){
-          const bag=shuffle(slots.map(i=>board[i]),random);
-          // Keep both approaches to each mine vacant to avoid a winning opening flip.
-          slots.forEach(i=>board[i]=null);
-          for(const i of [0,4,5,6,8,9,10]){
-            board[i]=bag.pop();
-            board[24-i]=bag.pop();
-          }
-        }
-        return {dark,board,turn:'blue',ply:0,lostTools:0,winner:null,reason:'',history:[key(visible(board),1)]};
-      }
-      // Moves are packed as 25*from + to. Hidden tiles are impassable until flipped.
-      function moves(b,s,flips=false){
-        const a=[],locked=b.includes(-s*M);
-        for(let i=0;i<25;i++){
-          if(b[i]===H){if(flips)a.push(26*i);continue;}
-          const v=b[i]*s;
-          if(v<1||v>B)continue;
-          for(const j of near[i]){
-            const t=-s*b[j];
-            if(b[j]===H||t<0||(t>v&&t<B)||(t===M&&v!==1&&v!==B)||(t===F&&locked))continue;
-            a.push(25*i+j);
-          }
-        }
-        return a;
-      }
-      function legal(state){
-        return state.winner?[]:moves(visible(state.board),sign(state.turn),true).map(action);
-      }
-      function after(b,m){
-        const i=m/25|0,j=m%25,a=b[i],t=b[j],x=Math.abs(a),y=Math.abs(t);
-        const next=b.slice();
-        next[i]=0;
-        if(!y)next[j]=a;
-        else if(x===B||y===B||x===y)next[j]=0;
-        else if(y===F||y===M||x>y)next[j]=a;
-        return next;
-      }
-      const stuck=b=>b.includes(M)&&b.includes(-M)&&!b.some(v=>v===H||Math.abs(v)===1||Math.abs(v)===B);
-      function step(state,a){
-        if(state.winner||!a||![a.from,a.to].every(n=>Number.isInteger(n)&&n>=0&&n<25))return state;
-        const {from:i,to:j}=a, s=sign(state.turn), b=visible(state.board), m=25*i+j;
-        if(!moves(b,s,true).includes(m))return state;
-        const board=state.board.slice();
-        if(i===j)board[i]={...board[i],hidden:false};
-        else{
-          const v=after(b,m)[j];
-          board[j]=v===0?null:v===b[i]?board[i]:board[j];
-          board[i]=null;
-        }
-        const next=visible(board), k=key(next,-s);
-        // A capture or a flip cannot lead back to an earlier board.
-        const history=(b[j]||i===j?[]:(state.history||[])).concat(k);
-        let lostTools=state.lostTools||0;
-        if(i!==j&&b[j]){
-          if(next[j]!==b[i]&&(Math.abs(b[i])===1||Math.abs(b[i])===B))lostTools++;
-          if(Math.abs(b[j])===1||Math.abs(b[j])===B)lostTools++;
-        }
-        let winner=null,reason='';
-        if(b[j]===-s*F){winner=state.turn;reason='夺取军旗';}
-        else if(!moves(next,-s,true).length){winner=state.turn;reason='对手无棋可走';}
-        else if(stuck(next)||(lostTools>=6&&next.includes(M)&&next.includes(-M))){winner='draw';reason='双方均无法排雷';}
-        else if(history.filter(h=>h===k).length>=3){winner='draw';reason='同一局面出现三次';}
-        else if(state.ply+1>=120){winner='draw';reason='达到 120 手上限';}
-        return {...state,board,turn:color(-s),ply:state.ply+1,history,lostTools,winner,reason};
-      }
-      const worth=[0,105,105,140,180,255,148,210,10000],WIN=10000;
-      // Score material, ability to clear the last mine, and access to the flag.
-      function evaluate(b,s,hidden){
-        const rm=b.indexOf(-M),bm=b.indexOf(M),rf=b.indexOf(-F),bf=b.indexOf(F);
-        let score=(bm>=0?235:0)-(rm>=0?235:0),blue=10,red=10;
-        for(let i=0;i<25;i++){
-          const p=b[i],v=Math.abs(p);
-          if(!v||v>B)continue;
-          const us=p>0, mine=us?rm:bm, flag=us?rf:bf;
-          const clears=v===1||v===B, goal=mine<0?flag:mine,d=dist[i][goal];
-          let value=worth[v]+(8-d)*(mine<0?8:clears?6:4);
-          if(mine<0||clears){
-            if(us)blue=Math.min(blue,d);else red=Math.min(red,d);
-          }
-          if(v===1&&mine<0)value-=35;
-          score+=us?value:-value;
-        }
-        const progress=(d,m)=>d===10?(hidden?0:-240):(8-d)*(m<0?31:16);
-        return s*(score+progress(blue,rm)-progress(red,bm));
-      }
-      function search(b,s,depth,alpha,beta,hidden){
-        if(!b.includes(s*F))return -WIN-depth;
-        if(stuck(b))return 0;
-        const options=moves(b,s);
-        if(!options.length&&!hidden)return -WIN-depth;
-        let best=-Infinity;
-        // In incomplete information a flip offers a neutral alternative to a losing move.
-        if(depth<=0||hidden){
-          best=evaluate(b,s,hidden);
-          if(depth<=-2||best>=beta)return best;
-          alpha=Math.max(alpha,best);
-        }
-        // Resolve attacks before judging an apparently profitable exchange.
-        for(let phase=0;phase<=(depth>0?1:0);phase++){
-          for(const m of options){
-            const t=b[m%25];
-            if((t?0:1)!==phase)continue;
-            if(t===-s*F)return WIN+depth-1;
-            const value=-search(after(b,m),-s,depth-1,-beta,-alpha,hidden);
-            best=Math.max(best,value);
-            alpha=Math.max(alpha,value);
-            if(alpha>=beta)return best;
-          }
-        }
-        return best;
-      }
-      function choose(state,random=Math.random){
-        if(state.winner)return null;
-        const b=visible(state.board),s=sign(state.turn), hidden=b.includes(H);
-        const options=moves(b,s,true);
-        const win=options.find(m=>b[m%25]===-s*F);
-        if(win!==undefined)return action(win);
-        let best=-Infinity,pick=null;
-        const enemy=b.indexOf(-s*M)>=0?b.indexOf(-s*M):b.indexOf(-s*F);
-        const own=b.indexOf(s*M)>=0?b.indexOf(s*M):b.indexOf(s*F);
-        const depth=options.length<=5?4:3;
-        const base=hidden?-search(b,-s,depth-1,-Infinity,Infinity,true):0;
-        for(const m of options){
-          const i=m/25|0,j=m%25;
-          let val;
-          if(i===j){
-            // No access to the concealed side or rank, even when deciding among flips.
-            val=base+7-dist[i][enemy]*2+dist[i][own]*1.5;
-            for(const k of near[i])if(b[k]!==H&&b[k]*s>0&&b[k]*s<=B)val+=3;
-          }else{
-            const next=after(b,m);
-            val=-search(next,-s,depth-1,-Infinity,Infinity,hidden);
-            // Prefer playing for the flag over using up both sides' last defusers.
-            if(stuck(next))val-=160;
-            if(!b[j]&&state.history){
-              const k=key(next,-s);
-              if(state.history.includes(k))val-=100;
-            }
-          }
-          val+=random()*13;
-          if(val>best){pick=m;best=val;}
-        }
-        return pick===null?null:action(pick);
-      }
-      return {newGame,legal,step,choose,names};
-    })();
-    const armyModal=ui('armyModal');
-    const armyMatch={game:null,tools:3,selected:-1,last:null,note:'',reply:null,undo:[],pending:null,help:false};
-    const armyIcons={
-      F:'<path d="M7 28V4c8-5 12 6 21 0v14c-9 6-13-5-21 0M2 28h11"/>',
-      M:'<path d="M5 20a11 11 0 0 1 22 0M4 20h24v5H4zM16 4v5M5 7l4 4m18-4-4 4M1 15l4 1m26-1-4 1"/>',
-      B:'<circle cx="14" cy="19" r="10"/><path d="m17 9 3-4 4 3-3 4m1-5q1-6 5-4M8 19q0-4 4-5m15-6 3 2"/>',
-      back:'<path d="m16 2 12 5v8q0 9-12 15Q4 24 4 15V7Z"/><path d="m9 13 7-4 7 4m-14 6 7-4 7 4"/>'
-    };
-    function armyFace(piece){
-      if(!piece)return '';
-      const hidden=piece.hidden,k=hidden?'back':piece.kind;
-      const icon=armyIcons[k];
-      let art;
-      if(icon)art='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+icon+'</svg>';
-      else{
-        const key=({'5':'ninja','4':'sniper','3':'archer','2':'flamer','1':'soldier'})[k];
-        const img=thumbnails[piece.team==='red'?'red_'+key:key]||thumbnails[key];
-        art=(img?'<img alt="" draggable="false" src="'+img+'">':'')+'<small>'+k+'</small>';
-      }
-      return '<span class="armyPiece">'+art+(hidden?'':'<b>'+Army55.names[k]+'</b>')+'</span>';
-    }
-    function armyStop(){
-      clearTimeout(armyMatch.reply);armyMatch.reply=null;
-    }
-    function armyRunning(){
-      const a=armyMatch;
-      return !armyModal.classList.contains('hidden')&&!a.help&&a.pending===null&&a.game&&!a.game.winner;
-    }
-    function armyQueue(){
-      const a=armyMatch,g=a.game;
-      armyStop();
-      if(!armyRunning()||g.turn!=='red'||document.hidden)return;
-      a.reply=setTimeout(()=>{
-        a.reply=null;
-        if(!armyRunning()||a.game!==g||document.hidden)return;
-        const m=Army55.choose(g);
-        if(m)armyPlay(m);
-      },720);
-    }
-    function armyRedraw(){
-      const a=armyMatch,g=a.game,grid=ui('armyGrid'),legal=Army55.legal(g);
-      const human=g.turn==='blue',canMove=human&&armyRunning();
-      const selected=a.selected,prior=a.last;
-      for(let i=0;i<25;i++){
-        const b=grid.children[i],piece=g.board[i],hidden=piece?.hidden;
-        const team=!piece?'empty':hidden?'back':piece.team;
-        const key=team+(piece&&!hidden?piece.kind:'');
-        const aim=selected>=0&&legal.some(m=>m.from===selected&&m.to===i);
-        b.disabled=!canMove;
-        b.dataset.team=team;
-        b.dataset.recent=prior?.to===i?'to':prior?.from===i?'from':'';
-        b.dataset.mark=selected===i?'picked':aim?piece?'attack':'move':'';
-        let name=hidden?'暗子':piece?(team==='blue'?'蓝军':'红军')+Army55.names[piece.kind]:'空地';
-        b.setAttribute('aria-label','第'+(1+Math.floor(i/5))+'行第'+(i%5+1)+'列 '+name+(aim?piece?' 可进攻':' 可移动':''));
-        b.setAttribute('aria-pressed',String(selected===i));
-        if(b.pieceCode!==key){b.pieceCode=key;b.innerHTML=armyFace(piece)}
-      }
-      ui('armyCount').textContent='已走 '+g.ply+' 手';
-      ui('armyOpen').setAttribute('aria-pressed',String(!g.dark));
-      ui('armyDark').setAttribute('aria-pressed',String(g.dark));
-      const hasMine=side=>g.board.some(p=>p&&!p.hidden&&p.team===side&&p.kind==='M');
-      const victory=g.winner==='draw'?'双方和棋':g.winner==='blue'?'蓝军获胜':'红军获胜';
-      const title=ui('armyTurn');
-      title.textContent=g.winner?victory:a.pending!==null||a.help?'对局暂停':human?'蓝军 · 轮到你':'红军 · 电脑思考中';
-      title.dataset.side=g.winner||g.turn;
-      ui('armyObjective').textContent=g.winner?g.reason:(hasMine('red')?'先排红雷，再夺红旗':'红雷已清，可以夺旗')+(hasMine('blue')?'':'　注意护旗');
-      const reserve=ui('armyReserve');
-      reserve.dataset.risk=hasMine('red')&&a.tools<2?'yes':'no';
-      reserve.textContent=g.winner?'可悔棋复盘，也可再来一局。':!hasMine('red')?'任一可动蓝棋都能夺取红旗。':
-        a.tools===0?'已无排雷棋。试着让红军无棋可走。':a.tools===1?'只剩 1 枚排雷棋，请保护好它。':
-        '工兵和炸弹还剩 '+a.tools+' 枚，至少留一枚排雷。';
-      ui('armyGuide').textContent=g.dark&&g.board.some(p=>p?.hidden)?
-        '每手翻一枚暗子或移动己方明棋。翻到红子归电脑。工兵排雷，炸弹同归。':
-        '上下左右走一格。大吃小，同级同归。工兵能排雷，炸弹与敌子同归。';
-      ui('armyUndo').disabled=!a.undo.length;
-      ui('armyAgain').textContent=g.winner?'再来一局':'新开一局';
-      ui('armyAgain').classList.toggle('gold',!!g.winner);
-      ui('armyActions').hidden=a.pending!==null;
-      ui('armyDecision').hidden=a.pending===null;
-      ui('armyRules').hidden=!a.help;
-      ui('armyHelp').textContent=a.help?'收起规则':'规则';
-      const msg=ui('armyMessage');
-      msg.dataset.state=g.winner==='blue'?'won':a.pending!==null?'hint':'';
-      msg.textContent=a.pending!==null?'当前棋局尚未结束。要重新开始一局'+(a.pending?'翻棋':'明棋')+'吗？':
-        a.help?'查看规则期间对局已暂停。':a.note||
-        (g.dark?'点带盾牌的暗子翻开。双方都看不到暗子的身份。':'点一枚蓝棋，再点亮点移动。数字越大，军衔越高。');
-    }
-    function armyPlay(m){
-      const a=armyMatch,g=a.game,move=Army55.step(g,m);
-      if(move===g)return;
-      const who=g.turn==='blue'?'你':'电脑';
-      if(g.turn==='blue')a.undo.push({game:g,last:a.last,note:a.note,tools:a.tools});
-      // Both sides know the initial counts. Deduct only publicly captured pieces.
-      if(m.from!==m.to){
-        for(const i of [m.from,m.to]){
-          const old=g.board[i];
-          if(old&&!old.hidden&&old.team==='blue'&&(old.kind==='1'||old.kind==='B')&&move.board[m.to]!==old)a.tools--;
-        }
-      }
-      a.game=move;a.last=m;a.selected=-1;
-      const to=m.to,before=g.board[to],after=move.board[to];
-      if(m.from===to){
-        a.note=who+'翻出了'+(after.team==='blue'?'蓝军':'红军')+Army55.names[after.kind]+'。';
-      }else{
-        const actor=Army55.names[g.board[m.from].kind];
-        const direction=({'-5':'上','5':'下','-1':'左','1':'右'})[to-m.from];
-        if(!before)a.note=who+'的'+actor+'向'+direction+'移动了一格。';
-        else if(before.kind==='F')a.note=who+'的'+actor+'夺取了军旗！';
-        else if(!after)a.note=who+'的'+actor+'与对方'+Army55.names[before.kind]+'同归于尽。';
-        else a.note=who+'的'+actor+(before.kind==='M'?'排除了地雷。':'吃掉了对方'+Army55.names[before.kind]+'。');
-      }
-      if(move.winner==='blue')sfx.coin();else sfx.paint();
-      armyRedraw();armyQueue();
-    }
-    function armyTap(i){
-      const a=armyMatch,g=a.game;
-      if(!armyRunning()||g.turn!=='blue')return;
-      const p=g.board[i],legal=Army55.legal(g);
-      const move=legal.find(m=>m.from===a.selected&&m.to===i);
-      if(move){armyPlay(move);return}
-      if(p?.hidden){
-        if(a.selected>=0){a.selected=-1;a.note='已取消选中。再点暗子即可翻开，翻子算一手。';armyRedraw();return}
-        armyPlay({from:i,to:i});return;
-      }
-      if(p?.team==='blue'){
-        const count=legal.filter(m=>m.from===i).length;
-        a.selected=a.selected===i||!count?-1:i;
-        const tip=({'1':'工兵能安全排雷。',B:'炸弹可与地雷或敌军一起出局。','5':'司令能吃所有低级棋子，小心炸弹。'})[p.kind]||'可吃较小的棋子，同级同归。';
-        a.note=p.kind==='M'||p.kind==='F'?'军旗和地雷不可移动。':!count?'这枚棋子没有可走的位置。':a.selected===i?tip+' 亮点可走，金框可攻。':'';
-      }else if(p?.kind==='F'&&g.board.some(o=>o&&!o.hidden&&o.team==='red'&&o.kind==='M'))a.note='红旗受地雷保护。先用工兵或炸弹排掉红雷。';
-      else if(p?.kind==='M')a.note='只有工兵和炸弹能从相邻格排雷。';
-      else if(p&&a.selected>=0)a.note='只能上下左右走一格，不能用低级子吃高级子。';
-      else if(p)a.note='这是红军的'+Army55.names[p.kind]+'。请先点蓝色棋子。';
-      else{a.selected=-1;a.note=''}
-      armyRedraw();
-    }
-    function armyStart(dark){
-      armyStop();
-      Object.assign(armyMatch,{game:Army55.newGame(dark),tools:3,selected:-1,undo:[],note:'',last:null,pending:null,help:false});
-      armyRedraw();
-    }
-    function bindArmy(){
-      const a=armyMatch;
-      for(let i=0;i<25;i++){
-        const b=document.createElement('button');b.onclick=()=>armyTap(i);ui('armyGrid').appendChild(b);
-      }
-      ui('armyHome').onclick=()=>{
-        ensureAudio();armyModal.classList.remove('hidden');modalFocus();
-        if(!a.game)armyStart(false);else{armyRedraw();armyQueue()}
-        ui('armyExit').focus();
-      };
-      ui('armyExit').onclick=()=>{
-        armyStop();a.help=false;a.pending=null;
-        armyModal.classList.add('hidden');modalFocus();ui('armyHome').focus();
-      };
-      const requestGame=dark=>{
-        armyStop();a.help=false;
-        if(a.game.ply&&!a.game.winner){
-          a.pending=dark;armyRedraw();ui('armyCancel').focus();
-        }else armyStart(dark);
-      };
-      ui('armyAgain').onclick=()=>requestGame(a.game.dark);
-      ui('armyOpen').onclick=()=>{if(a.game.dark)requestGame(false)};
-      ui('armyDark').onclick=()=>{if(!a.game.dark)requestGame(true)};
-      ui('armyConfirm').onclick=()=>{if(a.pending!==null)armyStart(a.pending)};
-      ui('armyCancel').onclick=()=>{a.pending=null;armyRedraw();armyQueue()};
-      ui('armyUndo').onclick=()=>{
-        if(!a.undo.length||a.pending!==null)return;
-        armyStop();Object.assign(a,a.undo.pop(),{help:false,selected:-1,note:'已回到你上一步行动之前。'});armyRedraw();
-      };
-      ui('armyHelp').onclick=ui('armyRulesBack').onclick=()=>{
-        a.help=!a.help;armyStop();armyRedraw();armyQueue();
-        if(a.help){ui('armyRules').scrollTop=0;ui('armyRules').focus({preventScroll:true})}
-      };
-      document.addEventListener('visibilitychange',()=>{if(!armyModal.classList.contains('hidden'))armyQueue()});
-      document.addEventListener('keydown',e=>{
-        if(armyModal.classList.contains('hidden'))return;
-        if(e.key==='Escape'){
-          if(a.pending!==null)ui('armyCancel').click();
-          else if(a.help)ui('armyRulesBack').click();
-          else ui('armyExit').click();
-        }
-        if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();ui('armyUndo').click()}
-      });
-    }
-
     function modalFocus(){
-      const stack=[introOverlay,adModal,puzzleModal,armyModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
+      const stack=[introOverlay,adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
       const active=stack.find(el=>!el.classList.contains('hidden'));
       for(const el of stack)el.inert=el!==active;
       for(const el of [ui('command'),document.querySelector('footer'),camControlsEl,sandboxPresetsEl,ui('liveInfo')])el.inert=!!active;
     }
     const dialogObserver=new MutationObserver(modalFocus);
-    for(const el of [introOverlay,adModal,puzzleModal,armyModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
+    for(const el of [introOverlay,adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
       dialogObserver.observe(el,{attributes:true,attributeFilter:['class']});
-    modalFocus();bindPuzzle();bindArmy();bindFilm();bindGallery();bindCareer();bootOps();makePortraits();loadLevel(1);
+    modalFocus();bindField();bindPuzzle();bindFilm();bindGallery();bindCareer();bootOps();makePortraits();loadLevel(1);
     requestAnimationFrame(loop);
     startIntro(true);
   })();
