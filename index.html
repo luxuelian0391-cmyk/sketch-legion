@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>笔尖战区 3D · 八大战区 · 全民指挥官 5.9</title>
+  <title>笔尖战区 3D · 八大战区 · 全民指挥官 6.0</title>
   <script src="./tailwindcss.min.js"></script>
   <script src="./three.min.js"></script>
   <style>
@@ -1282,6 +1282,139 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
 }
 @media(orientation:portrait) and (min-width:620px){.scene59 img{object-position:87% 42%}}
 
+
+/* Blue command board · 6.0 */
+#command #planPrep60,#fieldPad #planBattle60{position:relative;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #e3b36690;border-radius:7px;background:linear-gradient(165deg,#403323,#191e26 98%);color:#ffda91;box-shadow:0 2px 6px #0004,inset 0 1px #fff2;flex:none;padding:0 11px;font-size:13px;font-weight:800;min-height:34px}
+#command #planPrep60:is(:hover,:focus-visible),#fieldPad #planBattle60:is(:hover,:focus-visible){background:#564229;border-color:#ffce74}
+#planTitle60{border-left:1px solid #ffce7460;padding-left:7px;color:#fff5dc}
+#planPrep60 i,#planBattle60 i{font:600 20px/1 Arial;transform:translateY(-1px)}
+#fieldPad #planBattle60{width:auto;min-height:38px;flex:1;font-size:14px;background:linear-gradient(125deg,#233143,#1e2a36);border-color:#fed48480}
+#fieldPad #planBattle60 b{font-weight:780}
+body[data-orders60=on] #fieldTip{display:none}
+body[data-orders60=on] #fieldTip[data-pending=true]{display:block;position:absolute;left:50%;transform:translateX(-50%);background:#091725f5;color:#ffdf9b;padding:4px 10px;border-radius:6px;white-space:nowrap;bottom:calc(100% + 5px);border:1px solid #ffcb7461}
+body[data-mode=sandbox][data-orders60=on] #sandboxPresets{right:calc((100% - var(--wide))/2 + 163px);max-width:none;justify-content:flex-start}
+body[data-mode=sandbox] #sandboxPresets>div{min-width:0;max-width:100%}
+body[data-mode=sandbox][data-orders60=on] #missionLine{justify-content:space-between}
+body[data-mode=sandbox] #missionLine #levelPills{display:none}
+body[data-mode=campaign] #missionLine #hintPill{max-width:none;min-width:0;flex:0 1 auto;width:max-content;overflow-wrap:anywhere}
+#planLog60:not([hidden]){margin:7px 0;color:#a1e3ff;font-size:12px;line-height:1.55;padding:7px 10px;background:#1172961a;border-left:2px solid #63c9f5}
+#plan60.hidden,#plan60 [hidden],#planLog60[hidden]{display:none!important}
+#plan60{--accent:#ffd182;--ice:#83d9ff;--edge:#49647885;--tint:#99b4c8;--g:16px;position:fixed;inset:0;z-index:125;display:flex;align-items:center;justify-content:center;background:#010815b5;backdrop-filter:blur(5px);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));color:#edf6ff;font-weight:600;pointer-events:auto;touch-action:pan-y}
+#plan60 section{position:relative;display:flex;flex-direction:column;max-height:100%;width:min(100%,740px);background:linear-gradient(130deg,#172d3f,#0b1927 42%,#091624);border-radius:16px;overflow:hidden;box-shadow:0 18px 80px #000a,inset 0 1px #accff325;border:1px solid #7195b078;line-height:1.4}
+#plan60 header,#plan60 .cmdFoot60{display:flex;align-items:center;gap:13px;padding:12px 22px;flex:none}
+#plan60 header{border-bottom:1px solid var(--edge)}
+#plan60 h2{font-size:21px;font-weight:900;letter-spacing:2px;line-height:1.2}
+#plan60 em{font-size:12px;color:var(--accent);font-style:normal;border-left:1px solid #6882937d;padding-left:12px;letter-spacing:1px}
+#plan60 button{appearance:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--edge);border-radius:9px;color:inherit;font:inherit;cursor:pointer;background:#152639;box-shadow:inset 0 1px #e3f7ff09;touch-action:manipulation}
+#plan60 button:hover{background:#1d374b;border-color:#7ac1ea}
+#plan60 button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#plan60 #planBack60{margin-left:auto;width:36px;height:36px;font:400 25px/1 sans-serif;color:#c1d7e7}
+#plan60 .cmdBody60{min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:33% 1fr;gap:22px;padding:20px 22px;align-items:center}
+#plan60 .cmdMap60{display:flex;flex-direction:column;gap:10px;align-self:stretch;justify-content:center}
+#plan60 .cmdMap60>div{display:flex;align-items:center;justify-content:space-between;font-size:14px;letter-spacing:.5px}
+#plan60 small{font-size:12px;font-weight:600;color:var(--tint)}
+#plan60 #planMap60{display:block;width:100%;max-height:238px;min-height:0;border:1px solid #799bb459;box-shadow:inset 0 0 14px #001427;border-radius:8px;aspect-ratio:416/432}
+#plan60 #planStatus60{font-weight:700;color:var(--ice);text-align:center}
+#plan60 .cmdChoices60{display:grid;gap:13px;min-width:0}
+#planOptions60{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#plan60 #planOptions60 button{position:relative;justify-content:flex-start;text-align:left;gap:13px;padding:13px 13px;width:100%;min-height:70px}
+#planOptions60 button span{display:grid;gap:3px;white-space:nowrap}
+#plan60 #planOptions60 svg{color:var(--ice);width:30px;flex:none}
+#plan60 #planOptions60 b{font-size:16px;font-weight:850;letter-spacing:1px}
+#plan60 button[aria-pressed=true]{color:var(--accent);border-color:#ffd181;background:linear-gradient(118deg,#523e26,#322c28);box-shadow:inset 0 0 16px #ffaa2014}
+#plan60 #planOptions60 button[aria-pressed=true] svg,#plan60 #planOptions60 button[aria-pressed=true] small{color:var(--accent)}
+#planOptions60 button[aria-pressed=true]:after{content:"";position:absolute;top:8px;right:9px;width:10px;height:6px;border-bottom:2px solid;border-left:2px solid;transform:rotate(-45deg)}
+#planDesc60{font-size:13px;line-height:1.6;min-height:3.2em;color:#c3d9e7;margin:0}
+#routes60{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#plan60 #routes60 button{height:34px;font-size:13px}
+#plan60 .cmdFoot60{border-top:1px solid var(--edge);justify-content:space-between;background:#06122070}
+#plan60 .cmdFoot60 span{font-size:13px;color:var(--tint)}
+#plan60 #planGo60{min-width:45%;min-height:44px;background:linear-gradient(115deg,#ffe5a8,#f4b953);color:#20170c;font-size:16px;font-weight:900;border-color:#ffdb91;letter-spacing:1px;box-shadow:0 3px 10px #0004}
+#plan60 #planGo60:hover{filter:brightness(1.08)}
+@media(max-width:900px),(max-height:560px){
+ #command #planPrep60{gap:5px;font-size:12px;min-height:30px;padding:0 8px}
+ #command #planPrep60 svg{width:15px}
+ #planTitle60{padding-left:5px}
+ #fieldPad #planBattle60{min-height:34px;font-size:13px}
+ body[data-mode=sandbox][data-orders60=on] #sandboxPresets{right:calc((100% - var(--wide))/2 + 134px)}
+ body[data-mode=campaign] #missionLine #hintPill{flex:1 1 0;min-width:0;text-align:center}
+}
+@media(max-width:680px) and (min-height:561px){
+ body[data-mode=campaign] #missionLine #levelPills{flex-basis:100%}
+ #command #planPrep60{min-height:32px}
+ #fieldPad #planBattle60{min-height:34px;font-size:12px;gap:4px;padding:0 3px}
+}
+@media(max-width:410px){
+ #command #planPrep60 svg{display:none}
+ body[data-mode=sandbox][data-orders60=on] #sandboxPresets{right:calc((100% - var(--wide))/2 + 116px)}
+ #command #planPrep60{padding:0 6px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #command #planPrep60{min-height:27px}
+ #fieldPad #planBattle60{min-height:29px;font-size:12px}
+}
+@media(max-width:680px) and (max-height:560px) and (orientation:landscape){
+ body[data-mode=campaign] #command #levelPills button{min-width:0;width:24px}
+ #command #planPrep60{font-size:11px;padding:0 6px}
+ #command #planPrep60 svg{display:none}
+}
+@media(max-width:675px) and (orientation:portrait){
+ #plan60 section{width:min(100%,440px)}
+ #plan60 header,#plan60 .cmdFoot60{padding:10px 14px}
+ #plan60 h2{font-size:18px}
+ #plan60 .cmdBody60{grid-template-columns:1fr;gap:13px;padding:14px}
+ #plan60 .cmdMap60{display:grid;gap:10px 12px;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;align-items:center}
+ #plan60 #planMap60{width:min(44vw,22dvh);height:min(40vw,19dvh);grid-column:1;grid-row:1/3}
+ #plan60 .cmdMap60>div{display:grid;gap:4px;align-self:end}
+ #plan60 #planStatus60{text-align:left;align-self:start;line-height:1.6}
+ #plan60 #planOptions60 button{min-height:62px;padding:9px;gap:9px}
+ #plan60 #planOptions60 b{font-size:15px}
+ #plan60 #planOptions60 svg{width:24px}
+ #plan60 .cmdChoices60{gap:10px}
+ #planDesc60{font-size:12px}
+ #plan60 #planGo60{min-width:54%;font-size:14px}
+ #plan60 .cmdFoot60 span{font-size:12px}
+}
+@media(max-width:360px),(max-height:670px) and (orientation:portrait){
+ #plan60 header,#plan60 .cmdFoot60{padding:7px 10px;gap:4px}
+ #plan60 .cmdBody60{padding:10px;gap:8px}
+ #plan60 #planOptions60 svg{width:21px}
+ #plan60 #planOptions60 button{padding:6px;gap:7px;min-height:52px}
+ #plan60 #planOptions60 b{font-size:14px}
+ #plan60 #planOptions60 small{font-size:11px}
+ #plan60 .cmdChoices60,#planOptions60{gap:6px}
+ #plan60 #planMap60{height:min(16dvh,32vw);width:35vw}
+ #plan60 #planGo60{min-height:38px}
+ #plan60 .cmdFoot60 span{font-size:11px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #plan60{padding-top:4px;padding-bottom:4px}
+ #plan60 section{width:min(100%,735px);border-radius:10px}
+ #plan60 header,#plan60 .cmdFoot60{padding:5px 14px}
+ #plan60 #planBack60{width:29px;height:29px}
+ #plan60 h2{font-size:16px}
+ #plan60 .cmdBody60{padding:9px 14px;gap:14px;grid-template-columns:27% 1fr}
+ #plan60 .cmdMap60{gap:4px}
+ #plan60 #planMap60{max-height:min(42dvh,171px)}
+ #plan60 .cmdChoices60{gap:7px}
+ #plan60 #planOptions60{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #plan60 #planOptions60 button{gap:7px;min-height:52px;padding:5px 8px}
+ #plan60 #planOptions60 b{font-size:13px}
+ #plan60 #planOptions60 svg{width:22px}
+ #plan60 small{font-size:11px}
+ #plan60 #routes60 button{height:30px}
+ #plan60 #planGo60{min-height:35px;font-size:14px}
+ #planDesc60{font-size:12px}
+}
+@media(max-width:630px) and (orientation:landscape){
+ #plan60 #planOptions60 button{padding:4px;gap:6px}
+ #plan60 #planOptions60 svg{width:18px}
+ #plan60 #planOptions60 b{letter-spacing:0}
+ #plan60 #planOptions60 button[aria-pressed=true]:after{display:none}
+ #plan60 .cmdBody60{gap:9px;padding:7px 9px}
+}
+
+
   </style>
 </head>
 <body>
@@ -1323,6 +1456,9 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
     <div id="missionLine">
       <div id="levelPills" role="group" aria-label="选择战区"></div>
       <div id="sideChoice"><button id="paintBlueBtn">蓝军</button><button id="paintRedBtn">红军</button></div>
+      <button type="button" id="planPrep60" aria-haspopup="dialog" title="蓝军战术（T）" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V9l-3 3m3-3 3 3m4 5V3L9 6m3-3 3 3m4 14V9l-3 3m3-3 3 3"/></svg>战术<span id="planTitle60">全面进攻</span><i>›</i>
+      </button>
       <span id="hintPill"></span>
     </div>
   </header>
@@ -1384,6 +1520,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
       <div id="unitDock" role="group" aria-label="选择部署兵种"></div>
       <div id="fieldPad" hidden>
         <button id="focusBtn" title="选一名红军，射程内的友军优先攻击 6 秒">集火</button>
+        <button id="planBattle60" type="button" aria-haspopup="dialog" hidden><b id="planNow60"></b><i>›</i></button>
         <span id="fieldTip">点两侧按钮暂停选人</span>
         <button id="retreatBtn" title="选一名蓝军地面单位，停火后撤 2 秒">后撤</button>
       </div>
@@ -1477,7 +1614,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
           <button id="config59" aria-label="设置和版本" title="设置和版本" aria-expanded="false" aria-controls="preferences59"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2h4l.6 2.9 2.3 1.3 2.8-1 2 3.6-2.2 1.9v2.6l2.2 1.9-2 3.6-2.8-1-2.3 1.3L14 22h-4l-.6-2.9-2.3-1.3-2.8 1-2-3.6 2.2-1.9v-2.6L2.3 8.8l2-3.6 2.8 1 2.3-1.3Z M15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0"/></svg></button>
         </nav>
         <section id="preferences59" hidden aria-label="游戏设置">
-          <div><b>游戏设置</b><small>V 5.9</small></div>
+          <div><b>游戏设置</b><small>V 6.0</small></div>
           <button id="toggleSfx59" role="switch" aria-checked="true"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 4 6 9H2v6h4l5 5ZM15 8q4 4 0 8M18 5q7 7 0 14"/></svg><span>游戏声音</span><i></i></button>
           <button id="toggleMusic59" role="switch" aria-checked="true"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 16V5l12-2v12M9 9l12-2M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span>战斗配乐</span><i></i></button>
           <button id="replayIntroBtn"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M11 9l5 3-5 3Z"/></svg><span>重播开场</span></button>
@@ -1514,6 +1651,24 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
   </div>
 
 
+  <div id="plan60" class="hidden" role="dialog" aria-modal="true" aria-labelledby="planHead60">
+    <section>
+      <header><h2 id="planHead60">蓝军战术</h2><em id="planPhase60"></em><button type="button" aria-label="取消并返回" id="planBack60">×</button></header>
+      <div class="cmdBody60">
+        <div class="cmdMap60">
+          <div><strong>行动示意</strong><small>上红下蓝</small></div>
+          <canvas width="416" height="432" id="planMap60" aria-label="红方在上，蓝方在下。箭头为战术示意。"></canvas>
+          <small id="planStatus60"></small>
+        </div>
+        <div class="cmdChoices60">
+          <div id="planOptions60" role="group" aria-label="六种战术"><button type="button" id="p60assault" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 25V10m-4 4 4-4 4 4m6 8V4l-4 4m4-4 4 4m6 17V10l-4 4m4-4 4 4"/></svg><span><b>全面进攻</b><small>全线推进</small></span></button><button type="button" id="p60hold" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3 5 7v9q0 7 11 13 11-6 11-13V7ZM10 17h12m-12-5h12"/></svg><span><b>阵地防守</b><small>稳住防线</small></span></button><button type="button" id="p60pincer" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 27 4 21V11l9-5m-6-1 6 1-2 6m12 15 5-6V11l-9-5m6-1-6 1 2 6M16 26V15l-4 4m4-4 4 4"/></svg><span><b>两翼包抄</b><small>分向合围</small></span></button><button type="button" id="p60breach" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h8m12 0h8M5 26l11-10 11 10m-11 1V4l-5 5m5-5 5 5"/></svg><span><b>重点突破</b><small>自选方向</small></span></button><button type="button" id="p60bait" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v19l-5-5m5 5 5-5M4 14v7l7 6m17-13v7l-7 6"/></svg><span><b>诱敌深入</b><small>引入射程</small></span></button><button type="button" id="p60auto" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v4m0 20v4M2 16h4m20 0h4M26 12a11 11 0 1 1-6-6M16 16l9-10M19 16a3 3 0 1 1-3-3"/></svg><span><b>智能指挥</b><small>动态变阵</small></span></button></div>
+          <div id="routes60" role="group" aria-label="突破方向" hidden><button id="lane600">左路</button><button id="lane601">中路</button><button id="lane602">右路</button></div>
+          <p id="planDesc60" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="cmdFoot60"><span>切换不消耗军费</span><button id="planGo60">执行战术</button></div>
+    </section>
+  </div>
   <div id="dispatch58" class="ops hidden" role="dialog" aria-modal="true" aria-labelledby="dispatchTitle58">
     <section class="panel">
       <header class="bar58"><div><small>SKETCH LEGION　/　OPS</small><h2 id="dispatchTitle58">指挥官中心</h2></div><button id="exit58" aria-label="关闭指挥官中心">×</button></header>
@@ -1634,6 +1789,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
         <thead><tr><th>战术复盘</th><th>接力</th><th>夹击</th><th>连锁</th><th>击退</th></tr></thead>
         <tbody><tr><th scope="row">蓝军</th><td id="scorebluerelay">0</td><td id="scorebluecross">0</td><td id="scorebluechain">0</td><td id="scorebluerout">0</td></tr><tr><th scope="row">红军</th><td id="scoreredrelay">0</td><td id="scoreredcross">0</td><td id="scoreredchain">0</td><td id="scoreredrout">0</td></tr></tbody>
       </table>
+          <div id="planLog60" hidden></div>
           <div id="fieldSummary" hidden></div>
         </section>
         <section aria-label="战果与视频" class="rpColumn59">
@@ -4894,6 +5050,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
       if(counter)dmg*=1.25;
       if(orderKind==='guard' && mode==='campaign' && battleElapsed<orderUntil && u.team==='blue' && u.kind!=='wall')dmg*=.65;
       u.hp -= dmg;
+      tactics60.hit(u);
       if(u.hp>0&&dmg>0)pressureHit(u,attackerType,source,counter);
       u.hitFlash = 0.08;u.hitAt=battleElapsed;
       if (u.hp <= 0) {
@@ -6039,6 +6196,331 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
       });
     }
 
+    // Squad orders are scoped to the current round. Keep the existing combat engine
+    // responsible for hit tests, pressure, speed, physics, cooldowns and casualties.
+    const tactics60=(()=>{
+      const plans={
+        assault:['全面进攻','全线推进','各兵种按射程接敌，优先处理附近目标。'],
+        hold:['阵地防守','守住阵线','以当前站位为防线，前排就近拦截。久未命中时转入反击，避免僵持。'],
+        pincer:['两翼包抄','分向合围','中路继续推进，两翼先拉开，再从侧面合围。至少三名作战单位才能分三路。'],
+        breach:['重点突破','选择一路','按蓝军前进方向选择一路。优先攻击该区域的红军，近身遇敌时先自保。'],
+        bait:['诱敌深入','接触后回撤','前排接敌后回撤，后排原地射击，待追兵靠近再全队反击。'],
+        auto:['智能指挥','随战局变阵','根据兵力、受损情况、增援和敌军分布调整战术。开战后按钮会显示当前打法。']
+      };
+      const name=id=>plans[id][0], route=d=>['左路','中路','右路'][d+1];
+      const eligible=()=>!demoActive&&!isDrill&&!building58&&(mode==='campaign'||mode==='sandbox');
+      const mobile=u=>u.hp>0&&u.kind!=='wall';
+      const blue=u=>mobile(u)&&u.team==='blue';
+      const close=u=>u.range<8;
+      const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+      const pathIndex=z=>z< -5.5?0:z>5.5?2:1;
+      let choice='assault',lane=0,active='assault',direction=0,state=null,nextScan=0,reason='',playing=false;
+      let changes=[],changesCount=0,manual=0,lastBad=-20,lastAuto=-20,lastRedHit=0,highWater=0;
+      let anchors=new WeakMap();
+      function flush(fresh=false){
+        if(fresh){choice='assault';lane=0}
+        playing=false;state=null;changes=[];changesCount=manual=0;reason='';lastBad=lastAuto=-20;
+        anchors=new WeakMap();nextScan=highWater=lastRedHit=0;active=choice;direction=lane;
+        ui('planLog60').hidden=true;
+        ui('plan60').classList.add('hidden');
+      }
+      const mark=(u)=>({x:u.x,z:u.z,wing:0,scout:false,leg:0});
+      function deploy(id,dir=0,why=''){
+        active=id;direction=dir;reason=why;
+        const b=units.filter(blue),r=units.filter(u=>mobile(u)&&u.team==='red');
+        const front=b.reduce((x,u)=>Math.max(x,u.x),-HALF_W);
+        const enemy=r.reduce((x,u)=>Math.min(x,u.x),HALF_W);
+        const pivot=clamp((front+enemy)/2,-HALF_W+2,HALF_W-3);
+        state={since:battleElapsed,step:0,stepAt:battleElapsed,front,pivot,scoutContact:false,
+          lastHit:battleElapsed};
+        anchors=new WeakMap();
+        for(const u of b)anchors.set(u,mark(u));
+        if(id==='pincer'){
+          // Choose wings by original lateral position. A fast unit wins ties.
+          const n=b.length<2?0:Math.max(1,Math.floor(b.length*.29));
+          b.sort((a,b)=>a.z-b.z||b.speed-a.speed);
+          for(let i=0;i<n;i++)for(const wing of [-1,1]){
+            const u=b[wing<0?i:b.length-1-i],a=anchors.get(u);
+            a.wing=wing;
+            a.edge=wing*clamp(Math.max(Math.abs(u.z)+1.8,14.4-(i%4)*1.25),7,HALF_D-1.25);
+            a.turn=clamp(Math.max(u.x+2,pivot+1.5+(i%3)*.8),-HALF_W+2,HALF_W-1.5);
+          }
+        }
+        if(id==='bait'){
+          b.sort((a,b)=>b.x-a.x+Number(close(b))*3-Number(close(a))*3);
+          const n=Math.max(1,Math.ceil(b.length*.29));
+          for(let i=0;i<n&&i<b.length;i++)anchors.get(b[i]).scout=true;
+        }
+        const tag=(choice==='auto'?'智能·':'')+name(id)+(id==='breach'?'·'+route(dir):'');
+        changes.push({tag,t:battleElapsed,why});changesCount++;
+        if(changes.length>5)changes.shift();
+        sync();
+      }
+      function autoPlan(){
+        const b=units.filter(blue),r=units.filter(u=>mobile(u)&&u.team==='red');
+        if(!r.length||!b.length)return;
+        const t=battleElapsed,age=state?t-state.since:99;
+        const strength=a=>a.reduce((v,u)=>v+(.35+.65*u.hp/u.maxHp)*(u.kind==='dragon'?3:1),0);
+        const ratio=strength(b)/Math.max(.1,strength(r)),hurt=b.filter(u=>u.suppressed>0||u.hp<u.maxHp*.38).length;
+        const lanes=[0,0,0];
+        for(const e of r)lanes[pathIndex(e.z)]++;
+        const weak=lanes.map((n,i)=>({n,i})).filter(a=>a.n).sort((a,b)=>a.n-b.n||Math.abs(a.i-1)-Math.abs(b.i-1))[0].i-1;
+        const joins=r.length>highWater+1&&highWater>0;
+        highWater=r.length;
+        if(joins)lastBad=t;
+        if(state&&age<4.2)return;
+        let id='assault',dir=0,why='接近敌军，持续推进';
+        const stalled=t-lastRedHit>7.5&&t>7.5;
+        const aid=t-lastBad<5.5;
+        const frontline=b.filter(close).length;
+        if(stalled){why='接战中断，重新接敌'}
+        else if(r.length<=3||ratio>1.48){why=r.length<=3?'红方目标减少，集中追击':'兵力占优，全线推进'}
+        else if((aid||hurt>=b.length*.45||ratio<.72)&&t-lastAuto>12&&b.some(u=>u.range>=10)){
+          id='hold';why=aid?'援军抵达，稳住阵线':'蓝军承压，原地接应';
+        }else if(t<3&&b.length>=4&&frontline&&r.filter(close).length/b.length>.43&&b.length-frontline>=2){
+          id='bait';why='红方近战较多，引入射程';
+        }else if(t<5&&b.length>=5&&frontline>=3){
+          id='pincer';why='前排充足，分开两翼';
+        }else if(r.length>=4&&Math.max(...lanes)-Math.min(...lanes)>=2&&ratio<1.32&&frontline>=b.length*.38&&lanes[weak+1]>=2&&t<14){
+          id='breach';dir=weak;why='红军分布不均，集中突破';
+        }
+        if(state&&id==='hold'&&active==='hold')return;
+        if(state&&active==='bait'&&state.step<2&&age<8&&!stalled)return;
+        if(state&&active==='pincer'&&age<6&&!aid&&!stalled&&ratio>.72)return;
+        if(!state||active!==id||direction!==dir){
+          if(active==='hold'&&state)lastAuto=t;
+          deploy(id,dir,why);
+        }
+      }
+      function begin(){
+        playing=eligible();
+        if(!playing)return;
+        nextScan=battleElapsed+1;
+        if(choice==='auto')autoPlan();else deploy(choice,lane);
+      }
+      function select(id,dir=0){
+        if(!eligible()||!Object.prototype.hasOwnProperty.call(plans,id)||![-1,0,1].includes(dir)||!['battle','prep'].includes(phase))return false;
+        dir=id==='breach'?dir:0;
+        if(id===choice&&dir===lane)return true;
+        choice=id;lane=dir;
+        if(phase==='battle'){
+          state=null;manual++;highWater=0;lastBad=lastAuto=-20;lastRedHit=battleElapsed;
+          begin();
+        }else{active=id;direction=dir;sync()}
+        return true;
+      }
+      function changeStep(n){
+        state.step=n;state.stepAt=battleElapsed;sync();
+      }
+      function hit(u){
+        if(!playing||!state||u.kind==='wall')return;
+        if(u.team==='red'){lastRedHit=state.lastHit=battleElapsed}
+        else if(active==='bait'&&anchors.get(u)?.scout)state.scoutContact=true;
+      }
+      function tick(){
+        if(!playing||!state)return;
+        const t=battleElapsed;
+        if(choice==='auto'&&t>=nextScan){nextScan=t+1;autoPlan()}
+        const a=state,age=t-a.since;
+        if(active==='hold'&&!a.step&&t-a.lastHit>=8)changeStep(1);
+        if(active==='pincer'&&!a.step&&age>=6.5)changeStep(1);
+        if(active==='breach'&&!a.step&&age>=5.5)changeStep(1);
+        if(active==='bait'){
+          if(!a.step&&(a.scoutContact||age>=4.8))changeStep(1);
+          if(a.step===1&&t-a.stepAt>=2.6)changeStep(2);
+        }
+      }
+      // Only a game-space steering vector. Never teleport, modify a cooldown or grant damage.
+      const vec={x:0,z:0,stop:false};
+      function steer(u,x,z,dead=.4){
+        const dx=x-u.x,dz=z-u.z,d=Math.hypot(dx,dz);
+        vec.stop=d<dead;vec.x=vec.stop?0:dx/d;vec.z=vec.stop?0:dz/d;
+        return vec;
+      }
+
+      function point(u){
+        let a=anchors.get(u);
+        if(!a){a=mark(u);anchors.set(u,a)}
+        return a;
+      }
+      function aim(u,enemy,dist2,base){
+        if(active!=='breach')return base;
+        const lateral=Math.abs(enemy.z-direction*10.5);
+        if(dist2<=(u.r+enemy.r+1.9)**2)return base*.11;
+        // Keep a firing solution when the main body advances into the chosen sector.
+        if(!close(u)&&dist2<=(u.range+enemy.r-.002)**2)base*=.16;
+        const boost=lateral<5.6?.5:lateral<10?.84:1.25;
+        return base<0?base:base*boost;
+      }
+      function move(u,enemy,dist,marked){
+        if(!playing||!state||u.team!=='blue'||u.kind==='wall'||marked||active==='assault')return null;
+        const a=point(u),s=state,t=battleElapsed,age=t-s.since;
+        const inRange=dist<=u.range+enemy.r,urgent=dist<=u.r+enemy.r+1.5;
+        if(active==='hold'){
+          if(s.step||inRange)return null;
+          if(close(u)&&Math.hypot(enemy.x-a.x,enemy.z-a.z)<4+enemy.r)return null;
+          // Allow ranged defenders to adjust within their own short perimeter.
+          if(!close(u)&&age>3&&u.cd<=0&&dist-u.range-enemy.r<3.2&&Math.hypot(enemy.x-a.x,enemy.z-a.z)<u.range+enemy.r+3.2)return null;
+          return steer(u,a.x,a.z,.85);
+        }
+        if(active==='bait'){
+          if(s.step===2)return null;
+          if(!a.scout)return inRange?null:steer(u,a.x,a.z,.9);
+          if(s.step===1)return steer(u,Math.max(-HALF_W+1.4,a.x-5.8),a.z,.5);
+          if(inRange||dist<4.4)s.scoutContact=true;
+          return null;
+        }
+        if(active==='pincer'&&a.wing&&!s.step&&a.leg<2){
+          if(urgent||u.x>=a.turn||age>=5.5){a.leg=2;return null}
+          if(a.leg===0&&(Math.abs(u.z-a.edge)<1.05||age>2.6))a.leg=1;
+          if(a.leg===0)return steer(u,Math.min(a.turn,u.x+2.5),a.edge);
+          if(inRange&&!close(u))return null;
+          return steer(u,a.turn,a.edge);
+        }
+        if(active==='breach'&&!s.step&&!urgent){
+          const dest=direction*10.5+(a.z-direction*10.5)*.21;
+          if(inRange&&(!close(u)||Math.abs(enemy.z-direction*10.5)<6))return null;
+          if(Math.abs(dest-u.z)>1.4&&u.x<s.pivot+2){
+            return steer(u,Math.min(s.pivot+2,u.x+4.4),dest);
+          }
+        }
+        return null;
+      }
+      function apply(u,v,pinned,dt){
+        if(v.stop){if(u.laser)u.laser.visible=false;return}
+        const drive=u.speed*.22*(pinned?.65:1);
+        u.vx+=v.x*drive;u.vz+=v.z*drive;
+        u.mesh.root.rotation.y=Math.atan2(v.x,v.z);
+        if(u.mesh.drive)u.mesh.drive.aim=u.mesh.root.rotation.y;
+        u.movePhase+=(u.kind==='cavalry'?16:11)*dt;
+        if(u.laser)u.laser.visible=false;
+      }
+      const enabled=u=>playing&&state&&active!=='assault'&&u.team==='blue'&&u.kind!=='wall';
+      function canDash(u){
+        if(!enabled(u))return true;
+        if(active==='hold'&&!state.step)return false;
+        if(active==='bait'&&state.step<2)return false;
+        return true;
+      }
+
+
+      function current(){
+        if(active==='breach')return route(direction)+'突破';
+        if(active==='bait'&&state)return ['前排接敌','回撤诱敌','全队反击'][state.step];
+        if(active==='hold'&&state?.step)return '防守反击';
+        if(active==='pincer'&&state?.step)return '合围追击';
+        return name(active);
+      }
+      function sync(){
+        const ok=eligible(),pre=ui('planPrep60'),live=ui('planBattle60');
+        pre.hidden=!ok;live.hidden=!ok;
+        document.body.dataset.orders60=ok?'on':'off';
+        if(!ok)return;
+        const selected=choice==='breach'?route(lane)+'突破':name(choice);
+        ui('planTitle60').textContent=selected;
+        ui('planNow60').textContent=(choice==='auto'?'智能 · ':'战术 · ')+current();
+        live.title=(reason?reason+'　':'')+'切换战术（T）';
+        pre.setAttribute('aria-label','蓝军战术，'+selected);
+        live.setAttribute('aria-label','切换战术，'+(choice==='auto'?'智能指挥，':'')+current());
+      }
+      function summary(){
+        const el=ui('planLog60');
+        el.hidden=!playing||!changes.length;
+        if(el.hidden)return;
+        const trail=changes.slice(-3).map(c=>formatTime(c.t)+' '+c.tag).join('　→　');
+        el.textContent='蓝军战术　'+(changesCount>3?'…　':'')+trail+(manual?'　·　手动调整 '+manual+' 次':'');
+      }
+      const dialog=ui('plan60'),keys=Object.keys(plans);
+      let pending='assault',aimLane=0,back=null;
+      const opened=()=>!dialog.classList.contains('hidden');
+      // Blue always faces upwards in this overview, independent of the current camera.
+      function preview(){
+        const board=ui('planMap60'),c=board.getContext('2d'),w=board.width,h=board.height;
+        const x=z=>w*(.5+z/(ARENA_D+4)),y=v=>h*(.5-v/(ARENA_W+6));
+        c.fillStyle='#081824';c.fillRect(0,0,w,h);
+        c.fillStyle='#43202b66';c.fillRect(0,0,w,h/2);
+        c.fillStyle='#0e466262';c.fillRect(0,h/2,w,h/2);
+        c.lineWidth=1.6;c.strokeStyle='#b9d5ea20';c.beginPath();
+        for(let j=1;j<12;j++){c.moveTo(w*j/12,0);c.lineTo(w*j/12,h);c.moveTo(0,h*j/12);c.lineTo(w,h*j/12)}
+        c.stroke();c.fillStyle='#b8dff251';c.fillRect(0,h/2-1,w,2);
+        if(pending==='breach'){
+          c.fillStyle='#ffbc4240';c.fillRect((aimLane+1)*w/3,0,w/3,h);
+        }
+        for(const u of units){
+          if(u.hp<=0)continue;
+          const a=x(u.z),b=y(u.x);
+          c.fillStyle=u.team==='blue'?'#67dfff':'#ff8378';
+          if(u.kind==='wall'){c.fillRect(a-9,b-3,18,6);continue}
+          c.beginPath();c.arc(a,b,u.kind==='dragon'?9:5.6,0,Math.PI*2);c.fill();
+        }
+        c.lineWidth=5;c.lineJoin=c.lineCap='round';
+        const arrow=(pairs,col='#ffcf70')=>{
+          const pts=pairs.map(([i,j])=>[w*i,h*j]),[a,b]=pts[pts.length-1],[m,n]=pts[pts.length-2],d=Math.atan2(b-n,a-m);
+          c.strokeStyle=col;c.beginPath();
+          for(const [px,py] of pts)c.lineTo(px,py);
+          c.stroke();c.beginPath();c.moveTo(a-16*Math.cos(d-.56),b-16*Math.sin(d-.56));c.lineTo(a,b);c.lineTo(a-16*Math.cos(d+.56),b-16*Math.sin(d+.56));c.stroke();
+        };
+        const draft=pending==='auto'&&choice==='auto'&&state?active:pending;
+        if(draft==='hold'){
+          c.fillStyle='#ffe199';c.fillRect(w*.13,h*.6,w*.74,5);
+          for(const i of [.27,.5,.73])arrow([[i,.78],[i,.64]]);
+        }else if(draft==='bait'){
+          arrow([[.5,.42],[.5,.72]]);
+          for(const i of [.17,.83])arrow([[i,.78],[i,.55],[.5+(i-.5)*.24,.47]],'#91edfc');
+        }else if(draft==='pincer'){
+          for(const i of [.1,.9])arrow([[.5+(i-.5)*.64,.76],[i,.57],[i,.33],[.5+(i-.5)*.39,.27]]);
+          arrow([[.5,.69],[.5,.46]],'#a0f0ff');
+        }else if(draft==='breach'){
+          const target=.5+(pending==='auto'?direction:aimLane)*.31;
+          for(const i of [.2,.5,.8])arrow([[i,.79],[target+(i-.5)*.38,.48],[target+(i-.5)*.19,.24]]);
+        }else if(draft==='auto'){
+          c.strokeStyle='#ffe098';c.lineWidth=3;c.beginPath();c.arc(w/2,h/2,w*.21,0,Math.PI*2);c.stroke();
+          arrow([[.45,.56],[.72,.3]]);
+        }else for(const i of [.23,.5,.77])arrow([[i,.74],[i,.29]]);
+      }
+      function paint(){
+        for(const id of keys)ui('p60'+id).setAttribute('aria-pressed',String(id===pending));
+        for(let i=-1;i<=1;i++)ui('lane60'+(i+1)).setAttribute('aria-pressed',String(aimLane===i));
+        ui('routes60').hidden=pending!=='breach';
+        ui('planDesc60').textContent=pending==='auto'&&choice==='auto'&&state?'当前执行'+current()+'。'+reason+'。':plans[pending][2];
+        ui('planGo60').textContent=(phase==='prep'?'选用':'执行')+(pending==='breach'?route(aimLane)+'突破':name(pending));
+        preview();
+      }
+      function open(){
+        if(!eligible()||filming||isAnyModalOpen()||!['prep','battle'].includes(phase))return;
+        closeMenus();resetInputState();pending=choice;aimLane=lane;
+        back=ui(phase==='prep'?'planPrep60':'planBattle60');
+        ui('planPhase60').textContent=phase==='battle'?'战术暂停':'战前部署';
+        ui('planStatus60').textContent=phase==='battle'?'执行中　'+(choice==='auto'?'智能 · ':'')+current():'已选　'+(choice==='breach'?route(lane)+'突破':name(choice));
+        dialog.classList.remove('hidden');modalFocus();paint();ui('p60'+pending).focus({preventScroll:true});
+      }
+      function finish(commit){
+        if(!opened())return;
+        if(commit)select(pending,aimLane);
+        dialog.classList.add('hidden');modalFocus();back?.focus({preventScroll:true});
+      }
+      function bind(){
+        ui('planPrep60').onclick=ui('planBattle60').onclick=open;
+        for(const id of keys)ui('p60'+id).onclick=()=>{pending=id;paint()};
+        for(let n=0;n<3;n++)ui('lane60'+n).onclick=()=>{aimLane=n-1;paint()};
+        ui('planBack60').onclick=()=>finish(false);
+        ui('planGo60').onclick=()=>finish(true);
+        dialog.onclick=e=>{if(e.target===dialog)finish(false)};
+        document.addEventListener('keydown',e=>{
+          if(opened()){
+            if(e.key==='Escape'){e.preventDefault();finish(false)}
+            if(e.key==='Tab'){
+              if(e.shiftKey&&e.target===ui('planBack60')){e.preventDefault();ui('planGo60').focus()}
+              else if(!e.shiftKey&&e.target===ui('planGo60')){e.preventDefault();ui('planBack60').focus()}
+            }
+          }else if(e.code==='KeyT'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat)open();
+        });
+      }
+      return {select,begin,flush,tick,hit,enabled,move,apply,aim,canDash,bind,opened,sync,summary,
+              choice:()=>choice,actual:()=>active,dir:()=>direction};
+    })();
+
+
     // Two optional field commands. No changes to spawn data, saves or friend matches.
     const fieldTactics={};
     function clearFieldTactics(){
@@ -6074,6 +6556,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
         units.some(u=>u.team==='red'&&u.kind==='dragon')?'狙击手可优先集火武直':
         units.some(u=>u.team==='red'&&u.kind==='bomber')?'迫击炮入射程后优先集火':'点两侧按钮暂停选人';
       if(ui('fieldTip').textContent!==hint)ui('fieldTip').textContent=hint;
+      ui('fieldTip').dataset.pending=String(!!(a.marked||a.withdrawn));
     }
     function pickText(){
       const a=fieldTactics,u=a.selected,focus=a.pick==='focus';
@@ -6186,6 +6669,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
     }
 
     function refreshControls(){
+      tactics60.sync();
       fieldButtons(true);
       document.body.dataset.elite=eliteRun?'yes':'no';syncOrder();
       document.body.dataset.mode=mode;
@@ -6231,7 +6715,8 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
         hintPillEl.textContent=activeElite().brief+' · 无支援';
       }else hintPillEl.textContent=tips[currentLevel-1] || cfg.hint;
     }
-    function resetRound(){
+    function resetRound(fresh=false){
+      tactics60.flush(fresh);
       reel58.reset();
       victoryStartMs=-Infinity;stopVictoryVoice();
       resetOrder(); resetInputState(); closeMenus(); sessionId++; simDebt=0; paused=false;
@@ -6245,7 +6730,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
     function newMission(){
       building58=false;
       ops58.clear();
-      isDrill=false;resetRound();historyStack.length=0;formationIndex=0;
+      isDrill=false;resetRound(true);historyStack.length=0;formationIndex=0;
       if(mode==='sandbox')paintTeam='blue';
     }
     let briefingAtStart="";
@@ -6548,6 +7033,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
       });
       document.addEventListener('visibilitychange',()=>{if(document.hidden){stopVictoryVoice();resetInputState();setPaused(true)}});
       document.addEventListener('keydown',e=>{
+        if(tactics60.opened())return;
         if(fieldTactics.pick){
           if(e.key==='Escape'){e.preventDefault();leaveField(false)}
           if(e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();leaveField(true)}
@@ -6798,6 +7284,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
 
     const introOverlayEl = document.getElementById('introOverlay');
     function isAnyModalOpen() {
+      if(tactics60.opened())return true;
       if(!ui('dispatch58').classList.contains('hidden'))return true;
       return !!fieldTactics.pick || !puzzleModal.classList.contains('hidden') || openBay() || !hq.classList.contains('hidden') || !guide.classList.contains('hidden') || (introOverlayEl && !introOverlayEl.classList.contains('hidden'))
         || !startModal.classList.contains('hidden')
@@ -7066,6 +7553,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
     function stepBattle(dt) {
       const effDt = dt;
       simTime += effDt; battleElapsed += effDt;
+      tactics60.tick();
       if(isDrill&&battleSpeed===.5&&battleElapsed>=3){
         battleSpeed=matchSpeeds[0];speedBtn.textContent=battleSpeed+'×';
       }
@@ -7085,6 +7573,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
         u.dustCd -= effDt;
 
         // Find closest enemy (prefer non-walls unless wall is blocking very close)
+        const ordered=tactics60.enabled(u);
         let best = null, bestScore = 1e9;
         for (const o of units) {
           if (o.team === u.team || o.hp <= 0) continue;
@@ -7093,10 +7582,12 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
           if (u.kind === 'ninja' && (o.kind === 'ranged' || o.kind === 'sniper' || o.kind === 'bomber')) sc *= 0.52 * 0.52;
           if (u.kind !== 'bomber' && o.kind === 'wall') sc *= 1.15 * 1.15;
           if (u.kind === 'sniper' && o.kind === 'dragon' && sc <= (u.range + o.r) ** 2) sc -= 1024;
+          if(ordered&&tactics60.actual()==='breach')sc=tactics60.aim(u,o,ax*ax+az*az,sc);
           if (sc < bestScore) { bestScore = sc; best = o; }
         }
         const mark=fieldTactics.marked;
-        if(mark&&mark.hp>0&&battleElapsed<fieldTactics.focusUntil&&canConcentrate(u,mark)){
+        const concentrated=mark&&mark.hp>0&&battleElapsed<fieldTactics.focusUntil&&canConcentrate(u,mark);
+        if(concentrated){
           best=mark;
         }
         if (!best) {
@@ -7111,8 +7602,9 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
           u.mesh.drive.airTarget=best.kind==='dragon';
         }else u.mesh.root.rotation.y = yaw;
 
+        const steering=ordered&&!retreat&&!pullOut?tactics60.move(u,best,dist,concentrated):null;
         // Spec-ops ambush dash!
-        if (!pullOut && !retreat && u.kind === 'ninja' && !u.dashUsed && dist < 12 && dist > 3.2) {
+        if (!steering && !pullOut && !retreat && u.kind === 'ninja' && tactics60.canDash(u) && !u.dashUsed && dist < 12 && dist > 3.2) {
           u.dashUsed = true;
           spawnFxParticles(u.x, 1.0, u.z, 0x94a3b8, 6, 4, 0.22);
           u.x = best.x - (dx / dist) * 1.8; u.z = best.z - (dz / dist) * 1.8;
@@ -7121,6 +7613,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
 
         if(retreat)runFallback(u);
         else if(pullOut)withdrawUnit(u,effDt);
+        else if(steering)tactics60.apply(u,steering,pinned,effDt);
         else if (u.kind !== 'wall' && dist > u.range + best.r) {
           const drive = u.speed * 0.22 * (pinned ? 0.65 : 1);
           u.vx += (dx / dist) * drive;
@@ -7166,7 +7659,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
           }
         }
 
-        if (!retreat&&!pullOut&&u.kind === 'sniper') updateSniperSight(u, best);
+        if (!retreat&&!pullOut&&u.kind === 'sniper') updateSniperSight(u, steering?null:best);
 
         // Soft separation
         for (let j = i + 1; j < units.length; j++) {
@@ -7329,6 +7822,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
       const lesson=blueWon ? (mode==='campaign' && currentLevel===8 ? '八大战区最后一役，熔炉要塞已攻克。':'可将开战时的阵型发给好友挑战。') :
         (mode==='campaign' && cfg.advice ? cfg.advice : '试试根据克制表换兵，保护后排。');
       const recap=fieldTactics;
+      tactics60.summary();
       ui('fieldSummary').hidden=!(recap.focusOrders||recap.retreatOrders);
       const actions=[];
       if(recap.focusOrders)actions.push('集火期间击破 '+recap.focusDown+'/'+recap.focusOrders);
@@ -7741,6 +8235,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
         ops58.ready();
         killCounts = {}; barrelKills = 0; battleElapsed = 0; waveSpawned = false;
         phase = 'battle';
+        tactics60.begin();
         // Dramatic instant swoop straight into the on-the-ground battlefield!!
         battleSpeed=demoActive?1:(isDrill?.5:matchSpeeds[0]);
         camMode = isDrill?'drone':'ground'; camYaw = 0; camPitch = 0; camZoom = 1;
@@ -7840,7 +8335,7 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
     // Async friend duels. Only the player can send a link. No remote saves.
     const friend58=(()=>{
       const key=STORAGE_KEY+'_duels58';
-      const linkBase='https://luxuelian0391-cmyk.github.io/sketch-legion/?v=59#duel=';
+      const linkBase='https://luxuelian0391-cmyk.github.io/sketch-legion/?v=60#duel=';
       const drawer=ui('friendDrawer58'), vault=ui('showVault58'), save=ui('defenseSave58');
       let vaultData={saves:[],logs:[]}, lastResult=-1;
       try{
@@ -9559,15 +10054,16 @@ body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border
       sync();
     }
     function modalFocus(){
-      const stack=[introOverlay,ui('dispatch58'),adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
+      const stack=[introOverlay,ui('plan60'),ui('dispatch58'),adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
       const active=stack.find(el=>!el.classList.contains('hidden'));
       if(active===startModal)ui('coins59').textContent=String(coins);
       for(const el of stack)el.inert=el!==active;
       for(const el of [ui('command'),document.querySelector('footer'),camControlsEl,sandboxPresetsEl,ui('liveInfo')])el.inert=!!active;
     }
     const dialogObserver=new MutationObserver(modalFocus);
-    for(const el of [introOverlay,ui('dispatch58'),adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
+    for(const el of [introOverlay,ui('plan60'),ui('dispatch58'),adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
       dialogObserver.observe(el,{attributes:true,attributeFilter:['class']});
+    tactics60.bind();
     bindLobby59();
     command58.bind();modalFocus();bindField();bindPuzzle();bindFilm();bindGallery();bindCareer();bootOps();makePortraits();loadLevel(1);
     requestAnimationFrame(loop);
