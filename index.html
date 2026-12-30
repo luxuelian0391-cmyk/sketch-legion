@@ -14,11 +14,12 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background: #090d12;
       color: #e2e8f0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-    canvas { touch-action: none; display: block; }
+    canvas { touch-action: none; display: block; -webkit-user-select: none; -webkit-touch-callout: none; }
 
     /* Frosted Glass Tactical Command Panels */
     .hud-glass {
@@ -221,14 +222,16 @@
 
   <!-- Battle Camera Hint & On-Screen Zoom/Rotate Controls -->
   <div id="orbitHint" class="hidden pointer-events-none fixed bottom-[162px] left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[10px] font-bold text-slate-200 whitespace-nowrap">
-    单指拖动 360° 旋转 · 双指捏合 / 滚轮缩放 · 右侧按钮微调
+    单指拖动旋转 · 双指捏合/滚轮缩放 · 右侧＋－按钮
   </div>
-  <div id="camControls" class="hidden fixed right-2.5 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-1.5 hud-glass rounded-2xl p-1.5">
-    <button id="zoomInBtn" class="btn-3d btn-steel w-8 h-8 rounded-xl text-sm font-black text-amber-300 flex items-center justify-center" title="放大">＋</button>
-    <button id="zoomOutBtn" class="btn-3d btn-steel w-8 h-8 rounded-xl text-sm font-black text-sky-300 flex items-center justify-center" title="缩小">－</button>
-    <button id="rotLeftBtn" class="btn-3d btn-steel w-8 h-8 rounded-xl text-xs font-black text-slate-100 flex items-center justify-center" title="向左旋转">↺</button>
-    <button id="rotRightBtn" class="btn-3d btn-steel w-8 h-8 rounded-xl text-xs font-black text-slate-100 flex items-center justify-center" title="向右旋转">↻</button>
-    <button id="camResetBtn" class="btn-3d btn-steel w-8 h-8 rounded-xl text-[10px] font-black text-emerald-300 flex items-center justify-center" title="重置视角">复</button>
+  <div id="camControls" class="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1.5 hud-glass rounded-2xl p-1.5 select-none">
+    <button id="zoomInBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-base font-black text-amber-300 flex items-center justify-center touch-manipulation" title="放大 (快捷键 +)">＋</button>
+    <div id="zoomLabel" class="px-1 py-0.5 rounded-md bg-black/55 border border-white/10 text-[9px] font-mono font-black text-amber-200 tabular-nums leading-none">1.0×</div>
+    <button id="zoomOutBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-base font-black text-sky-300 flex items-center justify-center touch-manipulation" title="缩小 (快捷键 -)">－</button>
+    <div class="w-5 h-px bg-white/15"></div>
+    <button id="rotLeftBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-sm font-black text-slate-100 flex items-center justify-center touch-manipulation" title="向左旋转 (快捷键 Q)">↺</button>
+    <button id="rotRightBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-sm font-black text-slate-100 flex items-center justify-center touch-manipulation" title="向右旋转 (快捷键 E)">↻</button>
+    <button id="camResetBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-[10px] font-black text-emerald-300 flex items-center justify-center touch-manipulation" title="重置视角 (快捷键 R)">复</button>
   </div>
 
   <!-- Bottom Floating Tactical Action & Unit Dock -->
@@ -545,13 +548,13 @@
     renderer.toneMappingExposure = 1.12;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x4b5862, 0.0085);
+    scene.fog = new THREE.FogExp2(0x4b5862, 0.0052);
 
-    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.5, 280);
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.5, 360);
     camera.position.set(0, 32, 30);
 
     // Golden-Hour Sunset Sky Dome (custom gradient shader!)
-    const skyGeo = new THREE.SphereGeometry(180, 24, 16);
+    const skyGeo = new THREE.SphereGeometry(240, 24, 16);
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
@@ -1620,6 +1623,8 @@
     const levelPillsEl = document.getElementById('levelPills');
     const sandboxPresetsEl = document.getElementById('sandboxPresets');
     const orbitHintEl = document.getElementById('orbitHint');
+    const camControlsEl = document.getElementById('camControls');
+    const zoomLabelEl = document.getElementById('zoomLabel');
     const battleBtn = document.getElementById('battleBtn');
     const speedBtn = document.getElementById('speedBtn');
     const camModeBtn = document.getElementById('camModeBtn');
@@ -1713,6 +1718,8 @@
       levelPillsEl.classList.toggle('hidden', !isCamp);
       prepOverlay.visible = phase === 'prep';
       orbitHintEl.classList.toggle('hidden', phase !== 'battle');
+      camControlsEl.classList.toggle('hidden', false);
+      if (zoomLabelEl) zoomLabelEl.textContent = `${(1 / camZoom).toFixed(1)}×`;
       paintBlueBtn.className = (!erasing && paintTeam === 'blue') ? 'btn-3d btn-blue px-2 py-1 rounded-lg text-[11px] font-black' : 'btn-3d btn-steel px-2 py-1 rounded-lg text-[11px] font-bold text-sky-300';
       paintRedBtn.className = (usesBudget() ? 'hidden ' : '') + ((!erasing && paintTeam === 'red') ? 'btn-3d btn-red px-2 py-1 rounded-lg text-[11px] font-black' : 'btn-3d btn-steel px-2 py-1 rounded-lg text-[11px] font-bold text-rose-300');
       battleBtn.textContent = phase === 'prep' ? '开始行动 · 切入战场' : phase === 'battle' ? '重新部署' : '再战一局';
@@ -1778,17 +1785,40 @@
       coinDisplayEl.textContent = `¥${coins}`;
     }
 
-    // ===== 3D Raycast Painting, 360° Orbit & Multi-Touch Pinch-to-Zoom =====
+    // ===== 3D Raycast Painting, 360° Orbit & Cross-Platform Pinch/Wheel/Button Zoom =====
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2();
     let dragging = false, orbiting = false, lastPX = 0, lastPY = 0, lastPaintX = 999, lastPaintZ = 999;
     let camYawVel = 0, camPitchVel = 0;
+    let holdZoomDir = 0, holdRotDir = 0; // continuous press-and-hold controls (-1 / 0 / 1)
+    let lastShownZoom = '';
     const activePointers = new Map();
+    let touchPinchActive = false;
     let lastPinchDist = 0;
-    const MIN_ZOOM = 0.32, MAX_ZOOM = 2.2;
+    const MIN_ZOOM = 0.28, MAX_ZOOM = 2.4;
     const MIN_PITCH = -0.26, MAX_PITCH = 1.05;
     const clampZoom = v => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, v));
     const clampPitch = v => Math.max(MIN_PITCH, Math.min(MAX_PITCH, v));
+
+    const introOverlayEl = document.getElementById('introOverlay');
+    function isAnyModalOpen() {
+      return (introOverlayEl && !introOverlayEl.classList.contains('hidden'))
+        || !startModal.classList.contains('hidden')
+        || !resultModal.classList.contains('hidden')
+        || !armoryModal.classList.contains('hidden')
+        || !challengeModal.classList.contains('hidden')
+        || !adModal.classList.contains('hidden')
+        || !adStatsModal.classList.contains('hidden');
+    }
+
+    function syncZoomLabel() {
+      if (!zoomLabelEl) return;
+      const txt = `${(1 / camZoom).toFixed(1)}×`;
+      if (txt !== lastShownZoom) {
+        lastShownZoom = txt;
+        zoomLabelEl.textContent = txt;
+      }
+    }
 
     function getHitPoint(ev) {
       pointerNDC.x = (ev.clientX / window.innerWidth) * 2 - 1;
@@ -1828,22 +1858,87 @@
       updateHud();
     }
 
-    function getPinchDist() {
-      const pts = [...activePointers.values()];
-      if (pts.length < 2) return 0;
-      return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    function getTouchDist(touches) {
+      if (!touches || touches.length < 2) return 0;
+      return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
     }
 
-    canvas.addEventListener('pointerdown', (e) => {
-      if (!startModal.classList.contains('hidden')) return;
-      ensureAudio();
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      try { canvas.setPointerCapture(e.pointerId); } catch {}
-      // Two fingers = pinch-to-zoom + cancel painting cleanly!
-      if (activePointers.size >= 2) {
+    function resetInputState() {
+      activePointers.clear();
+      dragging = false;
+      orbiting = false;
+      touchPinchActive = false;
+      lastPinchDist = 0;
+      holdZoomDir = 0;
+      holdRotDir = 0;
+    }
+
+    // Native touch pinch-to-zoom (prevents iOS/Android/WebView page zoom hijack)
+    canvas.addEventListener('touchstart', (e) => {
+      if (isAnyModalOpen()) return;
+      if (e.touches.length >= 2) {
+        e.preventDefault();
+        touchPinchActive = true;
         dragging = false;
         orbiting = false;
-        lastPinchDist = getPinchDist();
+        lastPinchDist = getTouchDist(e.touches);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (isAnyModalOpen()) return;
+      if (e.touches.length >= 2) {
+        e.preventDefault();
+        const d = getTouchDist(e.touches);
+        if (lastPinchDist > 6 && d > 6) {
+          camZoom = clampZoom(camZoom * (lastPinchDist / d));
+          syncZoomLabel();
+        }
+        lastPinchDist = d;
+        touchPinchActive = true;
+      } else if (phase !== 'prep') {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    function onTouchEnd(e) {
+      if (e.touches.length < 2) {
+        lastPinchDist = 0;
+        if (e.touches.length === 0) touchPinchActive = false;
+      }
+    }
+    canvas.addEventListener('touchend', onTouchEnd, { passive: true });
+    canvas.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+    // Safari / WebKit trackpad & iOS gesture events fallback
+    let lastGestureScale = 1;
+    canvas.addEventListener('gesturestart', (e) => {
+      if (isAnyModalOpen()) return;
+      e.preventDefault();
+      lastGestureScale = e.scale || 1;
+    }, { passive: false });
+    canvas.addEventListener('gesturechange', (e) => {
+      if (isAnyModalOpen()) return;
+      e.preventDefault();
+      const s = e.scale || 1;
+      if (lastGestureScale > 0 && s > 0) {
+        camZoom = clampZoom(camZoom * (lastGestureScale / s));
+        syncZoomLabel();
+      }
+      lastGestureScale = s;
+    }, { passive: false });
+
+    // Pointer events for single-finger / mouse drag 360° orbit & prep painting
+    canvas.addEventListener('pointerdown', (e) => {
+      if (isAnyModalOpen()) return;
+      ensureAudio();
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (e.pointerType === 'mouse') {
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
+      }
+      if (activePointers.size >= 2 || touchPinchActive) {
+        dragging = false;
+        orbiting = false;
         return;
       }
       lastPX = e.clientX; lastPY = e.clientY;
@@ -1860,14 +1955,7 @@
       if (activePointers.has(e.pointerId)) {
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       }
-      if (activePointers.size >= 2) {
-        const d = getPinchDist();
-        if (lastPinchDist > 8 && d > 8) {
-          camZoom = clampZoom(camZoom * (lastPinchDist / d));
-        }
-        lastPinchDist = d;
-        return;
-      }
+      if (touchPinchActive || activePointers.size >= 2) return;
       if (orbiting) {
         const dyaw = -(e.clientX - lastPX) * 0.0085;
         const dpitch = (e.clientY - lastPY) * 0.006;
@@ -1883,22 +1971,74 @@
     });
     function releasePointer(e) {
       activePointers.delete(e.pointerId);
-      if (activePointers.size < 2) lastPinchDist = 0;
       if (activePointers.size === 0) { dragging = false; orbiting = false; }
     }
     window.addEventListener('pointerup', releasePointer);
     window.addEventListener('pointercancel', releasePointer);
+    window.addEventListener('blur', resetInputState);
     canvas.addEventListener('contextmenu', e => e.preventDefault());
-    canvas.addEventListener('wheel', (e) => {
-      camZoom = clampZoom(camZoom * (1 + Math.sign(e.deltaY) * Math.min(0.18, Math.abs(e.deltaY) * 0.0012)));
-    }, { passive: true });
 
-    // On-screen battle zoom/rotate quick buttons
-    document.getElementById('zoomInBtn').addEventListener('click', () => { ensureAudio(); camZoom = clampZoom(camZoom * 0.78); });
-    document.getElementById('zoomOutBtn').addEventListener('click', () => { ensureAudio(); camZoom = clampZoom(camZoom * 1.26); });
-    document.getElementById('rotLeftBtn').addEventListener('click', () => { ensureAudio(); camYawVel = 0.055; });
-    document.getElementById('rotRightBtn').addEventListener('click', () => { ensureAudio(); camYawVel = -0.055; });
-    document.getElementById('camResetBtn').addEventListener('click', () => { ensureAudio(); camYaw = 0; camPitch = 0; camZoom = 1; camYawVel = 0; camPitchVel = 0; });
+    // Global normalized mouse wheel & laptop trackpad pinch (works in Firefox, Chrome, Safari)
+    window.addEventListener('wheel', (e) => {
+      if (isAnyModalOpen()) return;
+      if (e.target && e.target.closest && e.target.closest('.dock-scroll')) return;
+      e.preventDefault();
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 32;       // lines (Firefox / some mice)
+      else if (e.deltaMode === 2) dy *= 240; // pages
+      if (!dy) return;
+      const sens = e.ctrlKey ? 0.009 : 0.0024;
+      camZoom = clampZoom(camZoom * Math.exp(Math.max(-0.42, Math.min(0.42, dy * sens))));
+      syncZoomLabel();
+    }, { passive: false });
+
+    // On-screen battle zoom/rotate buttons (tap step + press-and-hold smooth continuous control!)
+    function bindHoldButton(id, onTap, onHoldChange) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        ensureAudio();
+        onTap();
+        onHoldChange(true);
+      });
+      const stop = () => onHoldChange(false);
+      btn.addEventListener('pointerup', stop);
+      btn.addEventListener('pointercancel', stop);
+      btn.addEventListener('pointerleave', stop);
+      btn.addEventListener('contextmenu', e => e.preventDefault());
+    }
+    bindHoldButton('zoomInBtn', () => {
+      camZoom = clampZoom(camZoom * 0.78);
+      syncZoomLabel();
+    }, (on) => { holdZoomDir = on ? -1 : (holdZoomDir === -1 ? 0 : holdZoomDir); });
+    bindHoldButton('zoomOutBtn', () => {
+      camZoom = clampZoom(camZoom * 1.28);
+      syncZoomLabel();
+    }, (on) => { holdZoomDir = on ? 1 : (holdZoomDir === 1 ? 0 : holdZoomDir); });
+    bindHoldButton('rotLeftBtn', () => {
+      camYaw += 0.16; camYawVel = 0.035;
+    }, (on) => { holdRotDir = on ? 1 : (holdRotDir === 1 ? 0 : holdRotDir); });
+    bindHoldButton('rotRightBtn', () => {
+      camYaw -= 0.16; camYawVel = -0.035;
+    }, (on) => { holdRotDir = on ? -1 : (holdRotDir === -1 ? 0 : holdRotDir); });
+    document.getElementById('camResetBtn').addEventListener('click', (e) => {
+      e.stopPropagation(); ensureAudio();
+      camYaw = 0; camPitch = 0; camZoom = 1; camYawVel = 0; camPitchVel = 0;
+      syncZoomLabel();
+    });
+
+    // Keyboard shortcuts: +/= zoom in, -/_ zoom out, Q/E rotate, R reset
+    window.addEventListener('keydown', (e) => {
+      if (isAnyModalOpen()) return;
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === '+' || e.key === '=') { camZoom = clampZoom(camZoom * 0.8); syncZoomLabel(); }
+      else if (e.key === '-' || e.key === '_') { camZoom = clampZoom(camZoom * 1.25); syncZoomLabel(); }
+      else if (e.key === 'q' || e.key === 'Q') { camYaw += 0.22; camYawVel = 0.03; }
+      else if (e.key === 'e' || e.key === 'E') { camYaw -= 0.22; camYawVel = -0.03; }
+      else if (e.key === 'r' || e.key === 'R') { camYaw = 0; camPitch = 0; camZoom = 1; camYawVel = 0; camPitchVel = 0; syncZoomLabel(); }
+    });
 
     // ===== Battle Simulation Step =====
     function stepBattle(dt) {
@@ -2203,8 +2343,18 @@
         if (f >= 1) { scene.remove(sw.mesh); shockwaves.splice(i, 1); }
       }
 
+      // Press-and-hold continuous zoom / rotate buttons
+      if (holdZoomDir !== 0) {
+        camZoom = clampZoom(camZoom * Math.exp(holdZoomDir * dt * 1.15));
+      }
+      if (holdRotDir !== 0) {
+        camYaw += holdRotDir * dt * 1.75;
+        camYawVel = 0;
+      }
+      syncZoomLabel();
+
       // Smooth orbit inertia when flicking / pressing ↺ ↻ buttons!
-      if (!orbiting && activePointers.size === 0) {
+      if (!orbiting && activePointers.size === 0 && holdRotDir === 0) {
         if (Math.abs(camYawVel) > 0.0002) { camYaw += camYawVel; camYawVel *= Math.pow(0.06, dt); }
         else camYawVel = 0;
         if (Math.abs(camPitchVel) > 0.0002) { camPitch = clampPitch(camPitch + camPitchVel); camPitchVel *= Math.pow(0.06, dt); }
@@ -2222,15 +2372,15 @@
       if (phase === 'prep') {
         const aspect = window.innerWidth / window.innerHeight;
         const dBase = aspect < 0.85 ? 48 : 34;
-        const elev = Math.max(8, (dBase + camPitch * 16) * camZoom);
-        const rad = Math.max(10, (dBase * 0.85) * camZoom);
+        const elev = Math.max(6.5, (dBase + camPitch * 16) * camZoom);
+        const rad = Math.max(8, (dBase * 0.85) * camZoom);
         desiredTarget.set(0, 0, 0);
         desiredPos.set(Math.sin(camYaw) * rad, elev, Math.cos(camYaw) * rad);
       } else if (camMode === 'ground') {
         // Low heroic on-the-ground view looking across the clash — drag 360° or zoom right in!
         const ang = -0.78 + camYaw + (orbiting ? 0 : Math.sin(simTime * 0.25) * 0.04);
         const dist = 19.5 * camZoom;
-        const h = Math.max(2.2, (6.8 + camPitch * 18) * camZoom);
+        const h = Math.max(2.0, (6.8 + camPitch * 18) * camZoom);
         desiredTarget.set(cx * 0.55 + 1.5, 1.35, cz * 0.5);
         desiredPos.set(desiredTarget.x + Math.sin(ang) * dist, h, desiredTarget.z + Math.cos(ang) * dist);
       } else if (camMode === 'chase') {
@@ -2240,16 +2390,16 @@
         const dist = 11.5 * camZoom;
         const baseY = lead && lead.kind === 'dragon' ? 7.8 : 4.6;
         desiredTarget.set(lx + 3.2, lead && lead.kind === 'dragon' ? 4.8 : 1.4, lz);
-        desiredPos.set(lx + Math.sin(ang) * dist, Math.max(2.2, baseY + camPitch * 14 * camZoom), lz + Math.cos(ang) * dist);
+        desiredPos.set(lx + Math.sin(ang) * dist, Math.max(2.0, baseY + camPitch * 14 * camZoom), lz + Math.cos(ang) * dist);
       } else {
         // True circular 360° drone orbit!
         const rad = 26 * camZoom;
-        const elev = Math.max(5.5, (28 + camPitch * 18) * camZoom);
+        const elev = Math.max(5.0, (28 + camPitch * 18) * camZoom);
         desiredTarget.set(cx * 0.35, 0, cz * 0.35);
         desiredPos.set(desiredTarget.x + Math.sin(camYaw) * rad, elev, desiredTarget.z + Math.cos(camYaw) * rad);
       }
 
-      const lerpF = 1 - Math.pow(0.015, dt);
+      const lerpF = 1 - Math.pow(0.0012, dt);
       camPos.lerp(desiredPos, lerpF);
       camTarget.lerp(desiredTarget, lerpF);
 
