@@ -316,6 +316,101 @@ body[data-paused=yes] #pausedFlag{display:block}
 @media(max-height:590px) and (orientation:portrait){#homePanel{max-height:95dvh;overflow-y:auto;grid-template-rows:27dvh auto}}
 @media(max-width:370px){.commandLine nav button{padding:0 5px}#actions button{font-size:10px}#unitDock .unitMeta{font-size:9px}}
 
+#homePanel #hqHome{width:100%;margin-top:10px;justify-content:space-between;background:linear-gradient(105deg,#133247,#162130);color:#8de4ff;border-color:#67dcff3d;height:36px}
+#hqHome span{font-size:11px;color:#acc3d2}
+#hq .panel{width:min(540px,94vw);padding:20px;max-height:93vh;max-height:93dvh;overflow:auto}
+.hqHead,.hqStats{display:flex;justify-content:space-between;align-items:center}
+.hqHead h2{font-size:24px;font-weight:900;letter-spacing:1px}
+.hqHead small{font:700 10px monospace;letter-spacing:2px;color:var(--sun)}
+.hqStats{border-block:1px solid var(--edge);padding:10px 0;margin:12px 0;color:var(--sun)}
+.hqStats b:before{content:"◆ ";color:var(--sky)}
+#hq h3{font-size:15px;font-weight:800;margin:14px 0 8px}
+#hq h3 small{font-size:11px;font-weight:500;color:#a5bbc7;margin-left:6px}
+#hq p{font-size:12px;color:#b6cbd8;line-height:1.6;margin:9px 0 0}
+#hq #orderExplain{color:#9de9ff}
+#skillChoices,#eliteGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#eliteGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#skillChoices button,#eliteGrid button{flex-direction:column;padding:8px 2px;gap:4px}
+#skillChoices button[aria-pressed=true]{border-color:#6ee1ff;background:#18465b;color:#c6f7ff}
+#skillChoices button b{display:flex;align-items:center;justify-content:center;gap:5px}
+#skillChoices svg{height:18px;width:18px}
+#skillChoices small,#eliteGrid small{font-size:11px;color:#bacddb}
+#eliteGrid button.won{background:linear-gradient(110deg,#543a17,#242531);border-color:#ffca653d}
+#eliteGrid button.won b{color:var(--sun)}
+#eliteGrid button:not(:disabled):not(.won) b{color:#b6e8fb}
+#unitIntel #hqBtn{color:var(--sky);margin-left:auto}
+#unitIntel #guideBtn{margin-left:5px}
+#orderBtn{display:none}
+#actions #orderBtn:not([hidden]){display:inline-flex;font-weight:800;color:#b6f9e0;background:#113b37;border-color:#4df2b073}
+#resultModal>.modal-card{width:min(390px,96vw);max-width:390px;overflow:auto}
+#resultModal #resultEmoji{font-size:23px}
+#resultModal #resultAdBtn,#resultModal #resultChallengeBtn{box-shadow:none;background:#1b3145;border:1px solid var(--edge);color:#cfdfeb;font-size:12px;padding:7px}
+#resultModal #resultAdBtn{font-weight:500;color:#96dbb1;background:#112a2e}
+#resultProgress{color:var(--sun);font-size:12px;font-weight:700;line-height:1.65}
+#resultActions{display:flex;gap:7px}
+#resultActions button{flex:1;font-size:12px;background:#144253;border-color:#6ee1ff73;color:#a7ecff;padding:0 4px;min-height:37px}
+#resultActions #tryElite{background:#44321a;border-color:#ffcf7087;color:#ffcf70}
+#armoryFocus{font-size:11px;color:var(--sky);font-weight:700}
+#armoryFocus:empty{display:none}
+#fieldReport #orderLive{color:#7afad6;border-color:#53efb466}
+[data-elite=yes] #stageTag{color:#ffe194}
+[data-elite=yes] #hintPill{border-color:#ffc66299;color:#ffe9bd}
+@media(max-width:680px){
+ #unitIntel>div{min-width:0}#unitIntel #unitTip{line-height:1.25}
+ #unitIntel #hqBtn{padding:0 4px}#unitIntel #guideBtn{margin-left:0}
+ #hq .panel{padding:13px}#hq button b{font-size:12px}#hq small{font-size:10px}
+ #skillChoices button,#eliteGrid button{padding:7px 1px}
+ #actions #orderBtn{font-size:11px}
+}
+@media(max-width:360px){
+ #unitIntel b{font-size:10px}#unitIntel button{font-size:9px}
+ #actions button{padding:0 3px}
+ #hq .panel{padding:10px}
+}
+@media(max-height:690px){
+ #resultModal .modal-card{padding:12px}
+ #resultModal .modal-card>*+*{margin-top:7px}
+ #resultModal #resultEmoji{display:none}
+ .homeMenu{padding-top:17px;padding-bottom:17px}
+ #career{margin:15px 0}.edition{margin-top:12px}
+}
+@media (orientation:landscape) and (max-height:420px){
+ #homePanel{max-height:97dvh;grid-template-columns:42% 58%}
+ #homePanel #hqHome{height:31px;margin-top:6px}
+ #homePanel #career{margin:9px 0}#homePanel #progressMarks{margin-top:6px}
+ .homeMenu{padding:10px 18px}.homeChoices{margin-top:6px}
+ #homePanel .edition{margin-top:8px}
+ #homePanel .eyebrow{font-size:10px}
+}
+@media(max-width:610px) and (orientation:portrait) and (max-height:750px){
+ #homePanel{grid-template-rows:min(31dvh,220px) auto;max-height:95dvh;overflow:auto}
+}
+
+    #resultActions[hidden]{display:none!important}
+    #orderBtn[hidden]{display:none!important}
+    #armoryModal{z-index:59}
+    #showroom{position:fixed;inset:0;z-index:68;touch-action:none;cursor:grab;background:linear-gradient(180deg,#0613229e,transparent 25%,transparent 66%,#040b14cf)}
+    #showroom:active{cursor:grabbing}
+    #showroom button{pointer-events:auto;background:#132130da;cursor:pointer;min-height:36px}
+    #showroom .bayControls{position:absolute;display:flex;gap:8px;top:max(18px,env(safe-area-inset-top));right:4%}
+    #showroom #bayNext,#showroom #bayPrev{position:absolute;top:48%;width:40px;height:54px;font-size:26px;background:#192c4177}
+    #bayNext{right:4%}#bayPrev{left:4%}
+    .bayTitle{position:absolute;left:5%;top:6%;pointer-events:none}
+    #galleryIndex{font:bold 12px monospace;letter-spacing:2px;color:var(--sky)}
+    #galleryName{font-weight:940;font-size:clamp(26px,4vw,52px);text-shadow:0 3px 18px #021323}
+    #galleryStats{font-size:14px;letter-spacing:1px;color:var(--sun)}
+    .bayBase{position:absolute;bottom:4%;width:100%;text-align:center;letter-spacing:1px;pointer-events:none;text-shadow:0 2px 6px black}
+    #galleryTip{font-size:15px;font-weight:800}.bayBase small{display:block;margin-top:6px;color:#aac8dc}
+    body.inBay>:not(#arena3d,#showroom,script){visibility:hidden!important}
+    .ops #inspectHome{background:none;color:var(--sky);padding:0;border:none;min-height:20px}
+    #unitIntel #inspectUnit{margin-left:auto;color:var(--sky);padding:0 5px}
+    #unitIntel #hqBtn{margin-left:7px}
+    @media(max-width:680px){
+      .bayTitle{top:9%}#galleryStats{font-size:12px}#showroom #bayNext,#showroom #bayPrev{width:30px;height:44px}
+      #bayNext{right:2%}#bayPrev{left:2%}
+      #unitIntel #inspectUnit{padding:0 2px}#unitIntel #hqBtn{margin-left:2px}
+    }
+    @media(max-height:490px){.bayBase small{display:none}.bayTitle{top:4%}#galleryStats{font-size:11px}#galleryTip{font-size:12px}}
   </style>
 </head>
 <body>
@@ -364,7 +459,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       <canvas id="liveMap" width="336" height="180" aria-label="红蓝实时位置"></canvas>
       <span id="radarLabel">战术全景</span>
     </button>
-    <div id="fieldReport"><span id="waveInfo"></span><span id="suppressInfo"></span></div>
+    <div id="fieldReport"><span id="waveInfo"></span><span id="suppressInfo"></span><span id="orderLive"></span></div>
   </div>
   <div id="pausedFlag">战术暂停<span>可转动镜头查看战局</span></div>
   <div id="orbitHint" class="hidden"></div>
@@ -394,7 +489,9 @@ body[data-paused=yes] #pausedFlag{display:block}
     <div class="panel deck">
       <div id="unitIntel">
         <div><b id="unitName"></b><span id="unitTip"></span></div>
-        <button id="guideBtn">兵种克制表 ↗</button>
+        <button id="inspectUnit">3D 检阅</button>
+        <button id="hqBtn">指令</button>
+        <button id="guideBtn">克制表 ↗</button>
       </div>
       <div id="unitDock"></div>
       <div id="actions">
@@ -402,6 +499,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         <button id="undoBtn" title="撤销上一笔 · ⌘Z 或 Ctrl+Z">撤销</button>
         <button id="clearBtn">清空</button>
         <button id="armoryBtn">强化</button>
+        <button id="orderBtn" hidden>指令</button>
         <button id="pauseBtn">暂停</button>
         <button id="speedBtn" title="F 切换模拟速度">1×</button>
         <button id="camModeBtn" title="切换 3D 机位">俯瞰</button>
@@ -467,9 +565,29 @@ body[data-paused=yes] #pausedFlag{display:block}
           <button id="startSandboxBtn">自由沙盒</button>
           <button id="homeChallenge">好友挑战</button>
         </div>
-        <div class="edition"><a href="./classic.html">切换 2D 版</a><span>战术增强版　5.0</span></div>
+        <button id="hqHome"><b>战术指挥部　↗</b><span id="hqHomeInfo"></span></button>
+        <div class="edition"><a href="./classic.html">切换 2D 版</a><button id="inspectHome">3D 兵种检阅</button><span>战术增强版　5.1</span></div>
       </div>
     </div>
+  </div>
+
+  <div id="showroom" class="hidden ops" role="dialog" aria-label="兵种检阅">
+    <div class="bayTitle"><span id="galleryIndex"></span><h2 id="galleryName"></h2><b id="galleryStats"></b></div>
+    <div class="bayControls"><button id="bayZoom">缩放</button><button id="bayBack">返回</button></div>
+    <button id="bayPrev" aria-label="上一兵种">‹</button><button id="bayNext" aria-label="下一兵种">›</button>
+    <div class="bayBase"><div id="galleryTip"></div><small>拖动旋转　·　左右切换兵种</small></div>
+  </div>
+  <div id="hq" class="ops hidden modal-backdrop fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-label="战术指挥部">
+    <section class="panel">
+      <div class="hqHead"><div><small>SKETCH LEGION　 /　 3D</small><h2>战术指挥部</h2></div><button id="closeHQ">返回</button></div>
+      <div class="hqStats"><b id="rankName"></b><span id="hqTotals"></span></div>
+      <h3>战术指令 <small>出战前选一项，每场战役可用一次</small></h3>
+      <div id="skillChoices"></div>
+      <p id="orderExplain"></p>
+      <h3>精英战区 <small>通过对应普通关后开放</small></h3>
+      <div id="eliteGrid"></div>
+      <p>选择关卡会重新布阵。精英战禁用额外支援，限购一架武直。每关首次获胜可得勋章和 200 额外金币。</p>
+    </section>
   </div>
 
   <div id="resultModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -493,7 +611,11 @@ body[data-paused=yes] #pausedFlag{display:block}
           <div id="resultMvp" class="text-xs font-black text-emerald-300 mt-1 truncate">装甲车</div>
         </div>
       </div>
-      <button id="resultAdBtn" class="btn-3d btn-emerald w-full py-2.5 rounded-xl font-black text-sm">看广告双倍领金币</button>
+      <div id="resultProgress"></div>
+      <div id="resultActions" class="ops">
+        <button id="afterArmory">强化兵种</button><button id="resultTactics">选择指令</button><button id="tryElite">挑战精英</button>
+      </div>
+      <button id="resultAdBtn"  class="btn-3d btn-emerald w-full py-2.5 rounded-xl font-black text-sm">看广告双倍领金币</button>
       <div class="flex items-center gap-2">
         <button id="resultHomeBtn" class="btn-3d btn-steel flex-1 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap">← 返回</button>
         <button id="resultReplayBtn" class="btn-3d btn-steel flex-1 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap">重新部署</button>
@@ -509,13 +631,14 @@ body[data-paused=yes] #pausedFlag{display:block}
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-black text-amber-300 tracking-wide">🔧 军械强化库</h3>
-          <div class="text-[10px] text-slate-400 font-bold">永久强化蓝方出战部队 · 最高 ★5（与 2D 版存档互通）</div>
+          <div class="text-[10px] text-slate-400 font-bold">永久强化蓝军 · 最高 ★5 · 好友战禁用</div>
         </div>
         <div class="flex items-center gap-2">
           <span id="armoryCoins" class="px-2 py-1 rounded-lg bg-[#090e14] border border-amber-400/40 font-mono text-xs font-black text-amber-300">¥500</span>
           <button id="closeArmoryBtn" class="btn-3d btn-steel w-7 h-7 rounded-lg text-xs font-black">×</button>
         </div>
       </div>
+      <div id="armoryFocus"></div>
       <div id="armoryList" class="overflow-y-auto space-y-1.5 pr-0.5 flex-1"></div>
       <button id="armoryAdCoinBtn" class="btn-3d btn-emerald w-full py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shrink-0">
         <span class="ad-tag">AD</span><span>看广告免费领 +200 金币</span>
@@ -628,10 +751,14 @@ body[data-paused=yes] #pausedFlag{display:block}
     try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
     if (!saved || typeof saved !== 'object') saved = {};
     let coins = typeof saved.coins === 'number' ? saved.coins : 500;
-    let adWatchCount = saved.adWatchCount || 0;
+    coins=Number.isFinite(coins)?Math.max(0,Math.floor(coins)):500;
+    let adWatchCount = Math.max(0,Math.floor(Number(saved.adWatchCount)||0));
     let v2StarterBonus = !!saved.v2StarterBonus;
     let upgrades = (saved.upgrades && typeof saved.upgrades === 'object') ? saved.upgrades : {};
     let stageStars = (saved.stageStars && typeof saved.stageStars === 'object') ? saved.stageStars : {};
+    const cleanLevel=(num,cap)=>Number.isFinite(Number(num))?Math.min(cap,Math.max(0,Math.floor(Number(num)))):0;
+    upgrades=Object.fromEntries(Object.entries(upgrades).map(([key,value])=>[key,cleanLevel(value,MAX_UPGRADE)]));
+    stageStars=Object.fromEntries(Object.entries(stageStars).map(([key,value])=>[key,cleanLevel(value,3)]));
     if (!v2StarterBonus) { coins = Math.max(coins, 500); v2StarterBonus = true; }
     function persist() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...saved, coins, adWatchCount, v2StarterBonus, upgrades, stageStars })); } catch {}
@@ -768,9 +895,14 @@ body[data-paused=yes] #pausedFlag{display:block}
         g.fillStyle = 'rgba(92, 72, 46, 0.28)';
         g.fillRect(Math.random() * 512, Math.random() * 512, 3, 2);
       }
+      for(let i=0;i<15500;i++){
+        const x=Math.random()*512,y=Math.random()*512;
+        g.fillStyle=i%2?'rgba(102,72,39,.2)':'rgba(245,223,190,.24)';
+        g.fillRect(x,y,1,1);
+      }
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(6, 4);
+      tex.repeat.set(8, 8);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
@@ -799,6 +931,8 @@ body[data-paused=yes] #pausedFlag{display:block}
     // Battlefield Ground Plane (raycast target!)
     const groundGeo = new THREE.PlaneGeometry(190, 190);
     const groundMat = new THREE.MeshStandardMaterial({ map: makeDesertTexture(), roughness: 0.94, metalness: 0.02 });
+    groundMat.bumpMap=groundMat.map;
+    groundMat.bumpScale=.049;
     const groundMesh = new THREE.Mesh(groundGeo, groundMat);
     groundMesh.rotation.x = -Math.PI / 2;
     groundMesh.receiveShadow = true;
@@ -862,8 +996,23 @@ body[data-paused=yes] #pausedFlag{display:block}
     const steelMat = new THREE.MeshStandardMaterial({ color: 0x3b4652, roughness: 0.55, metalness: 0.45 });
     const bunkerMat = new THREE.MeshStandardMaterial({ color: 0x7b7a6f, roughness: 0.9 });
 
+    rockMat.vertexColors=darkRockMat.vertexColors=true;
     function addCliff(x, z, sx, sy, sz, dark = false) {
-      const m = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 0), dark ? darkRockMat : rockMat);
+      const shape=new THREE.DodecahedronGeometry(1,2);
+      const attr=shape.attributes.position, tint=[];
+      for(let n=0;n<attr.count;n++){
+        const ax=attr.getX(n),ay=attr.getY(n),az=attr.getZ(n);
+        const grain=Math.sin(6*ax+ay*4+2*az)+Math.cos(5*az-2*ax+ay*5);
+        const level=ay*.86+.038*Math.sin(6*ax+az*3);
+        const h=(level>0?Math.pow(level,.68):level);
+        const radius=1+.053*grain+.077*Math.sin(ay*13)+.07*(1-ay);
+        attr.setXYZ(n,ax*radius,h,az*radius);
+        const shade=.89+.16*ay+.084*grain+.058*Math.cos(level*27);
+        tint.push(shade*1.1,shade,shade*.92);
+      }
+      shape.setAttribute('color',new THREE.Float32BufferAttribute(tint,3));
+      shape.computeVertexNormals();
+      const m=new THREE.Mesh(shape,dark?darkRockMat:rockMat);
       m.position.set(x, sy * 0.38, z);
       m.scale.set(sx, sy, sz);
       m.rotation.set(Math.random() * 0.3, Math.random() * Math.PI, 0);
@@ -941,13 +1090,11 @@ body[data-paused=yes] #pausedFlag{display:block}
       const c = document.createElement('canvas'); c.width = 64; c.height = 64;
       const g = c.getContext('2d');
       g.fillStyle = colors[0]; g.fillRect(0, 0, 64, 64);
-      for (let y = 0; y < 64; y += px) {
-        for (let x = 0; x < 64; x += px) {
-          const r = ((x * 37 + y * 91) % 13);
-          if (r < 4) { g.fillStyle = colors[1]; g.fillRect(x, y, px, px); }
-          else if (r === 7 || r === 11) { g.fillStyle = colors[2]; g.fillRect(x, y, px, px); }
-          else if (r === 9) { g.fillStyle = colors[3]; g.fillRect(x, y, px, px); }
-        }
+      // A small repeating digital print, sampled in UV space on vests and sleeves.
+      for(let y=0;y<64;y+=2)for(let x=0;x<64;x+=2){
+        const u=x*Math.PI/32,v=y*Math.PI/32;
+        const f=Math.sin(4*u-3*v)+.71*Math.cos(6*v+u)+.4*Math.sin(9*u+v)+.31*Math.cos(15*v+4*u);
+        g.fillStyle=colors[f>.9?2:f>-.25?0:f>-1.08?1:3];g.fillRect(x,y,2,2);
       }
       const t = new THREE.CanvasTexture(c);
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -1103,6 +1250,437 @@ body[data-paused=yes] #pausedFlag{display:block}
       }
     }
 
+    // Infantry rig: one set of reusable garment profiles and optics across both factions.
+    const fieldKit = (() => {
+      function profile(rows, sides=10) {
+        return new THREE.LatheGeometry(rows.map(p=>new THREE.Vector2(p[0],p[1])),sides);
+      }
+      const lens=(color,glint)=>new THREE.MeshStandardMaterial({
+        color,emissive:glint,emissiveIntensity:.46,metalness:.32,roughness:.16
+      });
+      return {
+        vest:profile([[0,-.5],[.40,-.5],[.44,-.41],[.43,-.21],[.50,.21],[.48,.38],[.34,.49],[0,.5]],12),
+        limb:profile([[0,-.5],[.34,-.46],[.41,-.34],[.38,-.28],[.46,.10],[.50,.31],[.41,.44],[0,.5]],8),
+        head:profile([[0,-.50],[.29,-.45],[.44,-.18],[.49,.12],[.44,.32],[.29,.46],[0,.50]],12),
+        shell:profile([[0,-.45],[.49,-.45],[.50,-.31],[.475,.05],[.39,.29],[.25,.44],[0,.50]],12),
+        boot:profile([[0,-.50],[.48,-.50],[.50,-.28],[.47,.08],[.39,.34],[0,.50]],10),
+        dark:new THREE.MeshStandardMaterial({color:0x283746,roughness:.90}),
+        buff:new THREE.MeshStandardMaterial({color:0xae9668,roughness:.91}),
+        mirror:lens(0x237b99,0x105574), amber:lens(0xa95917,0xc15e0b), night:lens(0x168c79,0x0ab985),
+        down:new THREE.Vector3(0,-1,0), dir:new THREE.Vector3(), elbow:new THREE.Vector3(),
+        pole:new THREE.Vector3(), wrist:new THREE.Vector3()
+      };
+    })();
+
+    // Analytic two-link solve. Wrists are local to the weapon, so the grip never drifts on recoil.
+    function fieldArmPose(arm, gun) {
+      const {dir,elbow,pole,wrist,down}=fieldKit;
+      wrist.copy(arm.grip.position).applyQuaternion(gun.quaternion).add(gun.position);
+      const start=arm.upper.position;
+      dir.subVectors(wrist,start);
+      const reach=Math.max(.001,dir.length());
+      dir.multiplyScalar(1/reach);
+      const along=reach*.5;
+      const bend=Math.sqrt(Math.max(0,.318*.318-along*along));
+      pole.set(.72*arm.sign,-1,-.13);
+      pole.addScaledVector(dir,-pole.dot(dir)).normalize();
+      elbow.copy(start).addScaledVector(dir,along).addScaledVector(pole,bend);
+      arm.upper.quaternion.setFromUnitVectors(down,dir.subVectors(elbow,start).normalize());
+      arm.lower.position.copy(elbow);
+      arm.lower.quaternion.setFromUnitVectors(down,dir.subVectors(wrist,elbow).normalize());
+    }
+
+    function fieldPose(rig, phaseAngle, speed, recoil, now) {
+      const run=Math.min(1,Math.max(0,speed*.42));
+      const wave=Math.sin(phaseAngle), step=Math.cos(phaseAngle);
+      const height=.921-run*(.057+.041*wave*wave);
+      rig.belt.position.y=height;
+      for(const leg of rig.legs){
+        const s=leg.sign, swing=Math.max(0,s*step)*run;
+        const z=s*(.092*(1-run)+wave*.292*run);
+        const lift=.17*swing*swing;
+        const y=height-.10-lift;
+        const knee=2*Math.acos(Math.min(1,Math.hypot(z,y)/.858));
+        const hip=-Math.atan2(z,y)-knee*.5;
+        leg.hip.rotation.x=hip;
+        leg.knee.rotation.x=knee;
+        leg.foot.rotation.x=-hip-knee+lift*(1.1-s*wave);
+      }
+      const breath=.012*Math.sin(now*2.85+phaseAngle*.19);
+      const lean=.066+run*.159+breath-recoil*.038;
+      rig.chest.rotation.set(lean,-.085+wave*run*.066,run*step*.048);
+      rig.head.rotation.set(-lean*.72,.09,-.045);
+      rig.gun.position.z=.068-recoil*rig.kick;
+      rig.gun.rotation.set(-lean*.78+rig.pitch-recoil*rig.kick*2.15+run*.13,
+        .066-wave*run*.038,run*.033*step);
+      for(const arm of rig.arms) fieldArmPose(arm,rig.gun);
+    }
+
+    function makeFieldTrooper(body,kind,primary,armor,accent,fatigues) {
+      const k=fieldKit, ninja=kind==='ninja', sniper=kind==='sniper', heavy=kind==='ranged',
+        fire=kind==='flamer', mortar=kind==='bomber';
+      const cloth=ninja?k.dark:sniper?M.olive:fire?k.buff:fatigues;
+      const plate=ninja?M.dark:sniper?M.olive:armor;
+      const optics=ninja?k.night:fire||heavy?k.amber:k.mirror;
+      const joint=(parent,x,y,z)=>{
+        const node=new THREE.Group();node.position.set(x,y,z);parent.add(node);return node;
+      };
+      const belt=joint(body,0,.92,0), chest=joint(belt,0,0,0);
+      const head=joint(chest,.023,.762,.064), gun=joint(chest,.115,.526,.068);
+      const rig={belt,chest,head,gun,legs:[],arms:[],pitch:mortar?-.27:sniper?-.021:.016,
+        kick:sniper ? .061:fire ? .015:heavy||mortar ? .046:.032};
+      belt.add(sph(cloth,.412,.263,.31,0,-.004,-.022),
+        cyl(M.dark,.43,.079,.34,0,.071,0),box(M.gunTrim,.117,.059,.04,0,.072,.17));
+      for(const s of [-1,1]){
+        const hip=joint(belt,s*.116,0,0), knee=joint(hip,0,-.429,0), foot=joint(knee,0,-.429,0);
+        hip.add(part(k.limb,cloth,.232,.52,.247,0,-.195,0),
+          part(k.vest,plate,.093,.16,.166,s*.081,-.222,.012));
+        knee.add(part(k.limb,cloth,.204,.475,.211,0,-.203,0),
+          sph(M.dark,.165,.17,.134,0,-.008,.045),
+          part(k.shell,armor,.143,.108,.15,0,.004,.101,1.57));
+        foot.add(part(k.boot,M.dark,.174,.154,.324,0,-.019,.049),
+          cyl(k.dark,.155,.158,.164,0,.077,-.013));
+        hip.add(cyl(M.dark,.203,.041,.236,0,-.256,0),
+          box(M.gunTrim,.021,.044,.094,s*.124,-.221,.023));
+        foot.add(part(k.boot,M.tire,.184,.047,.338,0,-.078,.055));
+        rig.legs.push({sign:s,hip,knee,foot});
+      }
+      // A tapered plate carrier sits over the fabric torso. Keep the shoulder pockets clear.
+      chest.add(part(k.vest,cloth,.502,.603,.316,0,.334,-.011),
+        part(k.vest,plate,heavy||fire ? .551:.51,.449,.392,0,.37,.005),
+        cyl(cloth,.238,.129,.238,0,.608,.031),
+        box(accent,.18,.037,.034,0,.449,.202));
+      for(const s of [-1,1]){
+        chest.add(part(k.limb,M.dark,.082,.31,.068,s*.162,.471,.119,-.35,0,s*.114),
+          part(k.vest,cloth,.137,.193,.089,s*.114,.254,.184,0,s*.26));
+      }
+      for(const side of [-1,1]){
+        chest.add(box(M.dark,.111,.034,.045,side*.107,.303,.23,0,side*.21),
+          box(M.gunTrim,.028,.032,.014,side*.107,.297,.256),
+          box(cloth,.06,.33,.052,side*.154,.445,.143,-.31,0,side*.11));
+        head.add(box(M.dark,.027,.175,.027,side*.117,-.028,.065,-.46,0,-side*.11),
+          box(M.dark,.126,.031,.052,side*.094,.064,.134,0,side*.42,0));
+      }
+      head.add(cyl(M.dark,.014,.193,.014,-.142,-.069,.068,1.13,0,.06),
+        sph(k.dark,.067,.036,.041,-.114,-.103,.152));
+      const packDepth=heavy||mortar ? .26:.17;
+      if(!fire)chest.add(part(k.vest,cloth,.42,.48,packDepth,0,.354,-.228),
+        box(armor,.324,.061,.042,0,.452,-.217-packDepth*.5));
+      // Helmet, integrated anti-glare goggles and a shaped jaw or respirator.
+      head.add(part(k.head,ninja||fire?M.dark:M.skin,.271,.321,.282,0,-.013,.014),
+        cyl(M.dark,.308,.065,.301,0,.006,.014),
+        sph(M.dark,.314,.109,.115,0,.006,.125),
+        sph(optics,.296,.082,.085,0,.009,.152),
+        box(M.gunTrim,.019,.057,.018,0,.001,.191));
+      if(fire){
+        head.add(sph(M.dark,.213,.158,.151,0,-.084,.134),
+          cyl(M.gunTrim,.111,.081,.111,0,-.079,.206,Math.PI/2));
+      } else if(ninja){
+        head.add(part(k.head,k.dark,.282,.157,.29,0,-.091,.033));
+      } else {
+        head.add(sph(M.skin,.052,.061,.071,0,-.045,.145),
+          sph(M.wood,.082,.012,.017,0,-.088,.146));
+      }
+      if(sniper){
+        head.add(part(k.shell,M.olive,.352,.152,.355,0,.108,.002),
+          cyl(M.olive,.499,.033,.48,0,.07,.017,.066),
+          cyl(k.buff,.355,.039,.36,0,.111,.003));
+        chest.add(part(k.vest,k.buff,.39,.145,.38,0,.611,.036,.17));
+      }else{
+        head.add(part(k.shell,ninja?k.dark:primary,.361,.202,.38,0,.124,-.001),
+          cyl(armor,.373,.041,.40,0,.057,.001),
+          box(accent,.126,.035,.048,0,.126,-.175));
+        for(const s of [-1,1])head.add(cyl(k.dark,.112,.047,.125,s*.156,-.012,-.027,0,0,Math.PI/2));
+        if(ninja){
+          head.add(box(M.gun,.18,.087,.119,0,.123,.166));
+          for(const s of [-1,1])head.add(cyl(k.night,.065,.092,.065,s*.054,.12,.236,Math.PI/2));
+        }else head.add(box(M.dark,.092,.077,.039,0,.124,.18));
+      }
+      // Upper sleeves and forearms pivot independently around the elbow. Hands lock to the grips.
+      for(const s of [-1,1]){
+        const upper=joint(chest,s*.238,.505,-.002),lower=joint(chest,0,0,0);
+        upper.add(part(k.limb,cloth,.192,.378,.194,0,-.132,0),
+          part(k.shell,primary,.193,.153,.209,0,-.052,0),
+          cyl(accent,.169,.036,.17,0,-.142,0));
+        lower.add(part(k.limb,cloth,.153,.342,.161,0,-.136,0),
+          sph(M.dark,.141,.145,.144,0,.003,0),cyl(M.dark,.127,.068,.13,0,-.258,0));
+        const grip=joint(gun,s>0 ? .008:-.069,s>0?-.105:-.069,s>0 ? .197:.449);
+        grip.add(part(k.limb,M.dark,.115,.15,.134,0,0,0,s>0?-.24:1.31));
+        rig.arms.push({upper,lower,grip,sign:s});
+      }
+      gun.add(box(M.dark,.088,.111,.24,0,-.022,.064),
+        box(M.gunTrim,.089,.119,.341,0,0,.302),
+        box(M.gun,.068,.156,.075,0,-.106,.196,-.17),
+        box(M.gun,.094,.057,.29,0,.069,.326));
+      let tip=.98;
+      if(mortar){
+        tip=.83;
+        gun.add(cyl(M.olive,.206,.695,.206,0,.035,.423,Math.PI/2),
+          cyl(M.gunTrim,.238,.068,.238,0,.035,.746,Math.PI/2),
+          cyl(M.dark,.178,.019,.178,0,.035,.784,Math.PI/2),
+          box(k.buff,.072,.16,.09,-.125,.106,.392));
+        for(const x of [-.122,0,.122])chest.add(cyl(M.olive,.112,.561,.112,x,.399,-.349),
+          sph(M.barrelBand,.111,.13,.111,x,.691,-.349));
+      } else if(fire){
+        tip=.945;
+        for(const s of [-1,1])chest.add(part(k.limb,M.barrelRed,.203,.63,.209,s*.107,.371,-.246),
+          cyl(M.barrelBand,.205,.062,.216,s*.107,.389,-.247),
+          cyl(M.gun,.089,.091,.093,s*.107,.676,-.245));
+        gun.add(cyl(M.gun,.077,.411,.077,0,0,.585,Math.PI/2),
+          cyl(M.gunTrim,.145,.188,.145,0,0,.809,Math.PI/2),
+          sph(M.amber,.062,.081,.087,0,-.055,.911));
+      } else {
+        tip=sniper?1.385:heavy?1.139:ninja ? .932:.972;
+        gun.add(cyl(M.gun,.052,tip-.359,.052,0,.016,(tip+.359)/2,Math.PI/2),
+          box(M.gun,.103,.112,sniper ? .33:.247,0,0,.507),
+          cyl(M.dark,ninja||sniper ? .083:.068,ninja||sniper ? .198:.077,ninja||sniper ? .083:.068,
+            0,.016,tip-(ninja||sniper ? .099:.035),Math.PI/2));
+        if(heavy){
+          gun.add(box(M.olive,.224,.185,.178,-.045,-.126,.336),
+            cyl(M.gunTrim,.094,.331,.094,0,.016,.701,Math.PI/2));
+          for(let i=0;i<4;i++)gun.add(cyl(k.buff,.035,.114,.035,-.091-i*.025,-.071+i*.022,.316,Math.PI/2));
+        }else gun.add(box(M.dark,.072,.174,.103,0,-.12,.331,-.192));
+        if(sniper){
+          gun.add(cyl(M.gun,.096,.402,.096,0,.136,.334,Math.PI/2),
+            cyl(M.gunTrim,.125,.119,.125,0,.136,.504,Math.PI/2),
+            cyl(k.mirror,.109,.016,.109,0,.136,.567,Math.PI/2));
+        }else gun.add(box(M.dark,.085,.077,.092,0,.106,.31),
+          box(optics,.06,.047,.01,0,.107,.358));
+        if(heavy||sniper)for(const s of [-1,1])gun.add(cyl(M.gunTrim,.028,.263,.028,s*.058,-.097,.731,.31,0,s*.388));
+      }
+      const muzzle=part(G.cone,fire?M.fire:M.amber,fire ? .33:.18,fire ? .81:.362,fire ? .33:.186,
+        0,mortar ? .035:.016,tip+(fire ? .35:.167),Math.PI/2);
+      muzzle.visible=false;gun.add(muzzle);rig.muzzle=muzzle;
+      fieldPose(rig,0,0,0,0);
+      return rig;
+    }
+
+    // A shared set of rigid geometry per finish. Nothing here is rebuilt per frame.
+    const scoutCarParts = new Map();
+    function forgeScoutParts(key, build) {
+      if (scoutCarParts.has(key)) return scoutCarParts.get(key);
+      const T = THREE, buckets = new Map();
+      const v = new T.Vector3(), m = new T.Matrix4(), paint = new T.Color();
+      const rotation = new T.Quaternion(), euler = new T.Euler(), axes = new T.Vector3();
+      function bucket(finish) {
+        if (!buckets.has(finish)) buckets.set(finish,{p:[],c:[],uv:[]});
+        return buckets.get(finish);
+      }
+      function vertex(batch,x,y,z) {
+        batch.p.push(x,y,z); batch.c.push(paint.r,paint.g,paint.b);
+        batch.uv.push(.57*x+.21*y+.14*z,.44*z+.68*y-.13*x);
+      }
+      function face(color,pts,finish='steel') {
+        const b=bucket(finish);paint.setHex(color);
+        for(let i=1;i<pts.length-1;i++) for(const pt of [pts[0],pts[i],pts[i+1]])vertex(b,...pt);
+      }
+      function solid(g,color,x,y,z,w,h,d,rx=0,ry=0,rz=0,finish='steel') {
+        const b=bucket(finish),a=g.attributes.position,idx=g.index;
+        paint.setHex(color);
+        rotation.setFromEuler(euler.set(rx,ry,rz));
+        m.compose(v.set(x,y,z),rotation,axes.set(w,h,d));
+        for(let i=0;i<(idx?idx.count:a.count);i++){
+          v.fromBufferAttribute(a,idx?idx.getX(i):i).applyMatrix4(m);
+          vertex(b,v.x,v.y,v.z);
+        }
+      }
+      const plate=(...args)=>solid(G.box,...args);
+      const drum=(...args)=>solid(G.cyl,...args);
+      // Stations describe eight-sided horizontal sections of a sloped welded hull.
+      function shell(color,stations,finish='steel') {
+        const rings=stations.map(([y,w,a,b,r])=>[
+          [-w+r,y,b],[w-r,y,b],[w,y,b-r],[w,y,a+r],
+          [w-r,y,a],[-w+r,y,a],[-w,y,a+r],[-w,y,b-r]
+        ]);
+        for(let i=1;i<rings.length;i++){
+          const lo=rings[i-1],hi=rings[i];
+          for(let j=0;j<8;j++){
+            const n=(j+1)%8;
+            face(color,[lo[j],lo[n],hi[n],hi[j]],finish);
+          }
+        }
+        face(color,rings[0].slice().reverse(),finish);
+        face(color,rings[rings.length-1],finish);
+      }
+      build(plate,drum,shell,face);
+      const parts=[];
+      for(const [finish,b] of buckets){
+        const g=new T.BufferGeometry();
+        for (const [name,data,size] of [['position',b.p,3],['color',b.c,3],['uv',b.uv,2]])
+          g.setAttribute(name,new T.Float32BufferAttribute(data,size));
+        g.computeVertexNormals();g.computeBoundingSphere();
+        let mat=scoutCarParts.get('material/'+finish);
+        if (!mat) {
+          const glass=finish==='glass',camo=finish==='camo',rubber=finish==='rubber';
+          mat=finish==='lamp' ? new T.MeshBasicMaterial({vertexColors:true}) :
+            new T.MeshStandardMaterial({vertexColors:true, roughness:glass?.16:rubber?.93:camo?.68:.52,
+              metalness:glass?.38:rubber?.02:camo?.21:.43});
+          if(camo) {
+            // Tonal pattern follows the panels around the hull without UV seams.
+            const n=96, pixels=new Uint8Array(n*n*4);
+            for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+              const a=Math.floor(x/3)*Math.PI/16,b=Math.floor(y/3)*Math.PI/16;
+              const f=Math.cos(2*a+b)+Math.sin(3*b-a)+.46*Math.sin(4*a+5*b)+.22*Math.cos(8*b-3*a);
+              const val=(f>1.15?245:f>.1?202:f>-.75?156:105)+((x*11+y*17)%9);
+              pixels.set([val,val,val,255],4*(y*n+x));
+            }
+            const tex=new T.DataTexture(pixels,n,n);
+            tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.generateMipmaps=true;
+            tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.NearestFilter;tex.needsUpdate=true;
+            mat.map=tex;
+          }
+          scoutCarParts.set('material/'+finish,mat);
+        }
+        parts.push([g,mat,finish!=='glass'&&finish!=='lamp']);
+      }
+      scoutCarParts.set(key,parts);
+      return parts;
+    }
+
+    function assembleScoutCar(body,blue) {
+      const trim=blue?0x52697b:0x836358,paint=blue?0x83948c:0xad9272;
+      const id=blue?0x1986d6:0xcf3b31, stripe=blue?0x51c6ff:0xff7761;
+      const steel=0x535b5a,edge=0x88908b,black=0x171d22,rubber=0x191a1a,pi=Math.PI;
+      const mount=(parent,parts,turn=0)=>{
+        for(const [g,m,shadow] of parts){
+          const piece=new THREE.Mesh(g,m);
+          piece.castShadow=shadow;piece.receiveShadow=true;piece.rotation.y=turn;parent.add(piece);
+        }
+      };
+      const hull=forgeScoutParts('hull/'+blue,(p,c,h,f)=>{
+        // Keel, faceted front glacis, cabin and roof lip.
+        h(steel,[[.36,.48,-1.23,1.3,.13],[.62,.74,-1.53,1.64,.18],[.88,.78,-1.53,1.68,.16]]);
+        h(paint,[[.65,.72,-1.47,1.60,.13],[.95,.84,-1.56,1.72,.15],[1.08,.89,-1.54,1.63,.16],[1.19,.86,-1.49,.93,.16]],'camo');
+        h(paint,[[1.10,.87,-1.5,.94,.12],[1.22,.87,-1.51,.89,.12],[1.60,.76,-1.38,.668,.09],[1.66,.70,-1.34,.616,.09]],'camo');
+        h(trim,[[1.61,.77,-1.41,.69,.11],[1.67,.72,-1.38,.63,.11]]);
+        p(black,0,.89,1.715,1.06,.34,.075);
+        for(let i=-4;i<=4;i++)p(steel,i*.112,.89,1.764,.047,.274,.054);
+        p(black,0,.62,1.72,1.86,.16,.19);
+        p(steel,0,.51,1.60,.86,.22,.12,-.38);
+        p(edge,0,.64,1.83,.44,.07,.03);
+        p(black,0,.64,1.85,.34,.037,.025);
+        // Roof grilles, ramp, door locks and a strapped stowage box.
+        p(black,0,1.03,-1.53,1.31,.86,.09);
+        p(trim,0,1.03,-1.59,1.25,.81,.045);
+        p(black,0,1.03,-1.62,.026,.81,.035);
+        p(black,.33,1.68,-1.05,.54,.03,.47);
+        for(let j=0;j<7;j++)p(steel,.33,1.71,-1.235+j*.061,.48,.035,.026);
+        p(0x6e7254,-.30,1.76,-1.03,.51,.18,.45);
+        for(const s of [-1,1]){
+          p(black,-.30+s*.15,1.77,-1.03,.055,.2,.48);
+          // Split windshield at the same rake as the cabin.
+          p(black,s*.337,1.414,.798,.66,.36,.044,-.53);
+          p(0x275069,s*.337,1.416,.829,.573,.28,.024,-.53,0,0,'glass');
+          p(0x6895a6,s*.337,1.50,.792,.55,.029,.017,-.53,0,0,'glass');
+          p(black,s*.382,1.36,.88,.38,.019,.018,-.53,0,s*.15);
+          // Piano hinges, ballistic side glazing and removable skirt plates.
+          for(const z of [-.83,.19]){
+            p(black,s*.832,1.38,z,.037,.444,.96,0,0,s*.28);
+            p(trim,s*.849,1.38,z,.028,.419,.92,0,0,s*.28);
+            p(black,s*.842,1.464,z,.041,.196,.71,0,0,s*.28);
+            p(0x284e5e,s*.867,1.466,z,.016,.148,.624,0,0,s*.28,'glass');
+            p(steel,s*.916,1.274,z-.25,.035,.036,.18);
+            p(id,s*.924,1.226,z,.032,.09,.90);
+          }
+          p(steel,s*.951,1.012,-.04,.396,.097,2.93);
+          for(const z of [-1.03,1.03]){
+            p(black,s*.964,.954,z,.43,.056,.78);
+            for(const k of [-1,1])p(trim,s*.96,.875,z+k*.456,.41,.085,.29,k*.69);
+            c(black,.03,.48,z,.138,1.89,.138,0,0,pi/2);
+            p(steel,s*.691,.574,z,.091,.445,.128,0,0,-s*.38);
+            c(edge,s*.731,.643,z,.079,.39,.079,0,0,-s*.38);
+          }
+          p(black,s*.846,.737,0,.339,.443,.80);
+          p(trim,s*.998,.742,0,.083,.373,.746);
+          p(id,s*1.046,.743,0,.023,.314,.686);
+          for(const sign of [-1,1])p(0xe3e6d7,s*1.064,.74+sign*.062,.018,.017,.046,.25,sign*.53);
+          for(const z of [-.29,.29]) for(const y of [.62,.87]) p(edge,s*1.064,y,z,.018,.038,.038);
+          p(black,s*.912,.48,0,.288,.057,.8);
+          // LED clusters, amber corners, protected towing lugs and rear lamps.
+          p(black,s*.681,.903,1.676,.337,.223,.127);
+          p(0xfff0c8,s*.65,.918,1.75,.189,.09,.027,0,0,0,'lamp');
+          p(0xff9f3a,s*.791,.917,1.748,.047,.082,.024,0,0,0,'lamp');
+          p(steel,s*.548,.799,1.814,.056,.406,.073);
+          p(steel,s*.687,1.022,1.75,.336,.045,.092);
+          p(0xb56535,s*.668,.562,1.821,.079,.156,.091);
+          p(black,s*.695,.882,-1.55,.19,.29,.1);
+          p(0xe6362e,s*.695,.918,-1.613,.149,.094,.022,0,0,0,'lamp');
+          for(const y of [.75,1.30])p(steel,s*.533,y,-1.643,.203,.064,.05);
+          p(black,s*.221,1.215,-1.639,.32,.167,.041);
+          p(0x254351,s*.221,1.22,-1.667,.26,.107,.024,0,0,0,'glass');
+          // Vents on the sloping hood and faction identification.
+          p(black,s*.362,1.151,1.257,.38,.025,.37,.158);
+          for(let j=0;j<5;j++)p(steel,s*.362,1.187-.011*j,1.126+.065*j,.344,.026,.028,.158);
+          p(id,s*.11,1.155,1.247,.109,.022,.672,.158);
+          p(stripe,s*.11,1.115,1.56,.108,.026,.055,.158);
+        }
+        c(black,0,1.693,-.08,1.055,.071,1.055);
+        c(steel,-.623,1.719,-1.15,.121,.155,.121);
+      });
+      mount(body,hull);
+      const turret=new THREE.Group();turret.position.set(0,1.72,-.08);body.add(turret);
+      const gun=forgeScoutParts('gun/'+blue,(p,c,h)=>{
+        h(paint,[[.01,.46,-.53,.493,.105],[.158,.59,-.64,.558,.145],[.379,.465,-.56,.431,.123],[.405,.407,-.528,.384,.1]],'camo');
+        h(trim,[[.118,.283,.39,.675,.063],[.31,.241,.37,.629,.057]]);
+        c(black,0,.2,.81,.261,.48,.261,pi/2);
+        c(steel,0,.2,1.44,.145,1.42,.145,pi/2);
+        for(const z of [1.04,1.17,1.91])c(black,0,.2,z,.177,.058,.177,pi/2);
+        c(black,0,.2,2.159,.222,.323,.222,pi/2);
+        c(edge,0,.2,2.312,.226,.038,.226,pi/2);
+        c(0x07090b,0,.2,2.336,.15,.015,.15,pi/2);
+        c(black,-.191,.418,-.115,.414,.052,.414);
+        c(trim,-.191,.455,-.115,.36,.043,.36);
+        p(steel,-.191,.492,-.145,.15,.031,.052);
+        p(black,.243,.479,.096,.201,.194,.268);
+        p(0x428daf,.243,.477,.237,.149,.118,.028,0,0,0,'glass');
+        for(const s of [-1,1]){
+          p(id,s*.532,.248,-.108,.03,.137,.642,0,0,s*.504);
+          p(stripe,s*.537,.246,.006,.039,.123,.078,0,0,s*.504);
+          for(let i=0;i<3;i++){
+            c(black,s*(.392+i*.067),.267,.474-i*.091,.095,.20,.095,.92,s*.37);
+          }
+        }
+      });
+      mount(turret,gun);
+      const muzzle=part(G.cone,M.amber,.55,.95,.55,0,.2,2.68,pi/2);
+      muzzle.visible=false;turret.add(muzzle);
+      const antenna=new THREE.Group();antenna.position.set(-.623,1.764,-1.15);
+      antenna.add(cyl(M.gunTrim,.026,1.664,.026,0,.832,0));body.add(antenna);
+      // Local +X is the outside face. Mirror the left tyre beneath its X-axis pivot.
+      const wheelParts=forgeScoutParts('wheel',(p,c,h,f)=>{
+        const n=compactGPU?14:20;
+        const profile=[[-.19,.29],[-.178,.384],[-.125,.429],[.127,.429],[.185,.39],[.201,.286],[.185,.252]];
+        const point=([x,r],a)=>[x,r*Math.cos(a),r*Math.sin(a)];
+        for(let i=0;i<n;i++){
+          const a=2*pi*i/n,b=2*pi*(i+1)/n;
+          for(let k=1;k<profile.length;k++){
+            const aa=profile[k-1],bb=profile[k];
+            f(k===5?0x29292a:rubber,[point(aa,a),point(aa,b),point(bb,b),point(bb,a)],'rubber');
+          }
+          for(const side of [-1,1]){
+            const t=a+side*.038;
+            p(0x282929,side*.084,.432*Math.cos(t),.432*Math.sin(t),.178,.052,compactGPU?.105:.077,t,side*.29,0,'rubber');
+          }
+        }
+        c(steel,0,0,0,.55,.376,.55,0,0,pi/2);
+        c(black,.189,0,0,.464,.035,.464,0,0,pi/2);
+        c(edge,.208,0,0,.36,.039,.36,0,0,pi/2);
+        c(steel,.234,0,0,.188,.073,.188,0,0,pi/2);
+        for(let i=0;i<8;i++){
+          const a=i*pi/4;
+          p(black,.232,.14*Math.cos(a),.14*Math.sin(a),.035,.036,.036,a);
+        }
+      });
+      const wheels=[];
+      for(const side of [-1,1]) for(const z of [-1.03,1.03]){
+        const pivot=new THREE.Group();
+        pivot.position.set(side*.956,.46,z);
+        mount(pivot,wheelParts,side<0?pi:0);
+        wheels.push(pivot); body.add(pivot);
+      }
+      return {turret,antenna,muzzle,wheels};
+    }
+
     function createUnitMesh(kind, team, starLv = 0) {
       const root = new THREE.Group();
       const body = new THREE.Group();
@@ -1115,202 +1693,15 @@ body[data-paused=yes] #pausedFlag{display:block}
       let rotor = null, tailRotor = null, muzzle = null, wheels = [];
       let legL = null, legR = null, gunGroup = null, turret = null, navDot = null, antenna = null;
 
+      let fieldRig = null;
       if (kind === 'melee' || kind === 'ranged' || kind === 'ninja' || kind === 'sniper' || kind === 'flamer' || kind === 'bomber') {
-        const suitMat = kind === 'ninja' ? M.dark : kind === 'flamer' ? M.olive : fatigues;
-        const vestMat = kind === 'ninja' ? M.dark : kind === 'sniper' ? M.olive : armor;
-        const helmMat = kind === 'ninja' ? M.dark : kind === 'sniper' ? M.olive : primary;
-
-        // Articulated Left & Right Legs (pivots at hip for natural running stride!)
-        legL = new THREE.Group(); legL.position.set(-0.18, 0.72, 0);
-        legL.add(cyl(suitMat, 0.25, 0.44, 0.25, 0, -0.22, 0));
-        legL.add(box(armor, 0.22, 0.14, 0.14, 0, -0.34, 0.11)); // knee pad
-        legL.add(box(M.dark, 0.24, 0.2, 0.36, 0, -0.62, 0.06)); // tactical boot
-        body.add(legL);
-
-        legR = new THREE.Group(); legR.position.set(0.18, 0.72, 0);
-        legR.add(cyl(suitMat, 0.25, 0.44, 0.25, 0, -0.22, 0));
-        legR.add(box(armor, 0.22, 0.14, 0.14, 0, -0.34, 0.11));
-        legR.add(box(M.dark, 0.24, 0.2, 0.36, 0, -0.62, 0.06));
-        body.add(legR);
-
-        // Tactical Waist Belt + Pouches + Pelvis
-        body.add(box(suitMat, 0.62, 0.2, 0.38, 0, 0.74, 0));
-        body.add(box(M.dark, 0.68, 0.12, 0.44, 0, 0.82, 0));
-        body.add(box(M.desertTan, 0.18, 0.18, 0.14, -0.22, 0.8, 0.22));
-        body.add(box(M.desertTan, 0.18, 0.18, 0.14, 0.22, 0.8, 0.22));
-
-        // Torso + Angled Plate-Carrier Vest + Shoulder Pads
-        body.add(box(suitMat, 0.64, 0.56, 0.38, 0, 1.12, 0));
-        body.add(box(vestMat, 0.68, 0.46, 0.46, 0, 1.14, 0.02));
-        body.add(box(primary, 0.54, 0.18, 0.5, 0, 1.18, 0.02)); // chest rig band
-        body.add(box(accent, 0.18, 0.1, 0.04, 0, 1.24, 0.26));  // faction patch
-        // Shoulder pads
-        body.add(sph(vestMat, 0.28, 0.24, 0.28, -0.4, 1.32, 0));
-        body.add(sph(vestMat, 0.28, 0.24, 0.28, 0.4, 1.32, 0));
-
-        // Role-specific Back Gear
-        if (kind === 'flamer') {
-          body.add(cyl(M.fire, 0.24, 0.66, 0.24, -0.15, 1.15, -0.32));
-          body.add(cyl(M.fire, 0.24, 0.66, 0.24, 0.15, 1.15, -0.32));
-          body.add(cyl(M.barrelBand, 0.26, 0.12, 0.26, -0.15, 1.26, -0.32));
-          body.add(cyl(M.barrelBand, 0.26, 0.12, 0.26, 0.15, 1.26, -0.32));
-          body.add(box(M.gunTrim, 0.42, 0.12, 0.14, 0, 1.48, -0.32));
-        } else if (kind === 'sniper') {
-          // Ghillie shoulder drape + rolled mat
-          body.add(box(M.olive, 0.78, 0.2, 0.56, 0, 1.38, -0.08));
-          body.add(cyl(M.khaki, 0.22, 0.58, 0.22, 0, 1.02, -0.28, 0, 0, Math.PI / 2));
-        } else if (kind === 'bomber') {
-          // Heavy mortar shell rack backpack
-          body.add(box(M.olive, 0.56, 0.52, 0.28, 0, 1.14, -0.3));
-          body.add(cyl(M.gunTrim, 0.14, 0.34, 0.14, -0.15, 1.44, -0.3));
-          body.add(cyl(M.gunTrim, 0.14, 0.34, 0.14, 0.15, 1.44, -0.3));
-        } else {
-          // Standard tactical backpack
-          body.add(box(M.desertTan, 0.46, 0.44, 0.24, 0, 1.14, -0.28));
-          body.add(box(M.dark, 0.38, 0.16, 0.27, 0, 1.0, -0.29));
-        }
-
-        // Neck + Rounded Head + Sculpted FAST Tactical Helmet + Comms Headset
-        body.add(cyl(M.skin, 0.22, 0.16, 0.22, 0, 1.42, 0));
-        body.add(sph(M.skin, 0.46, 0.48, 0.44, 0, 1.66, 0));
-        // Contoured Helmet Dome + Brim + Earcups
-        body.add(part(G.dome, helmMat, 0.58, 0.52, 0.58, 0, 1.68, -0.02));
-        body.add(box(helmMat, 0.54, 0.08, 0.16, 0, 1.78, 0.25)); // brim
-        body.add(box(M.dark, 0.12, 0.18, 0.18, -0.26, 1.64, -0.02)); // headset L
-        body.add(box(M.dark, 0.12, 0.18, 0.18, 0.26, 1.64, -0.02));  // headset R
-
-        // Eyes / Visor / Quad-NVG Goggles
-        if (kind === 'ninja') {
-          body.add(box(M.dark, 0.36, 0.18, 0.26, 0, 1.62, 0.16)); // balaclava lower face
-          body.add(box(M.dark, 0.42, 0.12, 0.16, 0, 1.72, 0.23)); // NVG mount
-          // Glowing quad-lens NVGs!
-          [-0.14, -0.05, 0.05, 0.14].forEach(nx => body.add(cyl(accent, 0.075, 0.14, 0.075, nx, 1.71, 0.31, Math.PI / 2, 0, 0)));
-        } else if (kind === 'flamer') {
-          body.add(box(M.dark, 0.4, 0.24, 0.18, 0, 1.62, 0.2)); // respirator mask
-          body.add(box(M.glass, 0.36, 0.15, 0.1, 0, 1.69, 0.25)); // visor
-          body.add(cyl(M.gunTrim, 0.14, 0.14, 0.14, 0, 1.54, 0.29, Math.PI / 2, 0, 0)); // filter
-        } else {
-          // Crisp realistic face plate (brows, eyes, nose shadow, jaw stubble) + helmet brow goggles
-          const facePlate = new THREE.Mesh(G.plane, M.faceFront);
-          facePlate.scale.set(0.32, 0.30, 1);
-          facePlate.position.set(0, 1.65, 0.232);
-          body.add(facePlate);
-          body.add(box(M.glass, 0.44, 0.11, 0.1, 0, 1.81, 0.22)); // tactical goggles pushed onto helmet
-          body.add(box(M.dark, 0.14, 0.1, 0.08, 0, 1.88, 0.24)); // NVG bracket
-          if (kind === 'sniper') {
-            body.add(box(M.olive, 0.62, 0.14, 0.62, 0, 1.78, -0.02)); // boonie camo brim
-          }
-        }
-
-        // Articulated Firing Arms + Detailed Multi-Part Weapons (group recoils on shot!)
-        gunGroup = new THREE.Group();
-        gunGroup.position.set(0.02, 1.08, 0.1);
-        // Right firing arm & Left support arm gripping forward
-        gunGroup.add(cyl(suitMat, 0.2, 0.46, 0.2, 0.34, 0.06, 0.16, 1.25, 0, -0.15));
-        gunGroup.add(sph(M.dark, 0.16, 0.16, 0.16, 0.32, 0.02, 0.38)); // glove R
-        gunGroup.add(cyl(suitMat, 0.19, 0.56, 0.19, -0.22, 0.08, 0.32, 1.32, 0, 0.72));
-        gunGroup.add(sph(M.dark, 0.16, 0.16, 0.16, 0.16, -0.02, 0.62)); // glove L
-
-        if (kind === 'sniper') {
-          // Barrett-style anti-materiel sniper rifle + scope + suppressor + bipod!
-          gunGroup.add(box(M.desertTan, 0.12, 0.2, 0.48, 0.28, -0.02, 0.12)); // stock
-          gunGroup.add(box(M.gun, 0.13, 0.18, 0.55, 0.28, 0.0, 0.52)); // receiver
-          gunGroup.add(box(M.dark, 0.09, 0.22, 0.18, 0.28, -0.18, 0.48)); // mag
-          gunGroup.add(cyl(M.gunTrim, 0.065, 1.15, 0.065, 0.28, 0.02, 1.26, Math.PI / 2, 0, 0)); // long barrel
-          gunGroup.add(cyl(M.gun, 0.11, 0.34, 0.11, 0.28, 0.02, 1.88, Math.PI / 2, 0, 0)); // suppressor
-          gunGroup.add(cyl(M.gun, 0.12, 0.48, 0.12, 0.28, 0.17, 0.54, Math.PI / 2, 0, 0)); // telescopic scope
-          gunGroup.add(box(M.gunTrim, 0.04, 0.26, 0.04, 0.18, -0.14, 1.05, 0, 0, -0.4));
-          gunGroup.add(box(M.gunTrim, 0.04, 0.26, 0.04, 0.38, -0.14, 1.05, 0, 0, 0.4));
-          muzzle = part(G.cone, M.amber, 0.34, 0.72, 0.34, 0.28, 0.02, 2.35, Math.PI / 2, 0, 0);
-        } else if (kind === 'ranged') {
-          // Heavy Squad Machine Gun (LMG) with drum ammo box & vented barrel!
-          gunGroup.add(box(M.gun, 0.14, 0.22, 0.38, 0.28, -0.02, 0.18)); // stock
-          gunGroup.add(box(M.gunTrim, 0.18, 0.22, 0.62, 0.28, 0.02, 0.58)); // receiver
-          gunGroup.add(box(M.olive, 0.26, 0.26, 0.24, 0.14, -0.14, 0.52)); // ammo box
-          gunGroup.add(cyl(M.gun, 0.1, 0.75, 0.1, 0.28, 0.04, 1.18, Math.PI / 2, 0, 0)); // heavy barrel
-          gunGroup.add(box(M.gunTrim, 0.05, 0.34, 0.05, 0.18, -0.16, 1.05, 0, 0, -0.35));
-          gunGroup.add(box(M.gunTrim, 0.05, 0.34, 0.05, 0.38, -0.16, 1.05, 0, 0, 0.35));
-          muzzle = part(G.cone, M.amber, 0.36, 0.6, 0.36, 0.28, 0.04, 1.82, Math.PI / 2, 0, 0);
-        } else if (kind === 'bomber') {
-          // Tripod Steel Mortar Tube + Baseplate!
-          const tube = cyl(M.gun, 0.3, 1.25, 0.3, 0.24, 0.22, 0.48, 0.48, 0, 0);
-          gunGroup.add(tube);
-          gunGroup.add(cyl(M.gunTrim, 0.36, 0.12, 0.36, 0.24, 0.72, 0.74, 0.48, 0, 0)); // muzzle collar
-          gunGroup.add(cyl(M.dark, 0.52, 0.1, 0.52, 0.24, -0.35, 0.22)); // baseplate
-          gunGroup.add(box(M.gunTrim, 0.06, 0.7, 0.06, 0.04, 0.0, 0.58, -0.25, 0, 0.28)); // bipod L
-          gunGroup.add(box(M.gunTrim, 0.06, 0.7, 0.06, 0.44, 0.0, 0.58, -0.25, 0, -0.28)); // bipod R
-          muzzle = part(G.sphere, M.fire, 0.48, 0.48, 0.48, 0.24, 0.85, 0.82);
-        } else if (kind === 'flamer') {
-          // Heavy Flamethrower Nozzle + Pilot Flame!
-          gunGroup.add(box(M.gun, 0.18, 0.2, 0.72, 0.28, 0.0, 0.48));
-          gunGroup.add(cyl(M.gunTrim, 0.11, 0.56, 0.11, 0.28, 0.0, 1.02, Math.PI / 2, 0, 0));
-          gunGroup.add(sph(M.blueLight, 0.14, 0.14, 0.14, 0.28, 0.02, 1.35)); // blue pilot spark
-          muzzle = part(G.cone, M.fire, 0.48, 1.05, 0.48, 0.28, 0.02, 1.85, Math.PI / 2, 0, 0);
-        } else {
-          // Assault Carbine / Spec-Ops Suppressed SMG
-          gunGroup.add(box(M.dark, 0.1, 0.18, 0.34, 0.28, -0.02, 0.18)); // stock
-          gunGroup.add(box(M.gun, 0.12, 0.18, 0.5, 0.28, 0.02, 0.5)); // receiver
-          gunGroup.add(box(M.dark, 0.08, 0.24, 0.12, 0.28, -0.16, 0.54, 0.25, 0, 0)); // curved mag
-          gunGroup.add(cyl(M.gunTrim, 0.06, 0.48, 0.06, 0.28, 0.04, 0.96, Math.PI / 2, 0, 0)); // barrel
-          gunGroup.add(box(M.gunTrim, 0.08, 0.09, 0.12, 0.28, 0.15, 0.5)); // holo sight
-          if (kind === 'ninja') gunGroup.add(cyl(M.gun, 0.1, 0.26, 0.1, 0.28, 0.04, 1.28, Math.PI / 2, 0, 0));
-          muzzle = part(G.cone, M.amber, 0.28, 0.52, 0.28, 0.28, 0.04, kind === 'ninja' ? 1.62 : 1.38, Math.PI / 2, 0, 0);
-        }
-        muzzle.visible = false;
-        gunGroup.add(muzzle);
-        body.add(gunGroup);
+        fieldRig=makeFieldTrooper(body,kind,primary,armor,accent,fatigues);
+        legL=fieldRig.legs[0].hip;
+        legR=fieldRig.legs[1].hip;
+        gunGroup=fieldRig.gun;
+        muzzle=fieldRig.muzzle;
       } else if (kind === 'cavalry') {
-        // Detailed Modern Armored APC / Infantry Fighting Vehicle!
-        // Lower armored tub + side skirts + wheel arches
-        body.add(box(armor, 1.88, 0.56, 3.0, 0, 0.72, 0));
-        // Sloped front glacis hood plate
-        body.add(box(primary, 1.72, 0.52, 1.12, 0, 0.96, 1.18, 0.32, 0, 0));
-        // Armored engine grille + front bullbar bumper
-        body.add(box(M.dark, 1.12, 0.28, 0.12, 0, 0.9, 1.68));
-        body.add(box(M.gun, 1.82, 0.16, 0.18, 0, 0.62, 1.66));
-        body.add(box(M.gun, 0.12, 0.42, 0.12, -0.58, 0.78, 1.7));
-        body.add(box(M.gun, 0.12, 0.42, 0.12, 0.58, 0.78, 1.7));
-        // Twin glowing LED headlights & red taillights
-        body.add(box(M.headlight, 0.28, 0.16, 0.08, -0.64, 0.88, 1.68));
-        body.add(box(M.headlight, 0.28, 0.16, 0.08, 0.64, 0.88, 1.68));
-        body.add(box(M.taillight, 0.28, 0.14, 0.08, -0.64, 0.88, -1.52));
-        body.add(box(M.taillight, 0.28, 0.14, 0.08, 0.64, 0.88, -1.52));
-
-        // Sloped upper crew cabin + armored windshield + faction stripe
-        body.add(box(primary, 1.68, 0.66, 2.02, 0, 1.32, -0.32));
-        body.add(box(M.glass, 1.4, 0.36, 0.12, 0, 1.34, 0.72, -0.22, 0, 0));
-        body.add(box(accent, 1.74, 0.14, 1.4, 0, 1.18, -0.36)); // tactical side ID stripe
-        // Rear spare tire + ramp door seam
-        const spare = cyl(M.tire, 0.76, 0.28, 0.76, 0, 1.05, -1.62, Math.PI / 2, 0, 0); body.add(spare);
-        body.add(cyl(M.rim, 0.38, 0.31, 0.38, 0, 1.05, -1.62, Math.PI / 2, 0, 0));
-        // Roof equipment rack + radio whip antenna
-        body.add(box(M.olive, 0.56, 0.22, 0.56, -0.42, 1.74, -0.92));
-        antenna = cyl(M.gunTrim, 0.04, 1.85, 0.04, -0.66, 2.48, -1.12);
-        body.add(antenna);
-
-        // Elevated Turret with Autocannon, Mantlet & Smoke Launchers
-        turret = new THREE.Group();
-        turret.position.set(0, 1.72, -0.08);
-        turret.add(part(G.cyl6, armor, 1.08, 0.42, 1.18, 0, 0.16, 0));
-        turret.add(box(primary, 0.62, 0.28, 0.44, 0, 0.18, 0.52)); // mantlet
-        turret.add(cyl(M.dark, 0.44, 0.14, 0.44, -0.22, 0.42, -0.18)); // hatch
-        turret.add(cyl(M.gun, 0.16, 1.65, 0.16, 0, 0.2, 1.38, Math.PI / 2, 0, 0)); // cannon barrel
-        turret.add(cyl(M.gunTrim, 0.24, 0.22, 0.24, 0, 0.2, 2.2, Math.PI / 2, 0, 0)); // muzzle brake
-        turret.add(box(M.gunTrim, 0.16, 0.14, 0.22, -0.5, 0.24, 0.28, -0.3, -0.3, 0)); // smoke L
-        turret.add(box(M.gunTrim, 0.16, 0.14, 0.22, 0.5, 0.24, 0.28, -0.3, 0.3, 0));  // smoke R
-        muzzle = part(G.cone, M.amber, 0.55, 0.95, 0.55, 0, 0.2, 2.68, Math.PI / 2, 0, 0);
-        muzzle.visible = false; turret.add(muzzle);
-        body.add(turret);
-
-        // 4 Oversized Off-Road Rubber Tires with Silver Wheel Hubs!
-        [[-0.98, 0.96], [0.98, 0.96], [-0.98, -0.96], [0.98, -0.96]].forEach(([wx, wz]) => {
-          const wg = new THREE.Group();
-          wg.position.set(wx, 0.46, wz);
-          wg.add(cyl(M.tire, 0.92, 0.42, 0.92, 0, 0, 0, 0, 0, Math.PI / 2));
-          wg.add(cyl(M.rim, 0.48, 0.45, 0.48, 0, 0, 0, 0, 0, Math.PI / 2));
-          wg.add(box(M.dark, 0.48, 0.1, 0.42, 0, 0, 0));
-          wheels.push(wg); body.add(wg);
-        });
+        ({turret, antenna, muzzle, wheels} = assembleScoutCar(body, isBlue));
       } else if (kind === 'wall') {
         // Realistic Curved Stacked Sandbag Bunker with Wooden Stakes!
         for (let r = 0; r < 3; r++) {
@@ -1417,7 +1808,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       hpGroup.visible = false;
       root.add(hpGroup);
 
-      return { root, body, rotor, tailRotor, muzzle, wheels, legL, legR, gunGroup, turret, navDot, antenna, hpGroup, hpFill, hpW: bw };
+      return { root, body, rotor, tailRotor, muzzle, wheels, legL, legR, gunGroup, fieldRig, turret, navDot, antenna, hpGroup, hpFill, hpW: bw };
     }
 
     function createBarrelMesh() {
@@ -1953,7 +2344,8 @@ body[data-paused=yes] #pausedFlag{display:block}
           const u = spawnUnit(type === 'warden' ? 'dragon' : type, 'red',
             wx(x + (i % 2) * offset), wz(z + (end - z) * i / Math.max(1, count - 1)), true);
           if (type === 'warden') {
-            Object.assign(u, {warden: true, hp: 4450, maxHp: 4450, dmg: 37, atkCd: 1.05, r: 2.18, speed: 2.58});
+            const hull = activeElite() ? 5300 : 4450;
+            Object.assign(u, {warden: true, hp: hull, maxHp: hull, dmg: 37, atkCd: 1.05, r: 2.18, speed: 2.58});
           }
           batch.push(u);
         }
@@ -2007,11 +2399,52 @@ body[data-paused=yes] #pausedFlag{display:block}
         {at:36,name:'熔炉指挥机',y:.53,rows:[['warden',1,.9,.5],['sniper',3,.94,.24,.76,.025],['cavalry',3,.73,.28,.72],['flamer',2,.85,.18,.82]]}
       ]
     });
+    // Elite overlays use the same normalized rows as the original campaign.
+    // Do not edit the shared opening or waves: either difficulty can be replayed.
+    const ELITE_OPS = {
+      1: {name:'哨站重炮', brief:'后排增设双炮，分散突入', armor:1.08,
+          opening:[['bomber',2,.92,.22,.78]], reserve:[['soldier',1,.86,.5]]},
+      2: {name:'铁骑夹击', brief:'两翼增派装甲车，分兵拦截', armor:1.10,
+          opening:[['cavalry',2,.71,.075,.925],['bomber',1,.94,.5]], reserve:[['cavalry',2,.85,.13,.87]]},
+      3: {name:'猎手伏击', brief:'特种兵突袭两翼，守住炮位', armor:1.12,
+          opening:[['ninja',2,.69,.09,.91]], reserve:[['ninja',2,.77,.12,.88]]},
+      4: {name:'双翼封锁', brief:'两架武直压境，保护狙击手', armor:1.12,
+          opening:[['dragon',1,.76,.84]], reserve:[['sniper',2,.82,.16,.84]]},
+      5: {name:'纵深火网', brief:'狙击火网掩护装甲增援', armor:1.13,
+          opening:[['sniper',2,.955,.37,.63]], reserve:[['cavalry',2,.78,.32,.68]]},
+      6: {name:'谷口突围', brief:'中路装甲提前，留意两翼炮火', armor:1.14,
+          opening:[['flamer',2,.75,.43,.57],['sniper',2,.95,.27,.73]],
+          waves:[{at:13,extra:[['bomber',2,.70,.22,.78]]}]},
+      7: {name:'极夜奔袭', brief:'北线混编突袭，南线提前空援', armor:1.15,
+          opening:[['archer',2,.63,.095,.905]],
+          waves:[{at:12,extra:[['cavalry',2,.75,.16,.32]]},
+                 {at:26,extra:[['sniper',2,.81,.56,.90]]}]},
+      8: {name:'熔炉禁卫', brief:'护卫提前，指挥机加装重甲', armor:1.15,
+          opening:[['ninja',2,.71,.10,.90]],
+          waves:[{at:14,extra:[['flamer',2,.63,.3,.7]]},
+                 {at:30,extra:[['cavalry',2,.64,.12,.88]]}]}
+    };
+    function activeElite(lv = currentLevel) {
+      return mode === 'campaign' && eliteRun ? ELITE_OPS[lv] : null;
+    }
+    for (const cfg of LEVELS) {
+      const opening = cfg.build, reserve = cfg.reinforce;
+      cfg.build = () => {
+        const group = opening();
+        const op = activeElite(cfg.id);
+        return op ? group.concat(redSquad(op.opening)) : group;
+      };
+      if (reserve) cfg.reinforce = () => {
+        const group = reserve();
+        const op = activeElite(cfg.id);
+        return op ? group.concat(redSquad(op.reserve)) : group;
+      };
+    }
     let waveIndex = 0;
     function nextCampaignWave() {
       if (mode !== 'campaign') return null;
       const wave = LEVELS[currentLevel - 1]?.waves?.[waveIndex];
-      return wave ? {label: wave.name, at: wave.at, y: wave.y} : null;
+      return wave ? {label: wave.name, at: activeElite()?.waves?.[waveIndex]?.at ?? wave.at, y: wave.y} : null;
     }
 
     // Entity Lifecycle
@@ -2019,6 +2452,10 @@ body[data-paused=yes] #pausedFlag{display:block}
       const spec = getType(typeId);
       const starLv = team === 'blue' && mode !== 'challenge' ? getUpgradeLv(typeId) : 0;
       const st = getUpgradedStats(spec, starLv);
+      // Also applies when replay restores the opening from its saved blueprint.
+      if (team === 'red' && spec.kind !== 'wall' && activeElite()) {
+        st.hp = Math.round(st.hp * activeElite().armor);
+      }
       const m = createUnitMesh(spec.kind, team, starLv);
       stageUnitParts(m);
       m.root.position.set(x, 0, z);
@@ -2158,6 +2595,7 @@ body[data-paused=yes] #pausedFlag{display:block}
           if (u.team === 'red') battleCounters++;
         }
       }
+      if(orderKind==='guard' && mode==='campaign' && battleElapsed<orderUntil && u.team==='blue' && u.kind!=='wall')dmg*=.65;
       u.hp -= dmg;
       u.hitFlash = 0.08;
       if (u.hp <= 0) {
@@ -2283,7 +2721,237 @@ body[data-paused=yes] #pausedFlag{display:block}
 
     // Campaign UI. Player progress stays in the existing save slot.
     const ui = id => document.getElementById(id);
-    const limitSupport = () => mode === 'campaign' && currentLevel >= 6;
+    // Campaign mastery is independent of the base save shared with the 2D game.
+    let eliteRun = false, orderUsed = false, orderUntil = 0, orderKind = '';
+    const progressKey='sketch_legion_3d_career_v1', hq=ui('hq');
+    const ORDERS = [
+      {id:'heal',stars:1,title:'战地急救',short:'急救',effect:'即时恢复 22%',text:'为受伤的作战单位恢复最大生命的 22%。全员满血时不会消耗。',icon:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z',color:'#76efc9',duration:0},
+      {id:'guard',stars:4,title:'掩护推进',short:'掩护',effect:'减伤 35% · 7 秒',text:'全军受到的伤害降低 35%，持续 7 秒。适合扛住增援的第一轮齐射。',icon:'M12 2 21 6v6q0 5-9 10Q3 17 3 12V6Z',color:'#68dafa',duration:7},
+      {id:'rush',stars:8,title:'火力全开',short:'急攻',effect:'攻速 +55% · 6 秒',text:'攻击冷却恢复加快 55%，持续 6 秒。等敌人进入射程再下令。',icon:'M14 1 4 14h6l-1 9 11-14h-7Z',color:'#ffc465',duration:6}
+    ];
+    function readProgress(){
+      let src={};
+      try{src=JSON.parse(localStorage.getItem(progressKey)||'{}')||{}}catch{}
+      const times={};
+      for(const l of LEVELS)for(const tag of ['N','E']){
+        const val=src?.times?.[tag+l.id];
+        if(Number.isFinite(val)&&val>0)times[tag+l.id]=val;
+      }
+      return {times,order:ORDERS.find(o=>o.id===src.order)?.id||'heal'};
+    }
+    const profile=readProgress();
+    const starsEarned=()=>LEVELS.reduce((count,l)=>count+Math.min(3,Math.max(0,Number(stageStars[l.id])||0)),0);
+    const medals=()=>LEVELS.filter(l=>profile.times['E'+l.id]).length;
+    const rankTitle=()=>medals()===8?'全境统帅':medals()>=5?'战区王牌':medals()>=2?'精英队长':medals()?'破阵先锋':starsEarned()?'前线指挥官':'见习指挥官';
+    const saveProfile=()=>{try{localStorage.setItem(progressKey,JSON.stringify(profile))}catch{}};
+    const chosenOrder=()=>ORDERS.find(o=>o.id===profile.order && starsEarned()>=o.stars) || (starsEarned()?ORDERS[0]:null);
+    function paintHQ(){
+      ui('rankName').textContent=rankTitle();
+      ui('hqTotals').textContent='★ '+starsEarned()+' / 24　◆ '+medals()+' / 8';
+      ui('skillChoices').innerHTML='';
+      for(const o of ORDERS){
+        const lock=starsEarned()<o.stars, b=document.createElement('button');
+        b.setAttribute('aria-pressed',String(o===chosenOrder()));
+        b.disabled=lock;
+        b.innerHTML=`<b><svg viewBox="0 0 24 24"><path fill="${o.color}" d="${o.icon}"/></svg>${o.title}</b><small>${lock?'★ '+o.stars+' 解锁':o.effect}</small>`;
+        b.onclick=()=>{profile.order=o.id;saveProfile();paintHQ();syncOrder()};
+        ui('skillChoices').appendChild(b);
+      }
+      ui('orderExplain').textContent=chosenOrder()?.text||'在任一普通战役获得首颗星，解锁战地急救。';
+      ui('eliteGrid').innerHTML='';
+      for(const l of LEVELS){
+        const time=profile.times['E'+l.id],b=document.createElement('button');
+        b.disabled=!stageStars[l.id];b.title=ELITE_OPS[l.id].brief;
+        if(time)b.className='won';
+        b.innerHTML=`<b>${time?'◆':'0'+l.id}　${ELITE_OPS[l.id].name}</b><small>${b.disabled?'通过「'+l.name+'」':time?'最快 '+formatTime(time)+' · 再战':'挑战精英　→'}</small>`;
+        b.onclick=()=>{if(!stageStars[l.id])return;ensureAudio();hq.classList.add('hidden');startModal.classList.add('hidden');resultModal.classList.add('hidden');loadLevel(l.id,true)};
+        ui('eliteGrid').appendChild(b);
+      }
+    }
+    function refreshRank(){
+      ui('hqHomeInfo').textContent='★ '+starsEarned()+'　·　勋章 '+medals()+'/8';
+    }
+    function openHQ(){
+      if(phase==='battle' && startModal.classList.contains('hidden'))return;
+      paintHQ();hq.classList.remove('hidden');
+    }
+    function resetOrder(){
+      orderUsed=false;orderUntil=0;orderKind='';resetOrderFX();
+      ui('orderLive').textContent='';
+    }
+    function syncOrder(){
+      const o=chosenOrder(), b=ui('orderBtn');
+      ui('hqBtn').hidden=mode!=='campaign';
+      ui('hqBtn').textContent=o?'指令 · '+o.short:'指令';
+      b.hidden=mode!=='campaign'||phase!=='battle'||!o;
+      if(!o||b.hidden)return;
+      b.disabled=orderUsed;
+      b.textContent=orderUsed?'已用':o.short;
+      b.title=o.title+' · '+o.effect+' · C';
+    }
+    function issueOrder(){
+      const o=chosenOrder();
+      if(!o||mode!=='campaign'||phase!=='battle'||orderUsed||isAnyModalOpen())return;
+      const targets=units.filter(u=>u.hp>0&&u.team==='blue'&&u.kind!=='wall');
+      if(!targets.length)return;
+      if(o.id==='heal'){
+        const wounded=targets.filter(u=>u.hp<u.maxHp);
+        if(!wounded.length){showToast('全员满血，急救已保留');return}
+        for(const u of wounded)u.hp=Math.min(u.maxHp,u.hp+Math.round(u.maxHp*.22));
+      }
+      orderUsed=true;orderUntil=battleElapsed+o.duration;orderKind=o.id;
+      showOrderFX(o.id);syncOrder();showToast(o.title+' · '+o.effect);
+    }
+    function reportCareer(win,prior,stars,firstMedal){
+      const campaign=mode==='campaign';
+      ui('resultActions').hidden=!campaign;
+      ui('resultProgress').hidden=!campaign;
+      if(!campaign)return;
+      const key=(eliteRun?'E':'N')+currentLevel,record=profile.times[key];
+      const notices=[];
+      if(win){
+        if(!record||battleElapsed<record){profile.times[key]=battleElapsed;saveProfile()}
+        if(eliteRun){
+          ui('resultTitle').textContent=firstMedal?'精英首胜 · '+ELITE_OPS[currentLevel].name:'精英战区攻克';
+          if(firstMedal)notices.push('◆ 新勋章　·　首胜 +200');
+        }
+        const gains=ORDERS.filter(o=>o.stars>prior&&o.stars<=starsEarned());
+        if(gains.length)notices.push('解锁 '+gains.map(o=>o.title).join('、'));
+        if(!eliteRun&&stars>0 && !notices.length)notices.push('本关精英战已开放');
+        notices.push((record&&battleElapsed<record?'刷新纪录 ':'本关最快 ')+formatTime(profile.times[key]));
+      }else{
+        const threat=units.filter(u=>u.hp>0&&u.team==='red'&&u.kind!=='wall').sort((a,b)=>b.hp-a.hp)[0];
+        const option=threat&&UNIT_TYPES.find(t=>COUNTERS[t.id]?.includes(threat.typeId));
+        notices.push(option?'下局可用'+option.name+'克制'+getType(threat.typeId).name:'在军械库强化后可恢复开战阵型');
+      }
+      ui('resultProgress').textContent=notices.join('　·　');
+      ui('tryElite').hidden=!stageStars[currentLevel];
+      ui('tryElite').textContent=eliteRun?'返回普通关':'挑战精英';
+      ui('resultTactics').textContent=chosenOrder()?'选择指令':'指挥部';
+      refreshRank();renderLevelPills();
+    }
+    function bindCareer(){
+      ui('hqHome').onclick=ui('hqBtn').onclick=ui('resultTactics').onclick=openHQ;
+      ui('closeHQ').onclick=()=>hq.classList.add('hidden');
+      hq.onclick=e=>{if(e.target===hq)hq.classList.add('hidden')};
+      ui('orderBtn').onclick=issueOrder;
+      ui('tryElite').onclick=()=>{
+        if(mode!=='campaign'||!stageStars[currentLevel])return;
+        resultModal.classList.add('hidden');loadLevel(currentLevel,!eliteRun);
+      };
+      ui('afterArmory').onclick=()=>{
+        if(mode!=='campaign')return;
+        ensureAudio();renderArmory();armoryModal.classList.remove('hidden');
+      };
+    }
+
+    // A single screen-aligned point batch keeps the tactical marks readable in all camera modes.
+    // It is independent of the health bars, suppression chevrons and team tint.
+    let activeOrderFX = null;
+    let orderFXBatch = null;
+    function buildOrderFXBatch() {
+      const capacity = Math.max(MAX_UNITS + 80, FRIEND_MAX * 2);
+      const geo = new THREE.BufferGeometry();
+      const pos = new THREE.BufferAttribute(new Float32Array(capacity * 3), 3);
+      pos.setUsage(THREE.DynamicDrawUsage);
+      geo.setAttribute('position', pos);
+      geo.setDrawRange(0, 0);
+      function glyph(kind) {
+        const tile = document.createElement('canvas');
+        tile.width = tile.height = 96;
+        const g = tile.getContext('2d');
+        g.lineJoin = 'round';
+        g.lineCap = 'round';
+        g.beginPath();
+        if (kind === 'heal') {
+          g.moveTo(37,13); g.lineTo(59,13); g.lineTo(59,37); g.lineTo(83,37);
+          g.lineTo(83,59); g.lineTo(59,59); g.lineTo(59,83); g.lineTo(37,83);
+          g.lineTo(37,59); g.lineTo(13,59); g.lineTo(13,37); g.lineTo(37,37);
+        } else if (kind === 'rush') {
+          g.moveTo(48,9); g.lineTo(77,9); g.lineTo(56,39); g.lineTo(78,39);
+          g.lineTo(28,87); g.lineTo(38,56); g.lineTo(17,56);
+        } else {
+          g.moveTo(48,10); g.lineTo(81,22); g.lineTo(79,47);
+          g.quadraticCurveTo(78,69,48,86); g.quadraticCurveTo(18,69,17,47); g.lineTo(15,22);
+        }
+        g.closePath();
+        g.strokeStyle = '#071a2b'; g.lineWidth = 13; g.stroke();
+        g.fillStyle = kind === 'heal' ? '#50ffa9' : kind === 'rush' ? '#ffb643' : '#73edff';
+        g.fill();
+        if (kind === 'guard') {
+          g.beginPath(); g.moveTo(48,26); g.lineTo(67,33); g.lineTo(66,46);
+          g.quadraticCurveTo(65,59,48,70); g.quadraticCurveTo(31,59,30,46); g.lineTo(29,33);
+          g.closePath(); g.fillStyle = '#174669'; g.fill();
+        }
+        const tex = new THREE.CanvasTexture(tile);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+      const maps = { heal:glyph('heal'), rush:glyph('rush'), guard:glyph('guard') };
+      const mat = new THREE.PointsMaterial({ map:maps.heal, size:16, sizeAttenuation:false,
+        transparent:true, depthWrite:false, toneMapped:false, fog:false });
+      const points = new THREE.Points(geo, mat);
+      points.frustumCulled = false;
+      points.renderOrder = 4;
+      points.visible = false;
+      scene.add(points);
+      return { geo, pos, mat, maps, points, up:new THREE.Vector3(), forward:new THREE.Vector3() };
+    }
+
+    function resetOrderFX() {
+      activeOrderFX = null;
+      if (!orderFXBatch) return;
+      orderFXBatch.points.visible = false;
+      orderFXBatch.geo.setDrawRange(0,0);
+    }
+
+    function showOrderFX(kind) {
+      const duration = kind === 'heal' ? 1.48 : kind === 'rush' ? 6 : kind === 'guard' ? 7 : 0;
+      if (!duration || phase !== 'battle') return;
+      if (!orderFXBatch) orderFXBatch = buildOrderFXBatch();
+      // Instant healing cannot affect reinforcements arriving later.
+      const recipients = kind === 'heal' ? new Set(units.filter(u => u.team === 'blue' && u.hp > 0 && u.kind !== 'wall')) : null;
+      activeOrderFX = { kind, duration, start:battleElapsed, recipients };
+      orderFXBatch.mat.map = orderFXBatch.maps[kind];
+      updateOrderFX();
+    }
+
+    function updateOrderFX() {
+      const fx = activeOrderFX;
+      if (!fx) return;
+      const age = battleElapsed - fx.start;
+      if (phase !== 'battle' || age < 0 || age >= fx.duration) { resetOrderFX(); return; }
+      const { geo, pos, mat, points, up, forward } = orderFXBatch;
+      const healing = fx.kind === 'heal';
+      const pulse = Math.exp(-age * 3.6);
+      const fade = Math.min(1, (fx.duration - age) / (healing ? .52 : .32));
+      const density = units.length > 90 ? .83 : 1;
+      const wave = .5 + .5 * Math.cos(age * (fx.kind === 'rush' ? 8.4 : 4.2));
+      mat.opacity = fade * Math.min(1, healing ? .99 : .76 + .095 * wave + .24 * pulse);
+      mat.size = density * ((healing ? 16 : 13) + 6 * pulse + 1.2 * wave);
+      // Offset along the camera's up axis in CSS pixels. This keeps the icon clear of the
+      // health bar and pinned indicator even when looking straight down from the drone.
+      up.set(0,1,0).applyQuaternion(camera.quaternion);
+      forward.set(0,0,-1).applyQuaternion(camera.quaternion);
+      const worldPerPixel = 2 * Math.tan(camera.fov * Math.PI / 360) / Math.max(1,window.innerHeight);
+      const lift = mat.size * .5 + 2 + (healing ? 17 * (1 - Math.exp(-age * 1.8)) : 0);
+      let count = 0;
+      for (const u of units) {
+        if (u.team !== 'blue' || u.kind === 'wall' || u.hp <= 0 || (fx.recipients && !fx.recipients.has(u))) continue;
+        if (count >= pos.count) break;
+        const y = u.mesh.hpGroup.position.y;
+        const depth = (u.x-camera.position.x)*forward.x + (y-camera.position.y)*forward.y
+                    + (u.z-camera.position.z)*forward.z;
+        if (depth <= camera.near) continue;
+        const offset = (u.suppressed > 0 ? 1.03 : .16) + lift * depth * worldPerPixel;
+        pos.setXYZ(count++, u.x + up.x * offset, y + up.y * offset, u.z + up.z * offset);
+      }
+      points.visible = count > 0;
+      geo.setDrawRange(0,count);
+      if (count) pos.needsUpdate = true;
+    }
+
+    const limitSupport = () => mode === 'campaign' && (eliteRun||currentLevel>=6);
     let battleCounters = 0, reserveUsed = false, paused = false, simDebt = 0, hudAt = -1;
     let formationIndex = 0, pendingStroke = null, touchDown = null, brushEnd = null;
     let frameSeq = 0, sessionId = 0, lastRadarMs = 0;
@@ -2292,6 +2960,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     const lockedUnit = t => mode === 'campaign' && t.adLocked && !limitSupport() && !dragonUnlockedThisRound;
     const homeMission = () => LEVELS.find(l => !Number(stageStars[l.id])) || LEVELS[LEVELS.length-1];
     function updateCareer(){
+      refreshRank();
       const next = homeMission();
       const stars = LEVELS.reduce((n,l) => n + Math.min(3,Math.max(0,Number(stageStars[l.id])||0)),0);
       ui('nextMission').textContent = '战区 ' + String(next.id).padStart(2,'0') + '　' + next.name;
@@ -2346,10 +3015,10 @@ body[data-paused=yes] #pausedFlag{display:block}
           });
           const center=bounds.getCenter(new THREE.Vector3());
           const big=['cavalry','dragon','wall'].includes(t.kind);
-          if(!big) center.y+=.33;
+          if(!big) center.y+=.36;
           lens.position.copy(center).add(new THREE.Vector3(-13,big?7.5:3.2,big?12:17));
           lens.lookAt(center);
-          const span=big ? Math.max(...bounds.getSize(new THREE.Vector3()).toArray())*.466 : .91;
+          const span=big ? Math.max(...bounds.getSize(new THREE.Vector3()).toArray())*.466 : .74;
           lens.top=span;lens.bottom=-span;lens.right=span*w/h;lens.left=-lens.right;
           lens.updateProjectionMatrix();
           renderer.render(display,lens);
@@ -2376,13 +3045,14 @@ body[data-paused=yes] #pausedFlag{display:block}
       });
     }
     function refreshControls(){
+      document.body.dataset.elite=eliteRun?'yes':'no';syncOrder();
       document.body.dataset.mode=mode;
       document.body.dataset.phase=phase;
       document.body.dataset.paused=paused && phase==='battle'?'yes':'no';
       ui('modeCampaignBtn').setAttribute('aria-pressed',mode==='campaign');
       ui('modeSandboxBtn').setAttribute('aria-pressed',mode==='sandbox');
       ui('pauseBtn').textContent=paused?'继续':'暂停';
-      ui('supportBtn').hidden=limitSupport()&&phase==='prep';
+      ui('supportBtn').hidden=eliteRun||(limitSupport()&&phase==='prep');
       ui('supportBtn').disabled=limitSupport()&&reserveUsed;
       ui('supportBtn').textContent=limitSupport()?(reserveUsed?'已支援':'支援 · 1'):'支援';
       ui('supportHint').textContent=limitSupport()?'本局仅可二选一':'模拟支援';
@@ -2410,10 +3080,13 @@ body[data-paused=yes] #pausedFlag{display:block}
         '约 15 秒北侧突袭 · 32 秒南侧空援',
         '约 17 秒护卫进场 · 36 秒指挥机抵达'
       ];
-      hintPillEl.textContent=tips[currentLevel-1] || cfg.hint;
+      if(activeElite()){
+        stageTagEl.textContent='◆ '+activeElite().name;
+        hintPillEl.textContent=activeElite().brief+' · 无支援';
+      }else hintPillEl.textContent=tips[currentLevel-1] || cfg.hint;
     }
     function resetRound(){
-      resetInputState(); closeMenus(); sessionId++; simDebt=0; paused=false;
+      resetOrder(); resetInputState(); closeMenus(); sessionId++; simDebt=0; paused=false;
       battleCounters=0; waveIndex=0; reserveUsed=false; hudAt=-1; lastRadarMs=-1;
       screenShake=0; battleSpeed=1; camZoom=1; camYaw=camPitch=0;
       if(lockedUnit(getType(selectedTypeId)))selectedTypeId='soldier';
@@ -2540,6 +3213,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         c.beginPath();c.arc(w-12,y,6+((ts/70)%12),0,Math.PI*2);c.stroke();
       }else if(mode==='campaign')info=waveSpawned?'最后一波':'警戒红方增援';
       ui('waveInfo').textContent=phase==='battle'?info:'战斗结束';
+      ui('orderLive').textContent=phase==='battle'&&orderUntil>battleElapsed?chosenOrder().title+'　'+Math.ceil(orderUntil-battleElapsed)+'s':'';
       ui('suppressInfo').textContent='压制 '+battleCounters+' 次';
       ui('radarLabel').textContent=camMode==='drone'?'切回实地':'切换全景';
     }
@@ -2578,11 +3252,12 @@ body[data-paused=yes] #pausedFlag{display:block}
       });
       document.addEventListener('visibilitychange',()=>{if(document.hidden){resetInputState();setPaused(true)}});
       document.addEventListener('keydown',e=>{
-        if(e.key==='Escape'){guide.classList.add('hidden');closeMenus();if(iRun)stopIntro();return}
+        if(e.key==='Escape'){hq.classList.add('hidden');armoryModal.classList.add('hidden');guide.classList.add('hidden');closeMenus();if(iRun)stopIntro();return}
         if(isAnyModalOpen()||e.repeat||e.altKey)return;
         if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z' && phase==='prep'){e.preventDefault();undoStroke()}
         if(e.ctrlKey||e.metaKey)return;
         if(e.code==='Space'&&phase==='battle'){e.preventDefault();setPaused(!paused)}
+        if(e.code==='KeyC')issueOrder();
         if(e.code==='KeyF'&&phase==='battle')speedBtn.click();
         if(e.code==='Enter'&&phase==='prep' && !e.target.closest('button'))battleBtn.click();
       });
@@ -2619,7 +3294,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     }
     canvas.addEventListener('pointerleave',()=>cursorCircle.visible=false);
     function supportAction(dragon){
-      if(mode==='challenge'||phase==='ended'||isAnyModalOpen())return;
+      if(eliteRun||mode==='challenge'||phase==='ended'||isAnyModalOpen())return;
       if(limitSupport()){
         if(phase!=='battle'||reserveUsed)return;
         reserveUsed=true;refreshControls();
@@ -2638,7 +3313,8 @@ body[data-paused=yes] #pausedFlag{display:block}
     }
 
     // Loaders
-    function loadLevel(lv) {
+    function loadLevel(lv,asElite=false) {
+      eliteRun=!!(asElite && stageStars[lv] && ELITE_OPS[lv]);
       stopBattleBgm(0.3);
       mode = 'campaign'; currentLevel = lv; phase = 'prep';
       battleSpeed = 1; battleElapsed = 0; waveSpawned = false; dragonUnlockedThisRound = false;
@@ -2656,7 +3332,7 @@ body[data-paused=yes] #pausedFlag{display:block}
 
     function loadSandbox(preset = 'ninja_vs_dragon') {
       stopBattleBgm(0.3);
-      mode = 'sandbox'; phase = 'prep'; battleSpeed = 1; battleElapsed = 0;
+      eliteRun=false;mode = 'sandbox'; phase = 'prep'; battleSpeed = 1; battleElapsed = 0;
       waveSpawned = false; dragonUnlockedThisRound = true;
       camMode = 'drone'; camYaw = 0; camPitch = 0; camZoom = 1;
       newMission(); clearEntities(); blueprint=[]; blueprintBarrels=[]; inkBudget = 9999; erasing = false;
@@ -2687,7 +3363,7 @@ body[data-paused=yes] #pausedFlag{display:block}
 
     function loadChallenge(data) {
       stopBattleBgm(0.3);
-      mode = 'challenge'; phase = 'prep'; battleSpeed = 1; battleElapsed = 0;
+      eliteRun=false;mode = 'challenge'; phase = 'prep'; battleSpeed = 1; battleElapsed = 0;
       waveSpawned = false; dragonUnlockedThisRound = true;
       camMode = 'drone'; camYaw = 0; camPitch = 0; camZoom = 1;
       newMission(); clearEntities(); activeChallenger = data.name || '好友'; inkBudget = formationCost(data.units);
@@ -2813,7 +3489,7 @@ body[data-paused=yes] #pausedFlag{display:block}
 
     const introOverlayEl = document.getElementById('introOverlay');
     function isAnyModalOpen() {
-      return !guide.classList.contains('hidden') || (introOverlayEl && !introOverlayEl.classList.contains('hidden'))
+      return openBay() || !hq.classList.contains('hidden') || !guide.classList.contains('hidden') || (introOverlayEl && !introOverlayEl.classList.contains('hidden'))
         || !startModal.classList.contains('hidden')
         || !resultModal.classList.contains('hidden')
         || !armoryModal.classList.contains('hidden')
@@ -3087,7 +3763,8 @@ body[data-paused=yes] #pausedFlag{display:block}
         if (u.hp <= 0) continue;
         if (u.suppressed > 0) u.suppressed = Math.max(0, u.suppressReady - battleElapsed - 2);
         const pinned = u.suppressed > 0;
-        u.cd -= effDt * (pinned ? 0.72 : 1);
+        const rush=orderKind==='rush' && mode==='campaign' && battleElapsed<orderUntil && u.team==='blue';
+        u.cd -= effDt * (pinned ? 0.72 : 1) * (rush ? 1.55 : 1);
         u.hitFlash = Math.max(0, u.hitFlash - effDt);
         u.atkAnim = Math.max(0, u.atkAnim - effDt * 4);
         u.dustCd -= effDt;
@@ -3249,7 +3926,8 @@ body[data-paused=yes] #pausedFlag{display:block}
       const incoming = nextCampaignWave();
       if (incoming && blueLeft > 0 && (battleElapsed >= incoming.at || !redLeft)) {
         const waves = LEVELS[currentLevel - 1].waves;
-        const more = redSquad(waves[waveIndex].rows);
+        const extra = activeElite()?.waves?.[waveIndex]?.extra || [];
+        const more = redSquad(waves[waveIndex].rows.concat(extra));
         for (const u of more) {
           units.push(u);
           if (u.kind !== 'wall') redLeft++;
@@ -3259,7 +3937,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         waveSpawned = waveIndex === waves.length;
         sfx.horn(); addShake(0.45);
         showToast('第 ' + (waveIndex + 1) + ' 波 · ' + incoming.label + '抵达！');
-      } else if (mode === 'campaign' && currentLevel <= 5 && blueLeft > 0 && !waveSpawned && initialRedCount > 0 && redLeft <= Math.ceil(initialRedCount * 0.55)) {
+      } else if (mode === 'campaign' && currentLevel <= 5 && blueLeft > 0 && !waveSpawned && initialRedCount > 0 && redLeft <= Math.ceil(initialRedCount * (activeElite() ? 0.67 : 0.55))) {
         const cfg = LEVELS[currentLevel - 1];
         if (cfg && cfg.reinforce) {
           waveSpawned = true;
@@ -3283,13 +3961,15 @@ body[data-paused=yes] #pausedFlag{display:block}
 
     function showBattleResult(blueWon, blueLeft, redLeft) {
       const cfg = LEVELS[currentLevel - 1] || LEVELS[0];
-      const reward = mode === 'campaign' ? (blueWon ? cfg.reward : 15) : mode === 'challenge' ? (blueWon ? 120 : 25) : 30;
+      const prior=starsEarned();
+      const firstMedal=mode==='campaign'&&blueWon&&eliteRun&&!profile.times['E'+currentLevel];
+      const reward = mode === 'campaign' ? (blueWon ? cfg.reward+(firstMedal?200:0) : 15) : mode === 'challenge' ? (blueWon ? 120 : 25) : 30;
       coins += reward;
       const sEl = document.getElementById('resultStars');
       if (mode === 'campaign' && blueWon) {
         const ratio = initialBlueCount > 0 ? blueLeft / initialBlueCount : 0;
         const stars = ratio >= 0.55 ? 3 : ratio >= 0.25 ? 2 : 1;
-        if (stars > Number(stageStars[currentLevel] || 0)) stageStars[currentLevel] = stars;
+        if (!eliteRun && stars > Number(stageStars[currentLevel] || 0)) stageStars[currentLevel] = stars;
         sEl.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
         sEl.className = 'text-2xl tracking-widest leading-none text-amber-300';
         renderLevelPills();
@@ -3313,6 +3993,8 @@ body[data-paused=yes] #pausedFlag{display:block}
       const adBtn = document.getElementById('resultAdBtn');
       adBtn.disabled = false; adBtn.textContent = `📺 看广告双倍领金币（再得 +¥${reward}）`; adBtn.dataset.reward = String(reward);
       document.getElementById('resultNextBtn').classList.toggle('hidden', mode !== 'campaign' || !blueWon || currentLevel >= LEVELS.length);
+      reportCareer(blueWon,prior,stageStars[currentLevel],firstMedal);
+      ui('resultNextBtn').textContent=eliteRun&&stageStars[currentLevel+1]?'下个精英':'下一战区 →';
       updateCareer();updateHud();closeMenus();
       const round=sessionId;
       setTimeout(()=>{if(round===sessionId && phase==='ended' && startModal.classList.contains('hidden') && challengeModal.classList.contains('hidden'))resultModal.classList.remove('hidden')},420);
@@ -3377,6 +4059,10 @@ body[data-paused=yes] #pausedFlag{display:block}
       const cameraDt=Math.min(.05,elapsed);
       const dt=stopped ? 0 : cameraDt;
       lastTs = ts;
+      if(openBay()&&!document.hidden){
+        renderExhibit(ts);
+        requestAnimationFrame(loop);return;
+      }
       if(iRun || document.hidden || (!startModal.classList.contains('hidden') && frameSeq>4)){
         requestAnimationFrame(loop);return;
       }
@@ -3406,16 +4092,9 @@ body[data-paused=yes] #pausedFlag{display:block}
           ? Math.sin(simTime * 5 + u.uid) * 0.35
           : (u.kind === 'wall' ? 0 : (cheering && u.team === 'blue' ? Math.abs(Math.sin(simTime * 9 + u.uid)) * 0.85 : (u.kind === 'cavalry' ? Math.abs(Math.sin(u.movePhase * 1.4)) * 0.08 : Math.abs(Math.sin(u.movePhase)) * 0.14)));
         u.mesh.body.position.y = (u.kind === 'dragon' ? 5.4 : 0) + bob;
-        // Articulated soldier running stride, combat lean & weapon recoil!
-        if (u.mesh.legL && u.mesh.legR) {
-          const swing = spd > 0.25 ? Math.sin(u.movePhase) * 0.68 : 0;
-          u.mesh.legL.rotation.x = swing;
-          u.mesh.legR.rotation.x = -swing;
-          u.mesh.body.rotation.x = spd > 0.35 ? 0.12 : 0;
-        }
-        if (u.mesh.gunGroup) {
-          u.mesh.gunGroup.position.z = 0.1 - u.atkAnim * 0.18;
-          u.mesh.gunGroup.rotation.x = -u.atkAnim * 0.12;
+        if (u.mesh.fieldRig) {
+          if (!(cheering && u.team === 'blue')) u.mesh.body.position.y=0;
+          fieldPose(u.mesh.fieldRig,u.movePhase,spd,u.atkAnim,simTime);
         }
         if (u.mesh.turret) {
           u.mesh.turret.position.z = -0.08 - u.atkAnim * 0.16;
@@ -3430,7 +4109,13 @@ body[data-paused=yes] #pausedFlag{display:block}
         if (u.mesh.rotor) u.mesh.rotor.rotation.y += dt * 32;
         if (u.mesh.tailRotor) u.mesh.tailRotor.rotation.x += dt * 40;
         if (u.mesh.muzzle) u.mesh.muzzle.visible = u.atkAnim > 0.45;
-        u.mesh.wheels.forEach(w => { if (spd > 0.18) w.rotation.x += dt * (spd * 2.6); });
+        if (u.mesh.wheels.length) {
+          const roll = phase === 'battle' && !paused ? dt * battleSpeed * spd / .46 : 0;
+          for (const w of u.mesh.wheels) {
+            w.rotation.x += roll;
+            w.position.y = .46 - bob + Math.sin(u.mesh.body.rotation.x) * w.position.z;
+          }
+        }
         pinFlag(u);
         if (u.hp < u.maxHp) {
           u.mesh.hpGroup.visible = true;
@@ -3546,7 +4231,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       skyDome.position.copy(camera.position);
       scene.fog.density = Math.min(0.0052, 0.22 / Math.max(1, camera.position.y));
       syncUnitBatches();
-      syncTeamRings();drawMap(ts);
+      syncTeamRings();updateOrderFX();drawMap(ts);
       renderer.render(scene, camera);
       requestAnimationFrame(loop);
     }
@@ -3596,7 +4281,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         const r = units.filter(u => u.team === 'red' && u.kind !== 'wall').length;
         if (!b || !r) { showToast('蓝红双方都至少要有 1 个作战兵种才能开战！'); return; }
         sessionId++;simDebt=0;hudAt=-1;battleCounters=0;waveIndex=0;reserveUsed=false;
-        resetInputState();closeMenus();briefingAtStart=hintPillEl.textContent;blueprint=units.map(packUnit);
+        resetOrder();resetInputState();closeMenus();briefingAtStart=hintPillEl.textContent;blueprint=units.map(packUnit);
         clearTimeout(toastTimer);toastEl.classList.add('hidden');
         blueprintBarrels = barrels.map(b0 => ({ x: b0.x, z: b0.z }));
         initialBlueCount = b; initialRedCount = r;
@@ -3628,7 +4313,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       startModal.classList.remove('hidden');
     });
     ui('resultReplayBtn').addEventListener('click',restoreBattle);
-    document.getElementById('resultNextBtn').addEventListener('click', () => { resultModal.classList.add('hidden'); loadLevel(Math.min(LEVELS.length, currentLevel + 1)); });
+    document.getElementById('resultNextBtn').addEventListener('click', () => { resultModal.classList.add('hidden'); loadLevel(Math.min(LEVELS.length, currentLevel + 1),eliteRun&&!!stageStars[currentLevel+1]); });
     const musicBtnEl = document.getElementById('musicBtn');
     const muteBtnEl = document.getElementById('muteBtn');
     musicBtnEl.addEventListener('click', () => {
@@ -3654,7 +4339,10 @@ body[data-paused=yes] #pausedFlag{display:block}
     // Armory Upgrade Shop
     function renderArmory() {
       document.getElementById('armoryCoins').textContent = `¥${coins}`;
-      const list = document.getElementById('armoryList'); list.innerHTML = '';
+      const list=ui('armoryList'); list.innerHTML='';
+      const priority=phase==='ended'?UNIT_TYPES.filter(t=>blueprint.some(u=>u.typeId===t.id&&u.team==='blue') && getUpgradeCost(t.id)!==null)
+        .sort((a,b)=>(killCounts[b.id]||0)-(killCounts[a.id]||0))[0]:null;
+      ui('armoryFocus').textContent=priority?'本局出战 · 优先看看'+priority.name+'，强化后下场生效。':'';
       UNIT_TYPES.forEach(u => {
         const lv = getUpgradeLv(u.id), cost = getUpgradeCost(u.id);
         const cur = getUpgradedStats(u, lv), nxt = cost !== null ? getUpgradedStats(u, lv + 1) : null;
@@ -3664,7 +4352,7 @@ body[data-paused=yes] #pausedFlag{display:block}
           ? (nxt ? `HP ${cur.hp}→<span class="text-emerald-300">${nxt.hp}</span> · 攻 ${cur.dmg}→<span class="text-emerald-300">${nxt.dmg}</span>` : `HP ${cur.hp} · 攻 ${cur.dmg} · 满级`)
           : (nxt ? `HP ${cur.hp}→<span class="text-emerald-300">${nxt.hp}</span>` : `HP ${cur.hp} · 满级`);
         row.innerHTML = `
-          <div class="w-9 h-9 rounded-lg bg-[#090e14] border border-slate-500/40 flex items-center justify-center text-lg shrink-0">${u.icon}</div>
+          <div class="w-9 h-9 rounded-lg bg-[#090e14] border border-slate-500/40 flex items-center justify-center text-lg shrink-0">${thumbnails[u.id]?'<img alt="" src="'+thumbnails[u.id]+'">':u.icon}</div>
           <div class="min-w-0 flex-1 leading-tight">
             <div class="flex items-center gap-1.5"><span class="text-xs font-black text-white">${u.name}</span><span class="text-[10px] font-black text-amber-300">${'★'.repeat(lv + 1)}${'☆'.repeat(MAX_UPGRADE - lv)}</span></div>
             <div class="text-[10px] font-mono text-slate-300 mt-0.5 truncate">${txt}</div>
@@ -3679,7 +4367,7 @@ body[data-paused=yes] #pausedFlag{display:block}
             renderArmory(); renderUnitDock(); updateHud(); showToast(`⬆️ ${u.name} 升至 ★${lv + 2}！`);
           });
         }
-        list.appendChild(row);
+        if(priority===u)list.prepend(row);else list.appendChild(row);
       });
     }
     document.getElementById('armoryBtn').addEventListener('click', () => { ensureAudio(); renderArmory(); armoryModal.classList.remove('hidden'); });
@@ -3800,7 +4488,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     }
     let returnToBattleResult = false;
     function openChallenge(fromResult, forceJoin = false) {
-      returnToBattleResult = fromResult;
+      returnToBattleResult = fromResult||(phase==='ended'&&!forceJoin&&startModal.classList.contains('hidden'));
       if (fromResult) resultModal.classList.add('hidden');
       setChalTab(!forceJoin && (fromResult || shareFormation().length) ? 'send' : 'join');
       challengeModal.classList.remove('hidden');
@@ -4454,16 +5142,136 @@ body[data-paused=yes] #pausedFlag{display:block}
       if (renderer.getPixelRatio() !== renderDPR()) renderer.setPixelRatio(renderDPR());
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
+    // The model viewer uses the same live meshes, materials and joints as the battlefield.
+    const bay=ui('showroom');
+    let exhibit=null, viewerIndex=0, dragBay=null, viewerSpin=0, viewerPitch=.12, dolly=1, resumeAt=0;
+    const openBay=()=>!bay.classList.contains('hidden');
+    function buildStudio(){
+      const room=new THREE.Scene(),lens=new THREE.PerspectiveCamera(33,1,.035,140);
+      room.background=new THREE.Color(0x122232);
+      room.fog=new THREE.Fog(0x122232,5,14);
+      room.add(new THREE.HemisphereLight(0xcbe4ff,0xe3bd91,1.54));
+      for(const [x,y,z,tint,intensity] of [[2.8,4,3,0xffeed3,4.85],[-3,2,-4,0x71dfff,5.8],[-4,1.9,3,0xb6dcff,1.93],[3,1,-3.6,0xffc896,2.1]]){
+        const l=new THREE.DirectionalLight(tint,intensity);
+        l.position.set(x,y,z);room.add(l);
+        if(x===2.8){
+          l.castShadow=true;l.shadow.mapSize.set(1024,1024);
+          Object.assign(l.shadow.camera,{near:.1,far:14,left:-2.2,right:2.2,bottom:-2.2,top:2.2});
+          l.shadow.camera.updateProjectionMatrix();l.shadow.normalBias=.006;l.shadow.bias=-.0002;
+        }
+      }
+      const stage=new THREE.Group();room.add(stage);
+      const ground=new THREE.Mesh(new THREE.CircleGeometry(70,80),new THREE.MeshStandardMaterial({color:0x283846,roughness:.8}));
+      ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;room.add(ground);
+      const grid=new THREE.GridHelper(30,60,0x4f748d,0x456172);
+      grid.position.y=-.118;grid.material.opacity=.42;grid.material.transparent=true;room.add(grid);
+      const platform=new THREE.Mesh(new THREE.CylinderGeometry(1.56,1.59,.12,96),
+        new THREE.MeshStandardMaterial({color:0x495965,roughness:.62,metalness:.52}));
+      platform.position.y=-.06;platform.receiveShadow=true;room.add(platform);
+      for(const [r,col] of [[1.52,0x72dfff],[1.46,0x537489],[1.16,0x385169]]){
+        const ring=new THREE.Mesh(new THREE.RingGeometry(r-.01,r,120),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.8}));
+        ring.rotation.x=-Math.PI/2;ring.position.y=.001;room.add(ring);
+      }
+      const marks=[];
+      for(let i=0;i<96;i++){
+        const a=i*Math.PI/48;for(const r of [1.26,i%8?1.3:1.41])marks.push(new THREE.Vector3(r*Math.cos(a),.002,r*Math.sin(a)));
+      }
+      room.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(marks),new THREE.LineBasicMaterial({color:0x6f98b2})));
+      return {room,lens,stage,cache:new Map(),focus:new THREE.Vector3(),last:0};
+    }
+    function placeExhibit(i){
+      if(!exhibit)exhibit=buildStudio();
+      const count=UNIT_TYPES.length;
+      viewerIndex=(i+count)%count;
+      const spec=UNIT_TYPES[viewerIndex],{stage,cache}=exhibit;
+      if(!cache.has(spec.id)){
+        const m=createUnitMesh(spec.kind,'blue',0);
+        m.body.position.set(0,0,0);m.body.updateMatrixWorld(true);
+        const box=new THREE.Box3();
+        m.body.traverseVisible(p=>{
+          if(!p.isMesh)return;
+          p.castShadow=p.receiveShadow=true;
+          if(!p.geometry.boundingBox)p.geometry.computeBoundingBox();
+          box.union(p.geometry.boundingBox.clone().applyMatrix4(p.matrixWorld));
+        });
+        const dim=box.getSize(new THREE.Vector3()),origin=box.getCenter(new THREE.Vector3());
+        const scale=Math.min(2/dim.y,2.52/Math.max(dim.x,dim.z));
+        m.body.scale.setScalar(scale);m.body.position.set(-origin.x*scale,.009-box.min.y*scale,-origin.z*scale);
+        if(spec.kind==='dragon')m.body.position.y+=.46;
+        cache.set(spec.id,{m,center:dim.y*scale*.5+(spec.kind==='dragon'?.48:0)});
+      }
+      const {m,center}=cache.get(spec.id);
+      stage.clear();stage.add(m.body);exhibit.model=m;exhibit.mid=center;
+      viewerSpin=.68;viewerPitch=m.fieldRig ? .085 : .30;dolly=1;resumeAt=performance.now()+1400;
+      ui('galleryName').textContent=spec.name;
+      ui('galleryIndex').textContent='UNIT　0'+(viewerIndex+1)+'  /  09';
+      ui('galleryTip').textContent=TACTIC_NOTES[spec.id];
+      const st=getUpgradedStats(spec,mode==='challenge'?0:getUpgradeLv(spec.id));
+      ui('galleryStats').textContent='生命 '+st.hp+'　 攻击 '+st.dmg+'　 军费 '+spec.cost;
+    }
+    function renderExhibit(ts){
+      const {room,lens,stage,model,focus,mid}=exhibit;
+      const dt=Math.max(0,Math.min(.05,(ts-exhibit.last)/1000));exhibit.last=ts;
+      if(!dragBay && ts>resumeAt)viewerSpin+=dt*.22;
+      stage.rotation.y=viewerSpin;
+      if(model.fieldRig)fieldPose(model.fieldRig,0,0,0,ts*.001);
+      if(model.rotor){model.rotor.rotation.y=ts*.0013;model.tailRotor.rotation.x=ts*.0027}
+      if(model.turret)model.turret.rotation.y=-.16*Math.sin(ts*.00054);
+      lens.aspect=window.innerWidth/window.innerHeight;
+      const wide=!model.fieldRig;
+      const d=Math.max(window.innerHeight<500?6.0:5.0,(wide?5.5:viewerIndex===4?3.64:3.2)/lens.aspect)*dolly;
+      room.fog.near=d+1.25;room.fog.far=d+9;
+      const y=Math.max(.43,mid)-(window.innerHeight<480?0:.09);
+      focus.set(0,y,0); lens.position.set(0,y+d*Math.sin(viewerPitch),d*Math.cos(viewerPitch));
+      lens.lookAt(focus);lens.updateProjectionMatrix();
+      renderer.render(room,lens);
+    }
+    function closeBay(){
+      if(!openBay())return;
+      bay.classList.add('hidden');document.body.classList.remove('inBay');
+      dragBay=null;frameSeq=0;
+    }
+    function bindGallery(){
+      const open=id=>{if(isAnyModalOpen()&&startModal.classList.contains('hidden'))return;
+        placeExhibit(UNIT_TYPES.findIndex(t=>t.id===id));
+        document.body.classList.add('inBay');bay.classList.remove('hidden');
+      };
+      ui('inspectHome').onclick=()=>open('cavalry');
+      ui('inspectUnit').onclick=()=>open(selectedTypeId);
+      ui('bayNext').onclick=()=>placeExhibit(viewerIndex+1);
+      ui('bayPrev').onclick=()=>placeExhibit(viewerIndex-1);
+      ui('bayBack').onclick=closeBay;
+      bay.onpointerdown=e=>{
+        if(e.target.closest('button'))return;
+        dragBay={x:e.clientX,y:e.clientY,id:e.pointerId};
+        try{bay.setPointerCapture(e.pointerId)}catch{}
+      };
+      bay.onpointermove=e=>{
+        if(!dragBay||e.pointerId!==dragBay.id)return;
+        viewerSpin+=(e.clientX-dragBay.x)*.012;
+        viewerPitch=Math.max(.025,Math.min(.96,viewerPitch+(e.clientY-dragBay.y)*.006));
+        dragBay.x=e.clientX;dragBay.y=e.clientY;
+      };
+      bay.onpointerup=bay.onpointercancel=()=>{dragBay=null;resumeAt=performance.now()+5500};
+      bay.addEventListener('wheel',e=>{e.preventDefault();dolly=Math.min(1.35,Math.max(.48,dolly*Math.exp(.001*e.deltaY)))},{passive:false});
+      ui('bayZoom').onclick=()=>{dolly=dolly<.88?1:.72};
+      document.addEventListener('keydown',e=>{
+        if(!openBay())return;
+        if(e.key==='Escape')closeBay();
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft')placeExhibit(viewerIndex+(e.key==='ArrowRight'?1:-1));
+      });
+    }
+
     function modalFocus(){
-      const stack=[introOverlay,adModal,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
+      const stack=[introOverlay,adModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
       const active=stack.find(el=>!el.classList.contains('hidden'));
       for(const el of stack)el.inert=el!==active;
       for(const el of [ui('command'),document.querySelector('footer'),camControlsEl,sandboxPresetsEl,ui('liveInfo')])el.inert=!!active;
     }
     const dialogObserver=new MutationObserver(modalFocus);
-    for(const el of [introOverlay,adModal,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
+    for(const el of [introOverlay,adModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
       dialogObserver.observe(el,{attributes:true,attributeFilter:['class']});
-    modalFocus();bootOps();makePortraits();loadLevel(1);
+    modalFocus();bindGallery();bindCareer();bootOps();makePortraits();loadLevel(1);
     requestAnimationFrame(loop);
     startIntro(true);
   })();
