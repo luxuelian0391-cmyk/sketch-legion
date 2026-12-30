@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>笔尖战区 3D · 八大战区 · 实战指挥版 5.7</title>
+  <title>笔尖战区 3D · 八大战区 · 全民指挥官 5.8</title>
   <script src="./tailwindcss.min.js"></script>
   <script src="./three.min.js"></script>
   <style>
@@ -582,9 +582,126 @@ body[data-paused=yes] #pausedFlag{display:block}
     #withdrawMark{color:#6affda}
     body:is([data-picking=focus],[data-picking=retreat]) #fieldSurface{display:block}
     body:is([data-picking=focus],[data-picking=retreat]) :is(#actions,#pausedFlag,#camControls,#liveInfo,#command,#orbitHint){display:none!important}
+    body[data-ops58=yes][data-phase=prep] #quickBtn{display:flex}
+    body[data-ops58=yes] #hintPill{max-width:100%;border-color:#eca94f73;color:#ffda87}
+    body[data-ops58=yes] #fieldReport #waveInfo{color:#ffda87;border-color:#eca94f73}
     #fieldSummary{color:#a4eadc;font-size:12px;line-height:1.4}
     @media(max-width:680px),(max-height:510px){#fieldTip,#fieldExplain{font-size:11px}#fieldPick{gap:4px}#fieldName{font-size:12px}#fieldPad{margin-bottom:4px}#fieldPad button{font-size:12px;min-height:28px}#fieldPick button{font-size:12px;min-height:30px}}
     @media(max-height:520px) and (orientation:landscape){#fieldName,#fieldExplain{width:49%;line-height:18px}#fieldName{text-align:left}#fieldExplain{text-align:right}}
+
+
+    #challengeModal>.modal-card{width:min(414px,96vw);max-width:none;padding:16px;background:linear-gradient(160deg,#15283c,#0b1521);border:1px solid #475c71;overscroll-behavior:contain;color:#e2eff9;scrollbar-width:thin}
+    #challengeModal button{box-shadow:none;line-height:1.35;font-size:13px;min-height:35px}
+    #challengeModal :is(#loadChallengeBtn,#copyChallengeBtn,#copyRawCodeBtn){padding:10px 6px}
+    #challengeModal :is(#challengePreview,#shareCardTitle){font-size:13px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+    #challengeModal textarea{font-size:12px}
+    #challengeModal input{font-size:16px}
+    #challengeModal #challengeCodeOut{height:36px;padding:9px;white-space:pre}
+    #challengeModal #friendTools58{display:flex;gap:7px}
+    #challengeModal .friendB58{background:#1d3246;color:#d9effe;padding:8px;border-radius:9px;border:1px solid #49617b;font-weight:700;flex:1}
+    #challengeModal #draw58{background:#163e47;color:#91f1d6;border-color:#327878;flex:1.35}
+    #challengeModal .friendB58:disabled{opacity:.5;cursor:default}
+    #challengeModal .friendB58:not(:disabled):hover{filter:brightness(1.25)}
+    #challengeModal #friendDrawer58{background:#0a1724;border:1px solid #31495d;padding:11px;border-radius:11px}
+    #challengeModal #friendDrawer58 h4{color:#7adee9;font-size:13px;font-weight:700}
+    #challengeModal #friendDrawer58 h4:nth-of-type(2){margin-top:13px}
+    #friendDrawer58 p{margin:5px 0;font-size:13px;line-height:1.7;border-bottom:1px solid #26415b;color:#cbd9e5}
+    #friendDrawer58 button{margin-top:6px;width:100%;text-align:left}
+    #challengeModal #reply58{font-size:13px;color:#94e9cf}
+    #challengeModal #defenseSave58{width:100%;display:block}
+    #challengeModal [hidden]{display:none!important}
+    @media(max-height:600px){#challengeModal>.modal-card{padding:10px}#challengeModal .modal-card>*+*{margin-top:7px}}
+
+    #extras58[hidden],#extras58 [hidden],#r58Dialog:not([open]){display:none!important}
+    #extras58 button,#r58Save{border-radius:9px;font-weight:700;cursor:pointer;border:1px solid #446075;background:#172d40;color:#d7efff;font-size:13px;line-height:1.4;padding:9px 12px}
+    #extras58 button:disabled{opacity:.68;cursor:default}
+    #extras58 #r58Open{width:100%;display:flex;justify-content:space-between;align-items:center;color:#9edbff}
+    #r58State{font-size:11px;font-weight:600;color:#b5cbdc}
+    #r58Dialog{position:fixed;inset:0;margin:auto;border:1px solid #395166;border-radius:18px;background:#0d1925;color:#e7f5ff;padding:14px;width:min(372px,95vw);max-height:94vh;max-height:94dvh;overflow:auto;text-align:center;box-sizing:border-box;overscroll-behavior:contain}
+    #r58Dialog::backdrop{background:#04090fdf}
+    #r58Dialog header,#r58Actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    #r58Dialog header{font-size:15px;text-align:left}
+    #extras58 #r58Close{padding:6px 9px;font-size:12px}
+    #r58Dialog p{font-size:12px;line-height:1.5;color:#bfd1e1;margin:10px 0}
+    #r58Scene,#r58Player{display:block;position:static;margin:10px auto;background:#060e17;width:auto;max-width:100%;height:clamp(185px,calc(92vh - 174px),560px);height:clamp(185px,calc(92dvh - 174px),560px);aspect-ratio:9/16;border-radius:10px;pointer-events:auto}
+    #r58Actions>*{flex:1}
+    #extras58 #r58Save{background:#f6c65f;color:#1b2025;border-color:#ffdc94;text-decoration:none}
+    @media(max-height:480px) and (min-width:470px){
+      #r58Dialog[open]{display:grid;width:454px;grid-template-columns:40% 1fr;gap:8px;align-items:center}
+      #r58Scene,#r58Player{grid-column:1;grid-row:1/4;margin:0 auto;height:min(76vh,278px)}
+      #r58Dialog header,#r58Note,#r58Actions{grid-column:2}
+    }
+
+#homePanel{max-height:96dvh;overflow-y:auto;width:min(850px,95vw)}
+#homePanel .homeMenu{padding:clamp(14px,3.5vh,34px) clamp(20px,3.4vw,40px)}
+#homePanel #career{margin:clamp(12px,3vh,24px) 0 16px}
+#homePanel .edition{margin-top:16px}
+#homePanel .homeTag{letter-spacing:2px}
+.bar58,.row58,.rankHead58{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#homePanel #grade58{font-size:13px;letter-spacing:.05em;background:#f1b34c13;border-color:#ffcd6b54;color:#ffda8d;padding:4px 10px;min-height:30px}
+#choose58{display:grid;grid-template-columns:1.12fr 1.12fr 1fr;gap:8px;margin-top:10px}
+#choose58 button{padding:4px 3px;height:42px;color:#aeebff;font-size:14px;background:linear-gradient(135deg,#183e56,#132b42);border-color:#7ed6ff44}
+#choose58 #daily58{background:linear-gradient(110deg,#13443f,#133642);color:#a5ffdf;border-color:#5ee9bb62}
+#choose58 svg{width:16px;height:16px;flex-shrink:0;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#homePanel .homeChoices{gap:8px;margin-top:8px}
+#homePanel .homeChoices button{padding:4px 6px;font-size:14px;background:#172738;color:#dfedfa;border-color:var(--edge)}
+#dispatch58{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:#030c19c9;backdrop-filter:blur(9px);pointer-events:auto}
+#dispatch58.hidden,#award58[hidden],#award58 button[hidden]{display:none!important}
+#dispatch58 .panel{width:min(480px,95vw);max-height:94dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(15px,4vw,24px);color:#ecf6ff;touch-action:pan-y}
+#dispatch58 small{color:var(--sun);font:bold 11px ui-monospace,monospace;letter-spacing:1.5px}
+#dispatch58 h2{font-size:23px;font-weight:900;letter-spacing:1px;margin:2px 0}
+#exit58{width:34px;font-size:22px}
+#tabs58{display:grid;grid-template-columns:1.2fr 1.2fr 1fr .8fr;gap:4px;background:#060f1b;margin:16px 0;padding:4px;border-radius:10px}
+#tabs58 button{border-color:transparent;color:#afc2d2;font-size:14px;min-height:36px;background:none;padding:4px 2px}
+#tabs58 button[aria-pressed="true"]{background:#264860;color:#fff;border-color:#95d3fc47}
+.map58{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(106deg,#103248f5,#142838ae),url("./assets/intro_radar.jpg") center 58% /cover;border:1px solid #74c2f047;border-radius:12px;padding:20px}
+.map58:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,#98d8ff0a 0 1px,transparent 1px 30px),repeating-linear-gradient(#98d8ff0a 0 1px,transparent 1px 30px)}
+#dispatch58 h3{font-size:19px;font-weight:850}
+#mission58 h3{font-size:29px;letter-spacing:2px;margin:20px 0 4px}
+.map58 p{font-size:16px;line-height:1.5;margin-bottom:19px;color:#f4faff}
+.map58 .bar58:first-child span{color:#d3ecff;font-size:12px}
+.map58 .bar58:last-child{border-top:1px solid #c3e2f730;padding-top:12px;color:#b5cee1}
+.map58 b{font-size:16px;color:#ffda8d}
+#personal58,#mine58{color:#85ebd1;background:#12312f8f;border:1px solid #96f6dc24;border-radius:9px;padding:12px 14px;margin-top:12px;font-size:14px}
+.small58,#notice58,#dayBoard58{font-size:13px;line-height:1.65;font-weight:500;color:#b8ccdc;margin:12px 0}
+#notice58{color:var(--sun)}
+#dispatch58 .row58{margin-top:15px}
+#dispatch58 .row58 button{height:44px;flex:1;font-size:15px}
+#dispatch58 .row58 .gold{flex:1.5}
+.rankHead58{justify-content:flex-start;margin-top:19px;gap:14px}
+#rankLabel58{color:var(--sun);font-size:23px}
+#rankNext58,#history58{color:#99def7}
+.track58{height:6px;border-radius:4px;overflow:hidden;background:#344556;margin:15px 0 20px}
+#fill58{background:#ffcc65;height:100%}
+#badges58{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#badges58 span{display:grid;text-align:center;background:#182735;color:#9eb8ce;border:1px solid #ffffff0c;border-radius:7px;padding:8px 1px;font-size:14px;gap:2px}
+#badges58 span.won58{color:#b0f3ec;background:#123835}
+#badges58 span.now58{color:var(--sun);border-color:#ffc864ab;background:#382b17}
+#badges58 i{font:12px ui-monospace,monospace;color:inherit}
+#standings58{overflow:auto;max-height:min(30dvh,285px);background:#112131;border-radius:8px;margin:12px 0}
+#standings58:empty,#notice58:empty{display:none}
+#standings58 div{display:grid;grid-template-columns:.6fr 1.5fr 1fr .85fr;align-items:center;font-size:13px;text-align:right;gap:4px;padding:10px;border-bottom:1px solid #8fdaff15;font-variant-numeric:tabular-nums}
+#standings58 div:first-child{position:sticky;top:0;background:#213649;color:#cae6f7}
+#standings58 span:nth-child(-n+2){text-align:left}
+#standings58 .top58{color:#ffda8d}
+#standings58 .me58{background:#165057;color:#bdfdf0}
+#award58{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fbd783;background:#273037;border:1px solid #e8b35542;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.55;font-weight:bold;text-align:left}
+#award58 button{flex:none;min-height:32px;color:#adebff;padding:4px 8px}
+@media(max-width:610px) and (orientation:portrait){
+#homePanel{width:min(410px,96vw);grid-template-columns:1fr;grid-template-rows:min(32dvh,280px) auto}
+#homePanel .homeMenu{padding:16px 17px}
+#homePanel #career{margin:14px 0}
+#homePanel .homeChoices button,#choose58 button{font-size:13px;gap:4px}
+#homePanel .edition{margin-top:11px;gap:3px;font-size:11px}
+#homePanel .homeTag{font-size:12px}
+}
+@media (max-height:730px) and (orientation:portrait){#homePanel{grid-template-rows:clamp(112px,25dvh,175px) auto}#homePanel .homeMenu{padding-block:10px}#homePanel #career{margin:10px 0}}
+@media (max-height:550px) and (orientation:landscape){
+#homePanel .homeMenu{padding:9px 16px}#homePanel .homeMenu h1{font-size:28px;line-height:1.15}#choose58 button,#homePanel .homeChoices button{height:33px;font-size:12px}
+#homePanel #career{margin:9px 0}#choose58{margin-top:6px}#homePanel .edition{margin-top:7px}#homePanel .homeTag{display:none}
+}
+@media(max-width:365px){#homePanel .eyebrow{font-size:10px;letter-spacing:1px}#choose58 svg,#puzzleHome svg{display:none}#standings58 div{font-size:12px;padding:8px 5px}}
+#resultAlive{font-size:14px;white-space:nowrap} #resultModal .hud-well{min-width:0}@media (max-width:360px){#resultAlive{font-size:12px}}
 
   </style>
 </head>
@@ -763,25 +880,63 @@ body[data-paused=yes] #pausedFlag{display:block}
         <button id="replayIntroBtn">▷　重播开场</button>
       </div>
       <div class="homeMenu">
-        <div class="eyebrow">SKETCH LEGION　 /　 3D</div>
+        <div class="bar58"><div class="eyebrow">SKETCH LEGION　/　3D</div>
+          <button id="grade58" aria-label="军衔和军功"><svg width="16" height="18" viewBox="0 0 20 22" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M10 1 19 4 17 15 10 21 3 15 1 4Z M5 10 10 6 15 10 M5 14 10 10 15 14"/></svg><span id="gradeText58">列兵</span></button></div>
         <h1>笔尖战区</h1>
-        <div class="homeTag">八大战区　·　立体战术推演</div>
+        <div class="homeTag">全民指挥官　·　八大战区</div>
         <div id="career">
           <div><span id="nextMission"></span><b id="starTotal">★ 0 / 24</b></div>
           <div id="progressMarks"></div>
         </div>
         <button id="startCampaignBtn" class="gold">开始战役</button>
+        <div id="choose58">
+          <button id="daily58"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 8h16M6 13l3 2 5-5"/></svg><span id="dailyText58">每日挑战</span></button>
+          <button id="random58"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h3c4 0 6 12 10 12h3l-2-2m0 4 2-2M2 16h3c4 0 6-12 10-12h3l-2 2m0-4 2 2"/></svg>随机战场</button>
+          <button id="national58"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 2h8v6a4 4 0 0 1-8 0V2ZM6 4H2v1q0 5 5 5m7-6h4v1q0 5-5 5m-3 2v5m-4 1h8"/></svg>全国榜</button>
+        </div>
         <div class="homeChoices">
           <button id="puzzleHome"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="17" height="17" rx="2"/><path d="M1.5 7.2h17m-17 5.6h17M7.2 1.5v17m5.6-17v17"/><path fill="currentColor" d="M8 8h4v4H8z"/></svg>益智残局</button>
           <button id="startSandboxBtn">自由沙盒</button>
-          <button id="homeChallenge">好友挑战</button>
+          <button id="homeChallenge">好友攻防</button>
         </div>
         <button id="hqHome"><b>战术指挥部　↗</b><span id="hqHomeInfo"></span></button>
-        <div class="edition"><a href="./classic.html">切换 2D 版</a><button id="inspectHome">3D 兵种检阅</button><span>实战指挥版　5.7</span></div>
+        <div class="edition"><a href="./classic.html">切换 2D 版</a><button id="inspectHome">3D 兵种检阅</button><span>全民指挥官 5.8</span></div>
       </div>
     </div>
   </div>
 
+  <div id="dispatch58" class="ops hidden" role="dialog" aria-modal="true" aria-labelledby="dispatchTitle58">
+    <section class="panel">
+      <header class="bar58"><div><small>SKETCH LEGION　/　OPS</small><h2 id="dispatchTitle58">指挥官中心</h2></div><button id="exit58" aria-label="关闭指挥官中心">×</button></header>
+      <nav id="tabs58" aria-label="选择行动">
+        <button id="tdaily58">每日挑战</button><button id="trandom58">随机战场</button><button id="tboard58">全国榜</button><button id="tcareer58">军衔</button>
+      </nav>
+      <div id="mission58">
+        <section class="map58">
+          <div class="bar58"><small id="day58"></small><span id="environment58"></span></div>
+          <h3 id="opTitle58"></h3><p id="goal58"></p>
+          <div class="bar58"><b id="budget58"></b><span id="opponents58"></span></div>
+        </section>
+        <div id="personal58" class="bar58"></div>
+        <p class="small58" id="details58"></p>
+        <div class="row58"><button id="shuffle58">换个战场</button><button id="goBoard58">查看全国榜</button><button class="gold" id="launch58">开始布阵</button></div>
+      </div>
+      <section id="career58" hidden>
+        <div class="rankHead58"><svg viewBox="0 0 54 60" width="49" height="54" fill="none" stroke="#ffcf70" stroke-width="2"><path d="M27 2 51 11 47 41 27 57 7 41 3 11Z"/><path d="m12 30 15-10 15 10m-28 8 13-9 13 9m-24 7 11-7 11 7"/></svg><div><h3 id="rankLabel58"></h3><p id="rankNext58"></p></div></div>
+        <div class="track58"><div id="fill58"></div></div>
+        <div id="badges58"></div>
+        <p class="small58" id="earning58"></p><p class="small58" id="history58"></p>
+      </section>
+      <section id="board58" hidden>
+        <div class="bar58"><h3>全国指挥官榜</h3><button id="reload58">刷新</button></div>
+        <div class="bar58" id="dayBoard58"></div>
+        <p id="mine58"></p><div id="standings58"></div>
+        <p id="notice58" role="status" aria-live="polite"></p>
+        <p class="small58" id="privacy58"></p>
+        <div class="row58"><button id="boardDaily58">每日挑战</button><button class="gold" id="send58">提交成绩</button></div>
+      </section>
+    </section>
+  </div>
   <div id="puzzleModal" class="ops hidden" role="dialog" aria-modal="true" aria-labelledby="puzzleTitle">
     <section class="pzBox">
       <header class="pzHead">
@@ -864,6 +1019,17 @@ body[data-paused=yes] #pausedFlag{display:block}
           <div id="resultMvp" class="text-xs font-black text-emerald-300 mt-1 truncate">装甲车</div>
         </div>
       </div>
+      <div class="ops" id="award58" hidden><span id="noticeAward58"></span><button id="inspectAward58">军衔</button></div>
+      <div id="extras58" hidden>
+        <button id="r58Open" type="button"><span>▶　战斗短片</span><span id="r58State"></span></button>
+        <dialog id="r58Dialog" aria-labelledby="r58Title">
+          <header><strong id="r58Title">本局精彩时刻</strong><button type="button" id="r58Close">返回战报</button></header>
+          <canvas id="r58Scene" width="540" height="960" aria-label="竖屏战斗回放"></canvas>
+          <video id="r58Player" width="540" height="960" muted playsinline controls hidden></video>
+          <p id="r58Note" role="status"></p>
+          <div id="r58Actions"><a id="r58Save" hidden>保存视频</a><button id="r58Share" type="button" hidden>分享视频</button><button id="r58Replay" type="button" hidden>重新播放</button></div>
+        </dialog>
+      </div>
       <div id="resultProgress"></div>
       <div id="resultActions" class="ops">
         <button id="afterArmory">强化兵种</button><button id="resultTactics">选择指令</button><button id="tryElite">挑战精英</button>
@@ -903,14 +1069,24 @@ body[data-paused=yes] #pausedFlag{display:block}
   <div id="challengeModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3">
     <div class="pop-in modal-card relative w-full max-w-[358px] rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-amber-300 tracking-wide">⚔ 好友布阵挑战</h3>
-        <button id="closeChallengeBtn" class="btn-3d btn-steel w-7 h-7 rounded-lg text-xs font-black">×</button>
+        <h3 class="text-base font-black text-amber-300 tracking-wide">好友攻防</h3>
+        <button id="closeChallengeBtn" aria-label="关闭好友攻防" class="btn-3d btn-steel w-7 h-7 rounded-lg text-xs font-black">×</button>
+      </div>
+      <div id="friendTools58">
+        <button class="friendB58" id="draw58">新建防线 · 500 军费</button>
+        <button class="friendB58" id="showVault58" aria-expanded="false" aria-controls="friendDrawer58">防线与战绩</button>
+      </div>
+      <div id="friendDrawer58" hidden>
+        <h4>本机防线 · 最近 3 套</h4>
+        <div id="friendSaves58"></div>
+        <h4>我的进攻 · 最近 8 局</h4>
+        <div id="friendLogs58"></div>
       </div>
       <div class="hud-well rounded-lg p-0.5 grid grid-cols-2 gap-1 text-xs">
-        <button id="tabSendChallenge" class="py-1.5 rounded-md font-black cursor-pointer bg-amber-400 text-[#1c1102]">📤 发出挑战</button>
-        <button id="tabJoinChallenge" class="py-1.5 rounded-md font-black cursor-pointer text-slate-300">🎯 接受挑战</button>
+        <button id="tabSendChallenge" class="py-1.5 rounded-md font-black cursor-pointer bg-amber-400 text-[#1c1102]">发出挑战</button>
+        <button id="tabJoinChallenge" class="py-1.5 rounded-md font-black cursor-pointer text-slate-300">接受挑战</button>
       </div>
-      <p class="text-[11px] leading-relaxed text-slate-300">双方同额军费、基础等级。武直按标价部署，禁用额外支援。将挑战码发给好友，在「接受挑战」里粘贴即可。</p>
+      <p class="text-[11px] leading-relaxed text-slate-300">双方军费相同，基础等级，无支援。点邀请链接或粘贴阵型码，确认后布阵。</p>
       <div id="sendChallengePanel" class="space-y-2.5">
         <div class="rounded-xl border border-amber-400/35 bg-gradient-to-br from-[#1d2c3c] to-[#0f1722] p-3 text-left space-y-1.5">
           <div class="flex items-center justify-between text-[10px] font-bold text-slate-400">
@@ -927,6 +1103,8 @@ body[data-paused=yes] #pausedFlag{display:block}
           <input id="challengerNameInput" type="text" maxlength="8" value="指挥官"
             class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#090e14] border border-slate-500/40 text-xs font-bold text-white outline-none focus:border-amber-300" />
         </div>
+        <div id="reply58" hidden></div>
+        <button class="friendB58" id="defenseSave58">保存防线至本机</button>
         <textarea id="challengeCodeOut" readonly rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-[#090e14] border border-slate-600/40 text-[10px] font-mono text-emerald-300 resize-none outline-none"></textarea>
         <div class="flex gap-2">
           <button id="copyChallengeBtn" class="btn-3d btn-emerald flex-1 py-2.5 rounded-xl font-black text-xs">复制邀请</button>
@@ -938,10 +1116,10 @@ body[data-paused=yes] #pausedFlag{display:block}
           <button id="demoArmorBtn" class="btn-3d btn-steel py-2 rounded-xl text-[11px] font-black text-amber-300">🔥 破甲重装阵</button>
           <button id="demoSniperBtn" class="btn-3d btn-steel py-2 rounded-xl text-[11px] font-black text-sky-300">🎯 狙击火网阵</button>
         </div>
-        <textarea id="challengeCodeIn" rows="3" placeholder="粘贴整段好友邀请或 BZ- 阵型码"
+        <textarea id="challengeCodeIn" rows="3" placeholder="粘贴邀请链接、完整邀请或 BZ- 阵型码"
           class="w-full px-2.5 py-2 rounded-lg bg-[#090e14] border border-slate-500/40 text-[10px] font-mono text-white resize-none outline-none focus:border-amber-300"></textarea>
         <p id="challengePreview" role="status" class="text-[11px] font-bold text-sky-300">粘贴挑战码，或试试上方两套阵型。</p>
-        <button id="loadChallengeBtn" class="btn-3d btn-gold w-full py-2.5 rounded-xl font-black text-xs">加载阵型 · 开始布阵</button>
+        <button id="loadChallengeBtn" class="btn-3d btn-gold w-full py-2.5 rounded-xl font-black text-xs">确认应战 · 开始布阵</button>
       </div>
     </div>
   </div>
@@ -3114,6 +3292,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     let selectedTypeId = 'soldier';
     let paintTeam = 'blue';
     let erasing = false;
+    let building58=false;
     let activeChallenger = '好友';
     const FRIEND_MAX = 130; // Same per-side limit as the 8-stage 2D release.
     const COPY_DAY_KEY = STORAGE_KEY + '_challenge_copy_day';
@@ -3149,6 +3328,157 @@ body[data-paused=yes] #pausedFlag{display:block}
     const wx = fx => -HALF_W + fx * ARENA_W;
     const wz = fz => -HALF_D + fz * ARENA_D;
 
+
+    // Daily and random operations share the base-level challenge economy.
+    // Every gameplay input comes from the selected operation and player deployment.
+    const ops58=(()=>{
+      let current=null, rolling=null, result=null;
+      const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
+      const plans=[
+        ['blitz','闪电突围',32,'32 秒内全歼红军'],
+        ['hold','坚守阵地',24,'坚守 24 秒或提前全歼红军'],
+        ['escort','精锐突击',0,'全歼红军，保留至少四成兵力'],
+        ['strike','截击车队',13,'13 秒内击毁金环装甲车']
+      ];
+      function seeded(seed){
+        let n=seed%2147483646+1;
+        return ()=>((n=n*16807%2147483647)-1)/2147483646;
+      }
+      function make(kind,day,seed,index){
+        const rng=seeded(seed),pick=items=>items[Math.floor(rng()*items.length)];
+        const [type,title,limit,goal]=plans[index];
+        const climate=pick([1,2,3,4,5,6,7,8]);
+        const list=[],barrelXZ=[];
+        const sign=rng()<.5?-1:1, shift=pick([-2,0,2]),width=.84+.24*rng();
+        function row(x,types,gap){
+          types.forEach((typeId,i)=>{
+            const z=shift+sign*(i-(types.length-1)/2)*width*gap;
+            list.push({typeId,x:x+rng()*1.35,z});
+          });
+        }
+        const wing=pick(['soldier','archer','flamer']);
+        const core=pick(['soldier','soldier','flamer','cavalry']);
+        const rear=pick(['sniper','archer','bomber']);
+        row(5+2*rng(),['soldier',wing,'soldier',core,'soldier',wing,'soldier'],3.4);
+        row(11+2*rng(),['archer',pick(['archer','ninja']),'archer','archer'],5.2);
+        row(19,[rear,'sniper',rear],7);
+        if(type==='hold')row(16,['cavalry','bomber','flamer','cavalry'],6.4);
+        if(type==='strike'){
+          row(15.7,['soldier','cavalry','soldier'],3.7);
+          list[list.length-2].marked=true;
+        }
+        if(rng()<.5)row(3,['wall','wall'],12);
+        const count=2+Math.floor(rng()*2);
+        for(let i=0;i<count;i++)barrelXZ.push([.3+rng(),(i-(count-1)/2)*8+sign*1.8]);
+        const cost=formationCost(list);
+        const scale={hold:.79,strike:.67,blitz:1.12,escort:1.20}[type];
+        const budget=Math.max(150,Math.round(cost*scale/5)*5);
+        return {kind,key:kind==='daily'?day:'r'+seed,seed,day,type,title,limit,goal,budget,climate,list,barrelXZ};
+      }
+      function reroll(){
+        let n=1+Math.floor(seeded(Date.now()+(rolling?.seed||76543))()*2147483644);
+        if(rolling&&n===rolling.seed)n++;
+        const i=rolling?(plans.findIndex(p=>p[0]===rolling.type)+1+n%3)%4:n%4;
+        return rolling=make('random',today(),n,i);
+      }
+      function brief(kind){
+        if(kind==='random')return rolling||reroll();
+        const d=today(),days=Math.floor(Date.parse(d+'T00:00:00Z')/86400000);
+        return make('daily',d,(days*104729+87919)%2147483646,days%4);
+      }
+      function clear(){current=null;result=null}
+      function prepare(){
+        if(!current)return;
+        result=null;
+        const targetIndex=current.list.findIndex(p=>p.marked);
+        if(targetIndex>=0&&units[targetIndex])units[targetIndex].warden=true;
+        stageTagEl.textContent=(current.kind==='daily'?'每日':'随机')+' · '+current.title;
+        hintPillEl.textContent=current.goal+'　·　基础等级，无支援';
+      }
+      function launch(kind){
+        if(phase==='battle'||demoActive)return;
+        const op=brief(kind);
+        ensureAudio();stopBattleBgm(.3);
+        startModal.classList.add('hidden');resultModal.classList.add('hidden');
+        eliteRun=false;mode='challenge';phase='prep';battleSpeed=1;battleElapsed=0;
+        waveSpawned=false;dragonUnlockedThisRound=true;
+        camMode='drone';camYaw=0;camPitch=0;camZoom=1;
+        newMission();clearEntities();current=op;theaterLighting();
+        activeChallenger=op.title;challengeRound=1;
+        inkBudget=op.budget;paintTeam='blue';erasing=false;blueprint=[];blueprintBarrels=[];
+        selectedTypeId='soldier';
+        units=op.list.map(p=>spawnUnit(p.typeId,'red',p.x,p.z,true));
+        op.barrelXZ.forEach(([x,z])=>spawnBarrel(x,z));
+        prepare();updateModeUI();renderUnitDock();updateHud();
+        return op;
+      }
+      function ready(){
+        if(!current)return;
+        const rng=seeded(current.seed+511);
+        // Stable unit ordering, suppression tie breaks and initial fire delays on retries.
+        const red=units.filter(u=>u.team==='red');
+        const blue=units.filter(u=>u.team==='blue').sort((a,b)=>b.x-a.x||a.z-b.z);
+        units=red.concat(blue);
+        units.forEach((u,i)=>{u.uid=i+1;u.cd=.25*rng()});
+      }
+      function suggested(){
+        const next=formationIndex===1?2:1,previous=capture(),draft=[];
+        let left=current.budget;
+        function line(x,ids,gap){
+          ids.forEach((typeId,i)=>{
+            const paid=getType(typeId).cost;
+            if(left<paid)return;
+            left-=paid;
+            draft.push({typeId,x,z:(i-(ids.length-1)/2)*gap,paid,team:'blue',locked:false});
+          });
+        }
+        if(next===1){
+          line(-5,Array(7).fill('soldier'),3.2);
+          line(-11,Array(5).fill('archer'),4.1);
+          line(-16,['bomber','bomber'],6);
+          line(-22,['sniper','sniper'],9);
+          line(-8,['soldier','soldier','soldier','soldier','soldier','soldier'],3.3);
+        }else{
+          line(-7,['soldier','cavalry','soldier','cavalry','soldier'],4.2);
+          line(-14,['archer','bomber','archer'],6.5);
+          line(-21,['sniper','sniper'],8);
+          line(-10,['flamer','soldier','soldier','flamer'],5);
+          line(-18,['archer','archer'],12);
+        }
+        if(!replaceArmy(draft,next))return;
+        remember(previous);erasing=false;paintTeam='blue';renderUnitDock();updateModeUI();
+        showToast(next===1?'步兵掩护阵 · 可手动微调':'装甲突击阵 · 可手动微调');
+      }
+      function status(blue,red){
+        if(!current)return null;
+        const {type,limit}=current;
+        const elapsed=battleElapsed+1e-7;
+        let won=false,reason='';
+        if(!blue)reason='蓝军作战单位已全部阵亡';
+        else if(type==='escort'&&blue<Math.ceil(initialBlueCount*.4))reason='存活兵力不足四成';
+        else if(type==='strike'&&!units.some(u=>u.warden&&u.hp>0)){won=true;reason='目标装甲车已被击毁'}
+        else if(!red){won=true;reason='红军作战单位已全歼'}
+        else if(type==='hold'&&elapsed>=limit){won=true;reason='阵地坚守成功'}
+        else if(limit&&elapsed>=limit)reason=type==='strike'?'目标装甲车已脱离':'未能在时限内全歼红军';
+        else return null;
+        const score=won?Math.round(5000+3000*blue/initialBlueCount+2000*Math.max(0,1-Math.round(battleElapsed*60)/3600)):0;
+        return result={won,reason,score,blue,red};
+      }
+      function live(){
+        const {type,limit}=current;
+        if(type==='escort')return '全歼红军 · 至少保留 '+Math.ceil(initialBlueCount*.4)+' 人';
+        const label=type==='hold'?'守住阵地':type==='strike'?'击毁金环装甲车':'全歼红军';
+        return label+' · '+Math.max(0,Math.ceil(limit-battleElapsed))+' 秒';
+      }
+      function report(){
+        if(!current||!result)return;
+        const {won,reason,blue,red}=result;
+        ui('resultTitle').textContent=current.title+(won?' · 行动成功':' · 任务失利');
+        ui('resultSub').textContent=reason+'　·　'+formatTime(battleElapsed)+'　·　蓝军压制 '+battleCounters+' 次';
+        ui('resultAlive').textContent='蓝'+blue+' / 红'+red;
+      }
+      return {today,brief,launch,reroll,active:()=>current,score:()=>result?.score||0,clear,prepare,ready,suggested,status,live,report};
+    })();
     function usesBudget() { return mode === 'campaign' || mode === 'challenge'; }
 
     // Same counter chart in tactical hints and in both teams' damage model.
@@ -4064,7 +4394,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2000);
     }
     function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
+      const s = Math.max(0, Math.floor(sec+1e-7));
       return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
 
@@ -4095,7 +4425,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     const saveProfile=()=>{try{localStorage.setItem(progressKey,JSON.stringify(profile))}catch{}};
     const chosenOrder=()=>ORDERS.find(o=>o.id===profile.order && starsEarned()>=o.stars) || (starsEarned()?ORDERS[0]:null);
     function paintHQ(){
-      ui('rankName').textContent=rankTitle();
+      ui('rankName').textContent=ui('gradeText58').textContent.split(' · ')[0]+' · '+rankTitle();
       ui('hqTotals').textContent='★ '+starsEarned()+' / 24　◆ '+medals()+' / 8';
       ui('skillChoices').innerHTML='';
       for(const o of ORDERS){
@@ -4310,6 +4640,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     const lockedUnit = t => mode === 'campaign' && t.adLocked && !limitSupport() && !dragonUnlockedThisRound;
     const homeMission = () => LEVELS.find(l => !Number(stageStars[l.id])) || LEVELS[LEVELS.length-1];
     function updateCareer(){
+      command58.update();
       refreshRank();
       const next = homeMission();
       const stars = LEVELS.reduce((n,l) => n + Math.min(3,Math.max(0,Number(stageStars[l.id])||0)),0);
@@ -4833,7 +5164,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     ];
     let airDensity=.0135;
     function theaterLighting(){
-      const n=demoActive?previewSky:mode==='campaign'?currentLevel:1;
+      const n=demoActive?previewSky:mode==='campaign'?currentLevel:(ops58.active()?.climate||1);
       const [top,mid,horizon,key,ambient,edge,fog,exposure,weather,storm,density]=climates[n-1]||climates[0];
       const h=skyMat.uniforms;
       h.topColor.value.setHex(top);h.midColor.value.setHex(mid);h.horizonColor.value.setHex(horizon);
@@ -5240,6 +5571,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       document.body.dataset.mode=mode;
       document.body.dataset.phase=phase;
       document.body.dataset.drill=isDrill?"yes":"no";
+      document.body.dataset.ops58=ops58.active()?'yes':'no';
       document.body.dataset.paused=paused && phase==='battle'?'yes':'no';
       ui('modeCampaignBtn').setAttribute('aria-pressed',mode==='campaign');
       ui('modeSandboxBtn').setAttribute('aria-pressed',mode==='sandbox');
@@ -5251,6 +5583,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       if(limitSupport())adInkOrMeteorBtn.textContent='战术空袭';
       ui('adDragonBtn').textContent=phase==='prep'?'增派武直':'武直支援';
       battleBtn.textContent=phase==='prep'?'开始行动 ▸':phase==='battle'?(paused?'重新部署':'重布'):'重新部署';
+      if(building58)battleBtn.textContent='保存 / 邀战';
       if(phase==='prep')renderIntel();
     }
     function closeMenus(){
@@ -5278,6 +5611,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       }else hintPillEl.textContent=tips[currentLevel-1] || cfg.hint;
     }
     function resetRound(){
+      reel58.reset();
       victoryStartMs=-Infinity;stopVictoryVoice();
       resetOrder(); resetInputState(); closeMenus(); sessionId++; simDebt=0; paused=false;
       clearPressure(); waveIndex=0; reserveUsed=false; hudAt=-1; lastRadarMs=-1;
@@ -5288,6 +5622,8 @@ body[data-paused=yes] #pausedFlag{display:block}
       clearTimeout(toastTimer); toastEl.classList.add('hidden');
     }
     function newMission(){
+      building58=false;
+      ops58.clear();
       isDrill=false;resetRound();historyStack.length=0;formationIndex=0;
       if(mode==='sandbox')paintTeam='blue';
     }
@@ -5296,6 +5632,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       stopBattleBgm(.2);
       phase='prep';battleElapsed=0;waveSpawned=false;camMode='drone';resetRound();
       clearEntities();units=blueprint.map(rebuild);
+      ops58.prepare();
       blueprintBarrels.forEach(b=>spawnBarrel(b.x,b.z));
       resultModal.classList.add('hidden');hintPillEl.textContent=briefingAtStart;updateBrief();renderUnitDock();updateModeUI();updateHud();
     }
@@ -5334,6 +5671,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       showToast('已撤销上一笔');
     }
     function suggestedDeployment(){
+      if(phase==='prep'&&ops58.active()){ops58.suggested();return}
       if(mode!=='campaign'||phase!=='prep')return;
       const snap=capture(),next=formationIndex===1?2:1;
       const list=suggestedSquad(currentLevel,next-1);
@@ -5531,6 +5869,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         const y=Z(wz(wave.y));c.strokeStyle='#ffc052';c.lineWidth=3;
         c.beginPath();c.arc(w-12,y,6+((ts/70)%12),0,Math.PI*2);c.stroke();
       }else if(mode==='campaign')info=waveSpawned?'最后一波':'警戒红方增援';
+      if(ops58.active())info=ops58.live();
       ui('waveInfo').textContent=phase==='battle'?info:'战斗结束';
       ui('orderLive').textContent=phase==='battle'&&orderUntil>battleElapsed?chosenOrder().title+'　'+Math.ceil(orderUntil-battleElapsed)+'s':'';
       ui('suppressInfo').textContent='蓝军压制 '+battleCounters+' 次'+(pressureLog.blue.chain?' · 连锁 '+pressureLog.blue.chain:'');
@@ -5553,7 +5892,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         ensureAudio();startModal.classList.add('hidden');loadSandbox('pressure');
       };
       updateCareer();
-      ui('homeChallenge').onclick=()=>{ensureAudio();openChallenge(false,true)};
+      ui('homeChallenge').onclick=()=>{ensureAudio();if(!friend58.receive())openChallenge(false,true)};
       ui('quickBtn').onclick=()=>{ensureAudio();suggestedDeployment()};
       ui('undoBtn').onclick=undoStroke;
       ui('pauseBtn').onclick=()=>setPaused(!paused);
@@ -5578,6 +5917,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         };
       }
       ui('returnHome').onclick=()=>{
+      reel58.reset();
         stopVictoryVoice();
         if(phase==='battle')restoreBattle();
         updateCareer();startModal.classList.remove('hidden');
@@ -5834,6 +6174,7 @@ body[data-paused=yes] #pausedFlag{display:block}
 
     const introOverlayEl = document.getElementById('introOverlay');
     function isAnyModalOpen() {
+      if(!ui('dispatch58').classList.contains('hidden'))return true;
       return !!fieldTactics.pick || !puzzleModal.classList.contains('hidden') || openBay() || !hq.classList.contains('hidden') || !guide.classList.contains('hidden') || (introOverlayEl && !introOverlayEl.classList.contains('hidden'))
         || !startModal.classList.contains('hidden')
         || !resultModal.classList.contains('hidden')
@@ -6315,10 +6656,11 @@ body[data-paused=yes] #pausedFlag{display:block}
       if(battleElapsed>=hudAt){updateHud();hudAt=battleElapsed+.10;}
 
       if(demoActive&&battleElapsed>=25){leavePreview();return}
-      if (blueLeft === 0 || redLeft === 0) {
+      const opsResult58=ops58.status(blueLeft,redLeft);
+      if (opsResult58 || blueLeft === 0 || redLeft === 0) {
         phase = 'ended'; screenShake = 0; updateModeUI();
         stopBattleBgm(0.65);
-        const blueWon = blueLeft > 0 && redLeft === 0;
+        const blueWon = opsResult58 ? opsResult58.won : blueLeft > 0 && redLeft === 0;
         if(demoActive){leavePreview();return}
         if(filming)filmToggle(false);
         const celebrate=blueWon&&units.some(u=>u.team==='blue'&&u.hp>0&&u.mesh.fieldRig);
@@ -6329,6 +6671,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     }
 
     function showBattleResult(blueWon, blueLeft, redLeft) {
+      reel58.finish(blueWon);
       const cfg = LEVELS[currentLevel - 1] || LEVELS[0];
       const prior=starsEarned();
       const firstMedal=mode==='campaign'&&blueWon&&eliteRun&&!profile.times['E'+currentLevel];
@@ -6373,10 +6716,12 @@ body[data-paused=yes] #pausedFlag{display:block}
       document.getElementById('resultCoins').textContent = `+¥${reward}`;
       document.getElementById('resultAlive').textContent = blueWon ? `蓝 ${blueLeft} 人` : `红 ${redLeft} 人`;
       document.getElementById('resultMvp').textContent = mvp;
+      ops58.report();
       const adBtn = document.getElementById('resultAdBtn');
       adBtn.disabled = false; adBtn.textContent = `📺 看广告双倍领金币（再得 +¥${reward}）`; adBtn.dataset.reward = String(reward);
       document.getElementById('resultNextBtn').classList.toggle('hidden', mode !== 'campaign' || !blueWon || currentLevel >= LEVELS.length);
       reportCareer(blueWon,prior,stageStars[currentLevel],firstMedal);
+      friend58.finish(blueWon);command58.finish(blueWon,blueLeft,prior,firstMedal);
       ui('resultNextBtn').textContent=eliteRun&&stageStars[currentLevel+1]?'下个精英':'下一战区 →';
       updateCareer();updateHud();closeMenus();
       const round=sessionId;
@@ -6705,6 +7050,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       else{updateOrderFX();drawMap(ts)}
       forecast53.draw(dt);
       renderer.render(scene, camera);
+      reel58.frame(ts,stopped);
       requestAnimationFrame(loop);
     }
 
@@ -6749,6 +7095,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     battleBtn.addEventListener('click', () => {
       ensureAudio();
       if (phase === 'prep') {
+        if(building58){openChallenge(false);setChalTab('send');return}
         const b = units.filter(u => u.team === 'blue' && u.kind !== 'wall').length;
         const r = units.filter(u => u.team === 'red' && u.kind !== 'wall').length;
         if (!b || !r) { showToast('蓝红双方都至少要有 1 个作战兵种才能开战！'); return; }
@@ -6757,6 +7104,7 @@ body[data-paused=yes] #pausedFlag{display:block}
         clearTimeout(toastTimer);toastEl.classList.add('hidden');
         blueprintBarrels = barrels.map(b0 => ({ x: b0.x, z: b0.z }));
         initialBlueCount = b; initialRedCount = r;
+        ops58.ready();
         killCounts = {}; barrelKills = 0; battleElapsed = 0; waveSpawned = false;
         phase = 'battle';
         // Dramatic instant swoop straight into the on-the-ground battlefield!!
@@ -6785,6 +7133,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     document.getElementById('resultCloseBtn').addEventListener('click', () => resultModal.classList.add('hidden'));
     resultModal.addEventListener('click', (e) => { if (e.target === resultModal) resultModal.classList.add('hidden'); });
     document.getElementById('resultHomeBtn').addEventListener('click', () => {
+      reel58.reset();
       stopVictoryVoice();
       stopBattleBgm(0.35);
       resultModal.classList.add('hidden');
@@ -6852,6 +7201,107 @@ body[data-paused=yes] #pausedFlag{display:block}
     document.getElementById('closeArmoryBtn').addEventListener('click', () => armoryModal.classList.add('hidden'));
     document.getElementById('armoryAdCoinBtn').addEventListener('click', () => triggerRewardedAd('军械库领金币', () => { coins += 200; persist(); renderArmory(); updateHud(); showToast('💰 金币 +200！'); }));
 
+    // Async friend duels. Only the player can send a link. No remote saves.
+    const friend58=(()=>{
+      const key=STORAGE_KEY+'_duels58';
+      const linkBase='https://luxuelian0391-cmyk.github.io/sketch-legion/?v=58#duel=';
+      const drawer=ui('friendDrawer58'), vault=ui('showVault58'), save=ui('defenseSave58');
+      let vaultData={saves:[],logs:[]}, lastResult=-1;
+      try{
+        const data=JSON.parse(localStorage.getItem(key)||'{}');
+        if(Array.isArray(data.saves))vaultData.saves=data.saves.filter(s=>typeof s==='string'&&s.length<4100).slice(0,3);
+        if(Array.isArray(data.logs))vaultData.logs=data.logs.filter(s=>typeof s==='string'&&s.length<100).slice(0,8);
+      }catch{}
+      const write=()=>{try{localStorage.setItem(key,JSON.stringify(vaultData));return true}catch{return false}};
+      const isDuel=()=>mode==='challenge'&&!building58&&!ops58.active();
+      function finish(win){
+        const yes=isDuel();
+        ui('resultChallengeBtn').textContent=yes?'回传战果 · 邀好友反攻':'分享开局阵型 · 邀好友破阵';
+        if(!yes||lastResult===sessionId)return;
+        lastResult=sessionId;
+        const msg='第 '+challengeRound+' 回合　'+activeChallenger+'　·　'+(win?'破阵成功':'未能破阵')+'　'+Math.ceil(battleElapsed)+' 秒';
+        vaultData.logs=[msg,...vaultData.logs].slice(0,8);write();
+      }
+      // Optional, untrusted recap. Never grants rewards or changes the roster/budget.
+      function recap(){
+        if(!isDuel()||phase!=='ended'||lastResult!==sessionId)return null;
+        return {r:challengeRound,w:units.some(u=>u.hp>0&&u.team==='blue'&&u.kind!=='wall')?1:0,t:Math.min(86400,Math.ceil(battleElapsed))};
+      }
+      function showReport(p){
+        if(!p||!Number.isInteger(p.r)||p.r<1||p.r>99||![0,1].includes(p.w)||
+           !Number.isInteger(p.t)||p.t<0||p.t>86400)return '';
+        return '上回合战果 · '+(p.w?'破阵成功':'未能破阵')+' · '+p.t+' 秒';
+      }
+      function start(data){
+        ensureAudio();
+        returnToBattleResult=false;
+        for(const el of [challengeModal,resultModal,startModal])el.classList.add('hidden');
+        loadChallenge({units:[],name:'我的防线'});
+        building58=true;challengeRound=0;
+        inkBudget=Math.max(500,data?.budget||0);
+        if(data){
+          chalName.value=data.name;
+          const list=data.units.map(p=>({typeId:p.typeId,team:'blue',x:wx(p.nx),z:wz(p.ny),locked:false,paid:getType(p.typeId).cost}));
+          replaceArmy(list,0);
+        }
+        stageTagEl.textContent='好友攻防 · 布防';
+        hintPillEl.textContent='在蓝区画防线，好友可用与你花费相同的军费。';
+        updateModeUI();updateHud();
+      }
+      function paragraph(parent,txt){
+        const p=document.createElement('p');p.textContent=txt;parent.appendChild(p);
+      }
+      function toggle(on){
+        drawer.hidden=!on;vault.setAttribute('aria-expanded',String(on));
+        vault.textContent=on?'收起记录':'防线与战绩';
+        if(!on)return;
+        const list=ui('friendSaves58'),logs=ui('friendLogs58');
+        list.replaceChildren();logs.replaceChildren();
+        for(const code of vaultData.saves){
+          let d;try{d=decodeChallenge(code)}catch{continue}
+          const b=document.createElement('button');
+          b.className='friendB58';
+          b.textContent=d.name+' · '+d.units.length+' 单位 · '+d.budget+' 军费　载入';
+          b.onclick=()=>start(d);
+          list.appendChild(b);
+        }
+        if(!list.firstChild)paragraph(list,'画好防线后，点「保存防线」即可反复编辑。');
+        for(const line of vaultData.logs)paragraph(logs,line);
+        if(!logs.firstChild)paragraph(logs,'暂无交手记录。可先试攻下方的演练阵型。');
+      }
+      function sync(){
+        save.disabled=!currentShare;
+        const stored=currentShare&&vaultData.saves.includes(currentShare.code);
+        save.textContent=stored?'已保存至本机':'保存防线至本机';
+        const line=ui('reply58');
+        line.textContent=showReport(recap());
+        line.hidden=!line.textContent;
+        if(line.textContent)line.textContent+='，随新防线回传';
+      }
+      save.onclick=()=>{
+        if(!currentShare)return;
+        const code=currentShare.code;
+        vaultData.saves=[code,...vaultData.saves.filter(c=>c!==code)].slice(0,3);
+        sync();if(!write())save.textContent='未获本机存储权限，仅本次有效';
+        if(!drawer.hidden)toggle(true);
+      };
+      vault.onclick=()=>toggle(drawer.hidden);
+      ui('draw58').onclick=()=>start(null);
+      function receive(){
+        const hash=window.location?.hash||'';
+        if(!hash.startsWith('#duel='))return false;
+        if(!iRun&&startModal.classList.contains('hidden')){showToast('收到新邀请，回首页打开好友攻防查看');return false}
+        chalIn.value=hash.slice(6,5007);
+        if(iRun)stopIntro();
+        openChallenge(false,true);preview58();
+        // Do not keep an invitation hash after the player starts editing a reply.
+        try{window.history.replaceState(null,'',window.location.pathname+window.location.search)}catch{}
+        return true;
+      }
+      window.addEventListener('hashchange',receive);
+      return {finish,isDuel,recap,showReport,toggle,sync,receive,linkBase};
+    })();
+
     // BZ v1 keeps the classic type indices. Prices and stats always come from this game.
     function formationCost(list) {
       return list.reduce((total, u) => total + getType(u.typeId).cost, 0);
@@ -6876,8 +7326,9 @@ body[data-paused=yes] #pausedFlag{display:block}
         return [i, x, y];
       });
       // 2D v1 supports y=60..940. Preserve the extra strip of 3D ground when both peers use 3D.
-      const round = mode === 'challenge' ? Math.min(99, challengeRound + 1) : 1;
+      const round = friend58.isDuel() ? Math.min(99, challengeRound + 1) : 1;
       const payload = { v: 1, round, n: challengeName(name), b: formationCost(blues), u: arr };
+      const summary=friend58.recap();if(summary)payload.rp=summary;
       if (arr.some(row => row[2] < 60 || row[2] > 940)) {
         payload.z3 = arr.map(row => row[2]);
         for (const row of arr) row[2] = Math.max(60, Math.min(940, row[2]));
@@ -6891,8 +7342,10 @@ body[data-paused=yes] #pausedFlag{display:block}
       return Number.isInteger(x) && Number.isInteger(y) && x >= 20 && x <= 480 && y >= 35 && y <= 965;
     }
     function decodeChallenge(raw) {
-      const text = String(raw || '').trim();
+      let text = String(raw || '').trim();
       if (text.length > 5000) throw new Error('邀请过长，请重新复制');
+      const embedded=text.match(/#duel=(BZ-[A-Za-z0-9_-]+={0,2})(?=$|[\s，。！：」】])/);
+      if(embedded)text=embedded[1];
       const codes = text.match(/(?:^|[\s：:「【])(BZ-|DAY-)[A-Za-z0-9_-]+={0,2}(?=$|[\s，。！：」】])/g);
       if (!codes) throw new Error('请粘贴完整邀请或 BZ- 阵型码');
       const s = codes[codes.length - 1].replace(/^[\s：:「【]/, '');
@@ -6916,7 +7369,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       });
       if (!list.some(u => getType(u.typeId).kind !== 'wall')) throw new Error('防线中缺少作战单位');
       const round = Number.isInteger(data.round) && data.round > 0 && data.round <= 99 ? data.round : 1;
-      return { name: challengeName(data.n), round, budget: formationCost(list), units: list };
+      return { name: challengeName(data.n), round, budget: formationCost(list), units: list, report:friend58.showReport(data.rp) };
     }
     function makeDemo(kind) {
       const demo = kind === 'armor'
@@ -6936,12 +7389,13 @@ body[data-paused=yes] #pausedFlag{display:block}
       return lastCopyDay === today;
     }
     function updateCopyLabel() {
-      copyChallengeBtn.textContent = copiedToday() ? '复制完整邀请' : '复制邀请 · 每日首次 +100';
+      copyChallengeBtn.textContent = copiedToday() ? '复制邀请链接' : '复制邀请链接 · 首次 +100';
     }
     function refreshExport() {
       let r, message = '先在左侧蓝区部署部队再生成挑战码。';
       try { r = encodeChallenge(chalName.value); } catch (err) { message = err.message; }
       currentShare = r;
+      friend58.sync();
       chalOut.value = r ? r.code : '';
       copyChallengeBtn.disabled = copyRawCodeBtn.disabled = !r;
       updateCopyLabel();
@@ -6949,14 +7403,16 @@ body[data-paused=yes] #pausedFlag{display:block}
       document.getElementById('shareCardCount').textContent = (r ? r.count : 0) + ' 个单位';
       document.getElementById('shareCardBudget').textContent = '双方各 ' + (r ? r.budget : 0) + ' 军费';
     }
-    chalIn.addEventListener('input', () => {
+    function preview58(){
       if (!chalIn.value.trim()) { challengePreview.textContent = '粘贴挑战码，或试试上方两套阵型。'; return; }
       try {
         const d = decodeChallenge(chalIn.value);
-        challengePreview.textContent = '第 ' + d.round + ' 回合 · 「' + d.name + '」· ' + d.units.length + ' 个单位 · 各 ' + d.budget + ' 军费';
+        challengePreview.textContent = (d.report ? '好友回传 · '+d.report+'\n' : '')+'第 ' + d.round + ' 回合 · 「' + d.name + '」· ' + d.units.length + ' 个单位 · 各 ' + d.budget + ' 军费';
       } catch (err) { challengePreview.textContent = err.message; }
-    });
+    }
+    chalIn.addEventListener('input',preview58);
     function setChalTab(tab) {
+      friend58.toggle(false);
       const isS = tab === 'send';
       document.getElementById('sendChallengePanel').classList.toggle('hidden', !isS);
       document.getElementById('joinChallengePanel').classList.toggle('hidden', isS);
@@ -6970,6 +7426,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       if (fromResult) resultModal.classList.add('hidden');
       setChalTab(!forceJoin && (fromResult || shareFormation().length) ? 'send' : 'join');
       challengeModal.classList.remove('hidden');
+      challengeModal.querySelector('.modal-card')?.scrollTo?.(0,0);
     }
     function closeChallenge() {
       challengeModal.classList.add('hidden');
@@ -6995,7 +7452,10 @@ body[data-paused=yes] #pausedFlag{display:block}
     document.getElementById('tabJoinChallenge').addEventListener('click', () => setChalTab('join'));
     chalName.addEventListener('input', refreshExport);
     function inviteText(r) {
-      return '《笔尖战区》 第 ' + r.round + ' 回合\n「' + r.name + '」摆下了 ' + r.budget + ' 军费的防线，给你同样的军费，敢来破阵吗？\n打开游戏，点「好友战 → 接受挑战」，粘贴整段邀请。\n' + r.code;
+      const d=decodeChallenge(r.code);
+      const line=d.report?'「'+r.name+'」'+d.report+'，这回换你进攻！':'「'+r.name+'」摆下了防线，等你来破！';
+      const msg='《笔尖战区》第 '+r.round+' 回合 · 双方各 '+r.budget+' 军费\n'+line+'\n点链接预览，或将整段粘贴到「好友攻防」。\n'+friend58.linkBase+r.code;
+      return msg.length+r.code.length+10<=5000?msg+'\n阵型码：'+r.code:msg;
     }
     async function copyFormation(invite) {
       const r = currentShare;
@@ -8008,18 +8468,441 @@ body[data-paused=yes] #pausedFlag{display:block}
       });
     }
 
+
+    // Bounded JPEG cache, taken immediately after WebGL draw. This never reads
+    // the screen, microphone, identity or DOM. Only the current match is held.
+    const reel58=(()=>{
+      const box=ui('extras58'), open=ui('r58Open'), status=ui('r58State'), dialog=ui('r58Dialog');
+      const dst=ui('r58Scene'), video=ui('r58Player'), note=ui('r58Note');
+      const save=ui('r58Save'), share=ui('r58Share'), replay=ui('r58Replay');
+      const sample=document.createElement('canvas'), fps=compactGPU?10:12;
+      let game=null;
+      function reset(){
+        const g=game;game=null;box.hidden=true;
+        if(!g)return;
+        if(dialog.open)close();
+        clearTimeout(g.delay);clearTimeout(g.beat);
+        stop(g);
+        if(g.url){video.onerror=null;video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(g.url)}
+        video.hidden=true;dst.hidden=false;save.hidden=share.hidden=replay.hidden=true;
+        if(g.cover)URL.revokeObjectURL(g.cover);
+        save.removeAttribute('href');g.file=null;
+        sample.width=0;dst.width=540;
+      }
+      function stop(g){
+        if(g.rec&&g.rec.state!=='inactive')try{g.rec.stop()}catch{}
+        if(g.stream)g.stream.getTracks().forEach(t=>t.stop());
+        g.stream=g.rec=null;
+      }
+      function close(){
+        if(!video.hidden)video.pause();
+        if(dialog.close)dialog.close();else dialog.removeAttribute('open');
+      }
+      function enter(){
+        if(!game)return;
+        if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
+        if(!video.hidden){video.currentTime=0;video.play().catch(()=>{})}
+        else if(game.done)play(game,false);
+      }
+      open.onclick=enter;ui('r58Close').onclick=close;
+      dialog.addEventListener('close',()=>{if(!video.hidden)video.pause()});
+      replay.onclick=()=>{if(game&&game.done)play(game,false)};
+      share.onclick=async()=>{
+        const g=game;if(!g?.file)return;
+        try{await navigator.share({files:[g.file],title:'笔尖战区 · 我的战斗短片'})}
+        catch(e){if(game===g&&e.name!=='AbortError')note.textContent='当前应用不支持分享，保存视频后可手动发布。'}
+      };
+      document.addEventListener('visibilitychange',()=>{
+        const rec=game?.rec;
+        if(!rec)return;
+        try{
+          if(document.hidden&&rec.state==='recording')rec.pause();
+          else if(!document.hidden&&rec.state==='paused')rec.resume();
+        }catch{}
+      });
+      function session(){
+        return game||= {recent:[],best:[],score:-1,hold:0,next:0,waiting:0,end:0,closed:false,last:null};
+      }
+      function frame(ts,stopped){
+        if(stopped||demoActive||!sample.toBlob||!canvas.width||!canvas.height||
+           (phase!=='battle'&&!(game?.end&&ts<=game.end)))return;
+        const g=session();
+        if(g.closed||g.waiting>=2||ts<g.next)return;
+        g.next=ts+1000/fps-2;
+        try{
+          // Retain the full vertical field. On wide screens trim only the outer edges.
+          const w=canvas.width,h=canvas.height,sw=Math.min(w,h*1.30),sh=Math.min(h,w*1.38);
+          const width=compactGPU?432:540,height=Math.round(width*sh/sw);
+          if(sample.width!==width||sample.height!==height){sample.width=width;sample.height=height}
+          sample.getContext('2d',{alpha:false}).drawImage(canvas,(w-sw)/2,(h-sh)/2,sw,sh,0,0,width,height);
+          let b=0,r=0;
+          for(const u of units)if(u.hp>0&&u.kind!=='wall')u.team==='blue'?b++:r++;
+          const p=pressureLog.blue,q=pressureLog.red,prev=g.last;
+          const chain=p.chain+q.chain,cross=p.cross+q.cross,rout=p.rout+q.rout;
+          const flags={b,r,chain,cross,rout};
+          const loss=prev?Math.max(0,prev.b-b)+Math.max(0,prev.r-r):0;
+          const weight=prev?5*(chain-prev.chain)+3*(cross-prev.cross)+2*(rout-prev.rout)+4*loss:0;
+          if(!prev||weight>0)g.caption=!prev?'交锋':chain>prev.chain?'连锁压制':cross>prev.cross?'两翼夹击':rout>prev.rout?'压制击退':'火力交锋';
+          if(weight>0)g.hold=fps;
+          const f={b,r,weight,t:formatTime(battleElapsed),label:g.hold>0?g.caption:'战场实况',blob:null};
+          if(g.hold>0)g.hold--;
+          g.last=flags;g.waiting++;
+          sample.toBlob(blob=>{g.waiting--;f.blob=blob},'image/jpeg',.78);
+          const list=g.recent;
+          list.push(f);
+          if(list.length>6*fps)list.shift();
+          if(!g.end&&list.length>=4*fps){
+            const group=list.slice(-4*fps);
+            let score=0;
+            for(let i=0;i<group.length;i++)score+=group[i].weight*(1-Math.abs(i/(4*fps)-.58));
+            if(score>g.score){g.score=score;g.best=group}
+          }
+        }catch{g.closed=true}
+      }
+      function finish(won){
+        if(!sample.toBlob)return;
+        const g=session();
+        g.won=won;g.end=performance.now()+(Number.isFinite(victoryStartMs)?1730:290);
+        g.chain=pressureLog.blue.chain;g.pressure=battleCounters;
+        g.stage=mode==='campaign'?(eliteRun?'精英 · ':'战区 ')+String(currentLevel).padStart(2,'0')+'　'+LEVELS[currentLevel-1].name:
+          ops58.active()?(ops58.active().kind==='daily'?'每日 · ':'随机 · ')+ops58.active().title:mode==='challenge'?'好友攻防':isDrill?'压制演练':'自由沙盒';
+        box.hidden=false;open.disabled=true;status.textContent='选取精彩镜头…';
+        g.delay=setTimeout(()=>prepare(g),g.end-performance.now()+75);
+      }
+      function prepare(g){
+        if(game!==g)return;
+        g.closed=true;
+        const tail=g.recent.slice(-2*fps);
+        const frames=(g.best.length&&!g.best.some(x=>tail.includes(x))?[...g.best,...tail]:g.recent).filter(x=>x.blob);
+        g.best=g.recent=null;
+        if(!frames.length){status.textContent='当前设备未能取到画面';return}
+        g.frames=frames;
+        open.disabled=false;
+        play(g,true);
+      }
+
+      function paint(g,img,f,at,seal){
+        const c=dst.getContext('2d',{alpha:false}),sun='#f5c969',ice='#a1e0ff';
+        const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+        const label=(t,x,y,n,col,side='left')=>{
+          c.font='800 '+n+'px "PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+          c.fillStyle=col;c.textAlign=side;c.fillText(t,x,y,470);
+        };
+        const h=540*img.height/img.width,top=459-h/2;
+        rect(0,0,540,960,'#091420');
+        c.drawImage(img,0,top,540,h);
+        const gradient=c.createLinearGradient(0,0,0,960);
+        for(const [y,a] of [[0,1],[Math.max(90,top),.98],[top+98,0],[top+h-98,0],[Math.min(860,top+h),.98],[960,1]])
+          gradient.addColorStop(y/960,'rgba(9,20,32,'+a+')');
+        rect(0,0,540,960,gradient);
+        rect(30,39,7,25,sun);
+        label('笔尖战区   /   3D',50,60,24,sun);
+        label(f.t,509,60,24,'#d6e2ec','right');
+        label(g.stage,30,119,35,'#fff');
+        const sum=Math.max(1,f.b+f.r),p=Math.round(478*f.b/sum);
+        rect(31,175,478,5,'#f77f72');rect(31,175,p,5,'#61cdff');
+        label('蓝军   '+f.b,31,163,21,ice);
+        label(f.r+'   红军',509,163,21,'#ffa593','right');
+        const outcome=seal?(g.won?'战斗胜利':'行动失利'):f.label;
+        label(outcome,30,776,46,seal?sun:'#fff');
+        const detail=seal?'蓝军压制 '+g.pressure+' 次   /   连锁 '+g.chain+' 次':'你会怎样指挥这一战？';
+        label(detail,32,833,25,'#cfdeeb');
+        rect(32,883,476,4,'#3f5064');rect(32,883,476*at,4,sun);
+      }
+      function fallback(g){
+        if(game!==g)return;
+        stop(g);
+        status.textContent='回看本局   ·   静音';
+        note.textContent='当前设备无法导出视频，可在这里回看本局。';
+        if(!g.done)return;
+        replay.hidden=false;
+        if(!g.cover&&g.drawn&&dst.toBlob)dst.toBlob(blob=>{
+          if(!blob||game!==g||g.cover)return;
+          g.cover=URL.createObjectURL(blob);save.href=g.cover;save.download='笔尖战区-战报.jpg';
+          save.hidden=false;save.textContent='保存战报图';
+        },'image/jpeg',.90);
+      }
+      function record(g){
+        if(!dst.captureStream||!window.MediaRecorder)return false;
+        const MR=window.MediaRecorder;
+        const candidates=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp8','video/webm',''];
+        try{
+          g.stream=dst.captureStream(fps);
+          for(const mimeType of candidates){
+            if(mimeType&&MR.isTypeSupported&&!MR.isTypeSupported(mimeType))continue;
+            try{
+              const rec=new MR(g.stream,{mimeType,videoBitsPerSecond:2200000});
+              const parts=[];
+              rec.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
+              rec.onerror=()=>{if(rec===g.rec)fallback(g)};
+              rec.onstop=()=>{
+                if(game!==g||rec!==g.rec)return;
+                if(!parts.length||!g.done){fallback(g);return}
+                stop(g);
+                const type=(parts[0].type||rec.mimeType||mimeType).split(';')[0],ext=type.includes('mp4')?'mp4':'webm';
+                const clip=new Blob(parts,{type}),filename='笔尖战区-'+Date.now()+'.'+ext;
+                g.url=URL.createObjectURL(clip);
+                video.onerror=()=>{
+                  if(g===game)note.textContent='设备无法预览此格式，请保存视频后用其他播放器打开。';
+                };
+                video.src=g.url;video.hidden=false;dst.hidden=true;
+                if(dialog.open)video.play().catch(()=>{});
+                save.href=g.url;save.download=filename;save.hidden=false;save.textContent='保存视频';
+                status.textContent=ext.toUpperCase()+'   ·   预览与保存';
+                note.textContent='竖屏静音短片仅保存在本机，开始下一局前请保存。';
+                if(navigator.share&&navigator.canShare&&typeof File==='function'){
+                  const file=new File([clip],filename,{type});
+                  try{if(navigator.canShare({files:[file]})){g.file=file;share.hidden=false}}catch{}
+                }
+                g.frames=null;
+              };
+              rec.start();g.rec=rec;return true;
+            }catch{}
+          }
+        }catch{}
+        stop(g);return false;
+      }
+      // Decode one frame at a time, then encode the composed vertical canvas.
+      // The tail freeze keeps the outcome visible after even a very short fight.
+      function play(g,encode){
+        if(g!==game||!g.frames||g.playing)return;
+        g.playing=true;g.done=false;replay.hidden=true;
+        const list=g.frames,n=list.length,steps=Math.max(fps*2,n)+fps;
+        let i=0,prev=null,img=null;
+        const next=async()=>{
+          if(g!==game)return;
+          if(document.hidden){g.beat=setTimeout(next,250);return}
+          const k=Math.min(n-1,Math.floor(i*n/(steps-fps))),f=list[k];
+          try{
+            if(prev!==f){
+              img=new Image();
+              const url=URL.createObjectURL(f.blob);
+              try{
+                await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
+              }finally{URL.revokeObjectURL(url)}
+              if(game!==g)return;
+              prev=f;
+            }
+            const progress=(i+1)/steps;
+            paint(g,img,f,progress,i>=steps-2*fps||!f.r||!f.b);
+            g.drawn=true;
+            if(!i){
+              if(!encode||!record(g))fallback(g);
+              else note.textContent='正在本机生成竖屏静音短片，请留在本页。';
+            }
+            if(g.rec)status.textContent='生成中   '+Math.floor(progress*100)+'%';
+          }catch{
+            g.playing=false;g.done=true;fallback(g);
+            status.textContent='暂时无法生成';note.textContent='本机无法处理战斗画面，可返回战报重试。';return;
+          }
+          g.beat=setTimeout(()=>{
+            if(g!==game)return;
+            if(++i<steps){next();return}
+            g.playing=false;g.done=true;
+            if(g.rec&&g.rec.state!=='inactive'){
+              try{g.rec.stop()}catch{fallback(g)}
+            }else if(!g.rec)fallback(g);
+          },1000/fps);
+        };
+        next();
+      }
+      return {frame,finish,reset};
+    })();
+
+    // Command centre. Campaign saves and new service records are deliberately separate.
+    const command58=(()=>{
+      const hub=ui('dispatch58'),tabs=['daily','random','board','career'];
+      const path='https://sketch-legion-ops58.triplesage2.chatgpt.site/api/rank';
+      const key=STORAGE_KEY+'_service58', tiers=['列兵','上等兵','下士','中士','上士','少尉','中尉','上尉','少校','中校','上校','少将','中将','上将','大将','元帅'];
+      const limits=[0,20,50,90,140,200,270,350,450,570,700,850,1030,1250,1500,1800];
+      const num=(v,max=1e7)=>Number.isSafeInteger(v)&&v>=0&&v<=max?v:0;
+      let data={},panel='daily',from=null,last=-1,busy=false,serial=0,stale=false,mem=false,preview=null;
+      try{const row=JSON.parse(localStorage.getItem(key)||'null');if(row&&typeof row==='object'&&!Array.isArray(row))data=row}catch{}
+      const persist58=()=>{try{localStorage.setItem(key,JSON.stringify(data));mem=false}catch{mem=true}};
+      function updateDay(){
+        const d=ops58.today();
+        if(data.day!==d){
+          data.day=d;data.duels=0;data.fields=0;data.best=null;data.key='';data.own=null;
+        }
+      }
+      const merit=()=>num(data.bonus)+starsEarned()*20+medals()*60;
+      const rank=()=>limits.filter(need=>merit()>=need).length-1;
+      function update(){
+        updateDay();
+        ui('gradeText58').textContent=tiers[rank()]+' · '+merit();
+        ui('grade58').title='查看军衔和晋升条件';
+        ui('dailyText58').textContent=data.best?'今日已胜':'每日挑战';
+      }
+      function career(){
+        const i=rank(),n=merit();
+        ui('rankLabel58').textContent=tiers[i]+'　'+n+' 军功';
+        ui('rankNext58').textContent=i===tiers.length-1?'已获最高军衔':'再获 '+(limits[i+1]-n)+' 军功晋升'+tiers[i+1];
+        ui('fill58').style.width=(i===tiers.length-1?100:(n-limits[i])/(limits[i+1]-limits[i])*100)+'%';
+        ui('badges58').innerHTML=tiers.map((name,k)=>'<span class="'+(k===i?'now58':k<i?'won58':'')+'">'+name+'<i>'+limits[k]+'</i></span>').join('');
+        ui('earning58').textContent='战役每颗星 +20，精英勋章每枚 +60。每日挑战首胜 +50，随机战场前 3 胜各 +15，好友攻防前 3 胜各 +10。军衔只记录荣誉，不改变兵种强度。';
+        ui('history58').textContent='历次行动奖励 +'+num(data.bonus)+'　·　今日随机 '+num(data.fields,3)+'/3　好友 '+num(data.duels,3)+'/3'+(mem?'　当前无法存档':'');
+      }
+      function mission(){
+        const daily=panel==='daily',op=preview=ops58.brief(panel);
+        ui('day58').textContent=daily?op.day+'　/　每日':'任务　'+String(op.seed).slice(-5);
+        ui('opTitle58').textContent=op.title;ui('goal58').textContent=op.goal;
+        ui('budget58').textContent='军费 '+op.budget;ui('environment58').textContent=LEVELS[op.climate-1].name;
+        ui('opponents58').textContent='敌军 '+op.list.filter(it=>it.typeId!=='wall').length+'　·　油桶 '+op.barrelXZ.length;
+        ui('personal58').textContent=daily?(data.best?'今日最佳 '+num(data.best.points)+' 分　·　首胜奖励已领':'今日首胜 +50 军功　·　可重复挑战'):'今日随机奖励 '+num(data.fields,3)+'/3　·　每胜 +15 军功';
+        ui('details58').textContent=(daily?'北京时间零点更新。所有人同题，按存活比例和速度计分。':'换一张战场，敌阵和任务一起变化。重新部署可重试同一局。')+' 全员基础等级，无支援。可用「一键布阵」起步。';
+        ui('goBoard58').hidden=!daily;ui('shuffle58').hidden=daily;
+      }
+      const alias=p=>'蓝鹰 · '+p.slice(0,6).toUpperCase();
+      const validPlayer=p=>typeof p==='string'&&/^[0-9a-f]{16}$/.test(p);
+      function controls(){
+        ui('mine58').textContent=data.best?'今日最佳 '+num(data.best.points)+' 分　·　'+(data.own?'全国第 '+num(data.own.place)+' 名':'尚未上榜'):'今天还没有获胜记录';
+        const uploaded=data.best&&data.own&&(data.own.points>data.best.points||(data.own.points===data.best.points&&data.own.ticks<=data.best.ticks));
+        const offline=window.location?.protocol==='file:';
+        ui('privacy58').textContent=offline?'离线版只保存本机记录。联网参赛请打开网页版，完成当日挑战。':'休闲榜只计最高分，同分看用时。提交后公开系统代号、分数和用时。仅上报随机标识、日期、兵数和用时。';
+        const submit=ui('send58');submit.hidden=offline||!data.best;
+        submit.disabled=!!uploaded||busy||stale;
+        submit.textContent=busy?'提交中…':uploaded?'已提交':data.own?'更新成绩':'提交成绩';
+        ui('reload58').disabled=busy||offline;
+      }
+      function paintBoard(d){
+        if(!Array.isArray(d.rows)||d.day!==ops58.today())throw Error('date');
+        data.own=validPlayer(d.own?.player)?d.own:null;persist58();
+        const me=data.own?.player;
+        ui('dayBoard58').textContent=d.day+'　·　'+num(d.total,1e9)+' 人参赛　·　前 50 名';
+        const box=ui('standings58');box.replaceChildren();
+        const line=(texts,cls='')=>{
+          const node=document.createElement('div');node.className=cls;
+          for(const text of texts){const el=document.createElement('span');el.textContent=String(text);node.appendChild(el)}
+          box.appendChild(node);
+        };
+        if(d.rows.length)line(['名次','指挥官','用时','得分']);
+        for(const v of d.rows.slice(0,50)){
+          if(!validPlayer(v.player))continue;
+          line([num(v.place),alias(v.player),(num(v.ticks)/60).toFixed(2)+'s',num(v.points)],me===v.player?'me58':v.place<4?'top58':'');
+        }
+        ui('notice58').textContent=me?'我的代号　'+alias(me)+'　·　'+num(data.own.points)+' 分':d.rows.length?'':'今天还没有人上榜，争取拿下首胜。';
+        controls();
+      }
+      async function board(send=false){
+        if(busy)return;
+        updateDay();controls();
+        const note=ui('notice58'),day=data.day,turn=++serial;
+        ui('standings58').replaceChildren();
+        ui('dayBoard58').textContent=day+'　·　北京时间零点更新';
+        if(window.location?.protocol==='file:'||typeof window.fetch!=='function'){
+          note.textContent='本机模式　·　全国榜需在联网网页版打开';return;
+        }
+        if(send&&(!data.best||stale))return;
+        busy=send;controls();note.textContent=send?'正在提交最佳成绩…':'正在读取全国榜…';
+        const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),8000);
+        try{
+          const opts={credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:abort.signal};
+          if(send){
+            if(!/^[a-f0-9]{48}$/.test(data.key||'')){
+              data.key=Array.from(window.crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');persist58();
+            }
+            const {start,alive,ticks}=data.best;
+            Object.assign(opts,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({day,key:data.key,start,alive,ticks})});
+          }
+          const q=!send&&validPlayer(data.own?.player)?'?me='+data.own.player:'';
+          const res=await window.fetch(path+q,opts);
+          if(turn!==serial)return;
+          if(res.status===409)throw Error('date');
+          if(!res.ok)throw Error(res.status===422?'invalid':'net');
+          const ret=await res.json();
+          if(turn!==serial)return;
+          if(ret.day!==day||ops58.today()!==day)throw Error('date');
+          stale=false;paintBoard(ret);
+        }catch(e){
+          if(turn!==serial)return;
+          stale=e.message==='date';
+          note.textContent=stale?'日期与榜单不一致，请检查设备时间并刷新。':e.message==='invalid'?'战绩未通过校验，请重新挑战。':'全国榜连接失败，成绩留在本机。请稍后刷新。';
+        }finally{
+          clearTimeout(timer);if(send)busy=false;
+          if(turn===serial)controls();
+        }
+      }
+      function show(view){
+        update();panel=view;
+        for(const tab of tabs)ui('t'+tab+'58').setAttribute('aria-pressed',String(view===tab));
+        ui('board58').hidden=view!=='board';ui('career58').hidden=view!=='career';
+        ui('mission58').hidden=view==='board'||view==='career';
+        if(view==='board')board();else if(view==='career')career();else mission();
+      }
+      function open(view){
+        from=document.activeElement;
+        hub.classList.remove('hidden');modalFocus();show(view);ui('t'+view+'58').focus();
+      }
+      function close(){
+        hub.classList.add('hidden');modalFocus();from?.focus?.();
+      }
+      function finish(win,alive,prior,medal){
+        if(last===sessionId)return;
+        last=sessionId;updateDay();
+        const op=ops58.active(),daily=op?.kind==='daily',points=ops58.score(),ticks=Math.round(battleElapsed*60);
+        const base=mode==='campaign'?(starsEarned()-prior)*20+(medal?60:0):0;
+        const was=limits.filter(k=>merit()-base>=k).length-1;
+        let more=0,record=false;
+        if(win&&daily&&op.day===data.day){
+          if(!data.best)more=50;
+          const best=data.best;
+          if(!best||points>best.points||points===best.points&&ticks<best.ticks){
+            data.best={points,ticks,start:initialBlueCount,alive};record=true;
+          }
+        }else if(win&&op?.kind==='random'&&num(data.fields,3)<3){
+          data.fields=num(data.fields,3)+1;more=15;
+        }else if(win&&friend58.isDuel()&&num(data.duels,3)<3){
+          data.duels=num(data.duels,3)+1;more=10;
+        }
+        data.bonus=num(data.bonus)+more;
+        if(more||record)persist58();
+        const parts=[];
+        if(points)parts.push((record?'个人新高 ':'得分 ')+points);
+        if(daily&&op.day!==data.day)parts.push('已跨日，本局不计榜');
+        if(more+base)parts.push('军功 +'+(base+more));
+        if(more+base||op)parts.push((rank()>was?'晋升':'')+tiers[rank()]);
+        if(mem&&parts.length)parts.push('未能写入存档');
+        ui('noticeAward58').textContent=parts.join(' · ');
+        ui('award58').hidden=!parts.length;
+        ui('inspectAward58').textContent=daily?'全国榜':op?'换战场':'军衔';
+        ui('inspectAward58').onclick=()=>{if(op&&!daily)ops58.reroll();open(daily?'board':op?'random':'career')};
+        update();
+      }
+      function bind(){
+        ui('grade58').onclick=()=>open('career');
+        ui('daily58').onclick=()=>open('daily');
+        ui('random58').onclick=()=>{ops58.reroll();open('random')};
+        ui('national58').onclick=()=>open('board');
+        ui('exit58').onclick=close;hub.onclick=e=>{if(e.target===hub)close()};
+        ui('reload58').onclick=()=>board();ui('send58').onclick=()=>board(true);
+        ui('boardDaily58').onclick=()=>show('daily');ui('goBoard58').onclick=()=>show('board');
+        for(const t of tabs)ui('t'+t+'58').onclick=()=>show(t);
+        ui('shuffle58').onclick=()=>{ops58.reroll();mission()};
+        ui('launch58').onclick=()=>{
+          if(panel==='daily'&&preview.day!==ops58.today()){show('daily');showToast('今日任务已更新');return}
+          close();ops58.launch(panel);
+        };
+        document.addEventListener('keydown',e=>{if(!hub.classList.contains('hidden')&&e.key==='Escape')close()});
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data.day!==ops58.today()){update();if(!hub.classList.contains('hidden'))show(panel)}});
+        update();
+      }
+      return {bind,finish,update,open,merit,rank,board};
+    })();
+
     function modalFocus(){
-      const stack=[introOverlay,adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
+      const stack=[introOverlay,ui('dispatch58'),adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
       const active=stack.find(el=>!el.classList.contains('hidden'));
       for(const el of stack)el.inert=el!==active;
       for(const el of [ui('command'),document.querySelector('footer'),camControlsEl,sandboxPresetsEl,ui('liveInfo')])el.inert=!!active;
     }
     const dialogObserver=new MutationObserver(modalFocus);
-    for(const el of [introOverlay,adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
+    for(const el of [introOverlay,ui('dispatch58'),adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
       dialogObserver.observe(el,{attributes:true,attributeFilter:['class']});
-    modalFocus();bindField();bindPuzzle();bindFilm();bindGallery();bindCareer();bootOps();makePortraits();loadLevel(1);
+    command58.bind();modalFocus();bindField();bindPuzzle();bindFilm();bindGallery();bindCareer();bootOps();makePortraits();loadLevel(1);
     requestAnimationFrame(loop);
-    startIntro(true);
+    if(friend58.receive())introOverlay.classList.add('hidden');
+    else if(window.location?.hash==='#daily'){introOverlay.classList.add('hidden');command58.open('daily')}
+    else startIntro(true);
   })();
   </script>
 </body>
