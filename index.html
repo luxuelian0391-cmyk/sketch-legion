@@ -755,28 +755,48 @@
       }
     }
 
-    // Shared 3D Geometries & Materials (60fps!)
+    // Shared 3D Geometries & Materials (high-detail yet silky 60fps!)
     const G = {
       box: new THREE.BoxGeometry(1, 1, 1),
-      cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 8),
-      sphere: new THREE.SphereGeometry(0.5, 8, 6),
-      cone: new THREE.ConeGeometry(0.5, 1, 6),
-      ring: new THREE.RingGeometry(0.75, 1.05, 16),
+      cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 10),
+      cyl6: new THREE.CylinderGeometry(0.5, 0.5, 1, 6),
+      sphere: new THREE.SphereGeometry(0.5, 10, 8),
+      dome: new THREE.SphereGeometry(0.5, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55),
+      cone: new THREE.ConeGeometry(0.5, 1, 8),
+      torus: new THREE.TorusGeometry(0.5, 0.14, 6, 12),
+      ring: new THREE.RingGeometry(0.75, 1.05, 18),
+      disc: new THREE.CircleGeometry(0.5, 20),
       plane: new THREE.PlaneGeometry(1, 1)
     };
     const M = {
-      blueMain: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.48, metalness: 0.18 }),
-      blueLight: new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, emissive: 0x0ea5e9, emissiveIntensity: 0.3 }),
-      redMain: new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.48, metalness: 0.18 }),
-      redLight: new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.35, emissive: 0xe11d48, emissiveIntensity: 0.3 }),
-      skin: new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.78 }),
-      dark: new THREE.MeshStandardMaterial({ color: 0x1e252e, roughness: 0.72, metalness: 0.25 }),
-      gun: new THREE.MeshStandardMaterial({ color: 0x11161c, roughness: 0.4, metalness: 0.75 }),
-      glass: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.9 }),
-      sandbag: new THREE.MeshStandardMaterial({ color: 0xc8b288, roughness: 0.96 }),
-      olive: new THREE.MeshStandardMaterial({ color: 0x4b5c41, roughness: 0.72, metalness: 0.15 }),
+      blueMain: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.48, metalness: 0.2 }),
+      blueArmor: new THREE.MeshStandardMaterial({ color: 0x2f5fa8, roughness: 0.42, metalness: 0.3 }),
+      blueLight: new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, emissive: 0x0ea5e9, emissiveIntensity: 0.45 }),
+      redMain: new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.48, metalness: 0.2 }),
+      redArmor: new THREE.MeshStandardMaterial({ color: 0x8f2828, roughness: 0.42, metalness: 0.3 }),
+      redLight: new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.3, emissive: 0xe11d48, emissiveIntensity: 0.45 }),
+      uniformBlue: new THREE.MeshStandardMaterial({ color: 0x4b5c6e, roughness: 0.85 }),
+      uniformRed: new THREE.MeshStandardMaterial({ color: 0x5c4742, roughness: 0.85 }),
+      skin: new THREE.MeshStandardMaterial({ color: 0xe6b88a, roughness: 0.72 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x1c222a, roughness: 0.75, metalness: 0.2 }),
+      tire: new THREE.MeshStandardMaterial({ color: 0x181b1f, roughness: 0.94, metalness: 0.05 }),
+      rim: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.32, metalness: 0.78 }),
+      gun: new THREE.MeshStandardMaterial({ color: 0x151a21, roughness: 0.38, metalness: 0.78 }),
+      gunTrim: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.42, metalness: 0.68 }),
+      glass: new THREE.MeshStandardMaterial({ color: 0x102333, roughness: 0.12, metalness: 0.92 }),
+      sandbag: new THREE.MeshStandardMaterial({ color: 0xc9b283, roughness: 0.96 }),
+      sandbagAlt: new THREE.MeshStandardMaterial({ color: 0xb39b6d, roughness: 0.96 }),
+      olive: new THREE.MeshStandardMaterial({ color: 0x4c5d3f, roughness: 0.76, metalness: 0.12 }),
+      desertTan: new THREE.MeshStandardMaterial({ color: 0xa68e66, roughness: 0.8 }),
+      khaki: new THREE.MeshStandardMaterial({ color: 0x7c6f52, roughness: 0.86 }),
+      wood: new THREE.MeshStandardMaterial({ color: 0x6b4b2d, roughness: 0.9 }),
+      rotorBlur: new THREE.MeshBasicMaterial({ color: 0x11161c, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false }),
       gold: new THREE.MeshBasicMaterial({ color: 0xfbbf24 }),
       whiteHit: new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      missileWhite: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4, metalness: 0.3 }),
+      headlight: new THREE.MeshBasicMaterial({ color: 0xfef9c3 }),
+      taillight: new THREE.MeshBasicMaterial({ color: 0xf43f5e }),
+      navGreen: new THREE.MeshBasicMaterial({ color: 0x4ade80 }),
       fire: new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.92 }),
       amber: new THREE.MeshBasicMaterial({ color: 0xfde047 }),
       barrelRed: new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.42, metalness: 0.25 }),
@@ -784,108 +804,301 @@
       barrelBand: new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.5 })
     };
 
-    function box(mat, sx, sy, sz, x, y, z) {
-      const m = new THREE.Mesh(G.box, mat);
+    function part(geo, mat, sx, sy, sz, x, y, z, rx = 0, ry = 0, rz = 0) {
+      const m = new THREE.Mesh(geo, mat);
       m.scale.set(sx, sy, sz);
       m.position.set(x, y, z);
+      if (rx || ry || rz) m.rotation.set(rx, ry, rz);
       m.castShadow = true; m.receiveShadow = true;
       return m;
     }
+    const box = (mat, sx, sy, sz, x, y, z, rx = 0, ry = 0, rz = 0) => part(G.box, mat, sx, sy, sz, x, y, z, rx, ry, rz);
+    const cyl = (mat, sx, sy, sz, x, y, z, rx = 0, ry = 0, rz = 0) => part(G.cyl, mat, sx, sy, sz, x, y, z, rx, ry, rz);
+    const sph = (mat, sx, sy, sz, x, y, z) => part(G.sphere, mat, sx, sy, sz, x, y, z);
 
     function createUnitMesh(kind, team, starLv = 0) {
       const root = new THREE.Group();
       const body = new THREE.Group();
       root.add(body);
-      const primary = team === 'blue' ? M.blueMain : M.redMain;
-      const accent = team === 'blue' ? M.blueLight : M.redLight;
+      const isBlue = team === 'blue';
+      const primary = isBlue ? M.blueMain : M.redMain;
+      const armor = isBlue ? M.blueArmor : M.redArmor;
+      const accent = isBlue ? M.blueLight : M.redLight;
+      const fatigues = isBlue ? M.uniformBlue : M.uniformRed;
       let rotor = null, tailRotor = null, muzzle = null, wheels = [];
+      let legL = null, legR = null, gunGroup = null, turret = null, navDot = null, antenna = null;
 
       if (kind === 'melee' || kind === 'ranged' || kind === 'ninja' || kind === 'sniper' || kind === 'flamer' || kind === 'bomber') {
-        const torsoMat = kind === 'ninja' ? M.dark : kind === 'flamer' ? M.olive : primary;
-        // Legs
-        body.add(box(M.dark, 0.26, 0.52, 0.26, -0.17, 0.26, 0));
-        body.add(box(M.dark, 0.26, 0.52, 0.26, 0.17, 0.26, 0));
-        // Torso + tactical vest
-        body.add(box(torsoMat, 0.68, 0.72, 0.44, 0, 0.86, 0));
-        body.add(box(primary, 0.72, 0.32, 0.5, 0, 0.92, 0));
-        // Head + helmet
-        body.add(box(M.skin, 0.46, 0.44, 0.44, 0, 1.44, 0));
-        body.add(box(kind === 'sniper' ? M.olive : primary, 0.56, 0.28, 0.54, 0, 1.64, 0));
-        // Visor / NVG goggles
-        if (kind === 'ninja') {
-          body.add(box(accent, 0.42, 0.14, 0.14, 0, 1.46, 0.24));
-        } else if (kind === 'flamer') {
-          body.add(box(M.glass, 0.42, 0.2, 0.12, 0, 1.44, 0.24));
-          const t1 = new THREE.Mesh(G.cyl, M.fire); t1.scale.set(0.24, 0.75, 0.24); t1.position.set(-0.18, 0.92, -0.34); body.add(t1);
-          const t2 = new THREE.Mesh(G.cyl, M.fire); t2.scale.set(0.24, 0.75, 0.24); t2.position.set(0.18, 0.92, -0.34); body.add(t2);
-        }
-        // Weapon facing +Z locally (we rotate root.rotation.y toward target!)
-        if (kind === 'sniper') {
-          body.add(box(M.gun, 0.12, 0.12, 1.75, 0.36, 0.95, 0.68));
-          muzzle = box(M.amber, 0.28, 0.28, 0.4, 0.36, 0.95, 1.65);
-        } else if (kind === 'ranged') {
-          body.add(box(M.gun, 0.18, 0.2, 1.35, 0.38, 0.9, 0.52));
-          muzzle = box(M.amber, 0.3, 0.3, 0.38, 0.38, 0.9, 1.3);
+        const suitMat = kind === 'ninja' ? M.dark : kind === 'flamer' ? M.olive : fatigues;
+        const vestMat = kind === 'ninja' ? M.dark : kind === 'sniper' ? M.olive : armor;
+        const helmMat = kind === 'ninja' ? M.dark : kind === 'sniper' ? M.olive : primary;
+
+        // Articulated Left & Right Legs (pivots at hip for natural running stride!)
+        legL = new THREE.Group(); legL.position.set(-0.18, 0.72, 0);
+        legL.add(cyl(suitMat, 0.25, 0.44, 0.25, 0, -0.22, 0));
+        legL.add(box(armor, 0.22, 0.14, 0.14, 0, -0.34, 0.11)); // knee pad
+        legL.add(box(M.dark, 0.24, 0.2, 0.36, 0, -0.62, 0.06)); // tactical boot
+        body.add(legL);
+
+        legR = new THREE.Group(); legR.position.set(0.18, 0.72, 0);
+        legR.add(cyl(suitMat, 0.25, 0.44, 0.25, 0, -0.22, 0));
+        legR.add(box(armor, 0.22, 0.14, 0.14, 0, -0.34, 0.11));
+        legR.add(box(M.dark, 0.24, 0.2, 0.36, 0, -0.62, 0.06));
+        body.add(legR);
+
+        // Tactical Waist Belt + Pouches + Pelvis
+        body.add(box(suitMat, 0.62, 0.2, 0.38, 0, 0.74, 0));
+        body.add(box(M.dark, 0.68, 0.12, 0.44, 0, 0.82, 0));
+        body.add(box(M.desertTan, 0.18, 0.18, 0.14, -0.22, 0.8, 0.22));
+        body.add(box(M.desertTan, 0.18, 0.18, 0.14, 0.22, 0.8, 0.22));
+
+        // Torso + Angled Plate-Carrier Vest + Shoulder Pads
+        body.add(box(suitMat, 0.64, 0.56, 0.38, 0, 1.12, 0));
+        body.add(box(vestMat, 0.68, 0.46, 0.46, 0, 1.14, 0.02));
+        body.add(box(primary, 0.54, 0.18, 0.5, 0, 1.18, 0.02)); // chest rig band
+        body.add(box(accent, 0.18, 0.1, 0.04, 0, 1.24, 0.26));  // faction patch
+        // Shoulder pads
+        body.add(sph(vestMat, 0.28, 0.24, 0.28, -0.4, 1.32, 0));
+        body.add(sph(vestMat, 0.28, 0.24, 0.28, 0.4, 1.32, 0));
+
+        // Role-specific Back Gear
+        if (kind === 'flamer') {
+          body.add(cyl(M.fire, 0.24, 0.66, 0.24, -0.15, 1.15, -0.32));
+          body.add(cyl(M.fire, 0.24, 0.66, 0.24, 0.15, 1.15, -0.32));
+          body.add(cyl(M.barrelBand, 0.26, 0.12, 0.26, -0.15, 1.26, -0.32));
+          body.add(cyl(M.barrelBand, 0.26, 0.12, 0.26, 0.15, 1.26, -0.32));
+          body.add(box(M.gunTrim, 0.42, 0.12, 0.14, 0, 1.48, -0.32));
+        } else if (kind === 'sniper') {
+          // Ghillie shoulder drape + rolled mat
+          body.add(box(M.olive, 0.78, 0.2, 0.56, 0, 1.38, -0.08));
+          body.add(cyl(M.khaki, 0.22, 0.58, 0.22, 0, 1.02, -0.28, 0, 0, Math.PI / 2));
         } else if (kind === 'bomber') {
-          const tube = new THREE.Mesh(G.cyl, M.gun); tube.scale.set(0.36, 1.25, 0.36); tube.rotation.x = 0.5; tube.position.set(0.38, 1.0, 0.32); body.add(tube);
-          muzzle = box(M.fire, 0.36, 0.36, 0.36, 0.38, 1.55, 0.62);
+          // Heavy mortar shell rack backpack
+          body.add(box(M.olive, 0.56, 0.52, 0.28, 0, 1.14, -0.3));
+          body.add(cyl(M.gunTrim, 0.14, 0.34, 0.14, -0.15, 1.44, -0.3));
+          body.add(cyl(M.gunTrim, 0.14, 0.34, 0.14, 0.15, 1.44, -0.3));
         } else {
-          body.add(box(M.gun, 0.14, 0.16, 1.05, 0.38, 0.88, 0.4));
-          muzzle = box(M.amber, 0.24, 0.24, 0.3, 0.38, 0.88, 1.0);
+          // Standard tactical backpack
+          body.add(box(M.desertTan, 0.46, 0.44, 0.24, 0, 1.14, -0.28));
+          body.add(box(M.dark, 0.38, 0.16, 0.27, 0, 1.0, -0.29));
+        }
+
+        // Neck + Rounded Head + Sculpted FAST Tactical Helmet + Comms Headset
+        body.add(cyl(M.skin, 0.22, 0.16, 0.22, 0, 1.42, 0));
+        body.add(sph(M.skin, 0.46, 0.48, 0.44, 0, 1.66, 0));
+        // Contoured Helmet Dome + Brim + Earcups
+        body.add(part(G.dome, helmMat, 0.58, 0.52, 0.58, 0, 1.68, -0.02));
+        body.add(box(helmMat, 0.54, 0.08, 0.16, 0, 1.78, 0.25)); // brim
+        body.add(box(M.dark, 0.12, 0.18, 0.18, -0.26, 1.64, -0.02)); // headset L
+        body.add(box(M.dark, 0.12, 0.18, 0.18, 0.26, 1.64, -0.02));  // headset R
+
+        // Eyes / Visor / Quad-NVG Goggles
+        if (kind === 'ninja') {
+          body.add(box(M.dark, 0.36, 0.18, 0.26, 0, 1.62, 0.16)); // balaclava lower face
+          body.add(box(M.dark, 0.42, 0.12, 0.16, 0, 1.72, 0.23)); // NVG mount
+          // Glowing quad-lens NVGs!
+          [-0.14, -0.05, 0.05, 0.14].forEach(nx => body.add(cyl(accent, 0.075, 0.14, 0.075, nx, 1.71, 0.31, Math.PI / 2, 0, 0)));
+        } else if (kind === 'flamer') {
+          body.add(box(M.dark, 0.4, 0.24, 0.18, 0, 1.62, 0.2)); // respirator mask
+          body.add(box(M.glass, 0.36, 0.15, 0.1, 0, 1.69, 0.25)); // visor
+          body.add(cyl(M.gunTrim, 0.14, 0.14, 0.14, 0, 1.54, 0.29, Math.PI / 2, 0, 0)); // filter
+        } else {
+          // Tactical sunglasses/goggles on helmet or brow + subtle eye visor
+          body.add(box(M.glass, 0.38, 0.12, 0.08, 0, 1.68, 0.21));
+          body.add(box(M.dark, 0.14, 0.1, 0.08, 0, 1.84, 0.24)); // NVG bracket
+          if (kind === 'sniper') {
+            body.add(box(M.olive, 0.62, 0.14, 0.62, 0, 1.78, -0.02)); // boonie camo brim
+          }
+        }
+
+        // Articulated Firing Arms + Detailed Multi-Part Weapons (group recoils on shot!)
+        gunGroup = new THREE.Group();
+        gunGroup.position.set(0.02, 1.08, 0.1);
+        // Right firing arm & Left support arm gripping forward
+        gunGroup.add(cyl(suitMat, 0.2, 0.46, 0.2, 0.34, 0.06, 0.16, 1.25, 0, -0.15));
+        gunGroup.add(sph(M.dark, 0.16, 0.16, 0.16, 0.32, 0.02, 0.38)); // glove R
+        gunGroup.add(cyl(suitMat, 0.19, 0.56, 0.19, -0.22, 0.08, 0.32, 1.32, 0, 0.72));
+        gunGroup.add(sph(M.dark, 0.16, 0.16, 0.16, 0.16, -0.02, 0.62)); // glove L
+
+        if (kind === 'sniper') {
+          // Barrett-style anti-materiel sniper rifle + scope + suppressor + bipod!
+          gunGroup.add(box(M.desertTan, 0.12, 0.2, 0.48, 0.28, -0.02, 0.12)); // stock
+          gunGroup.add(box(M.gun, 0.13, 0.18, 0.55, 0.28, 0.0, 0.52)); // receiver
+          gunGroup.add(box(M.dark, 0.09, 0.22, 0.18, 0.28, -0.18, 0.48)); // mag
+          gunGroup.add(cyl(M.gunTrim, 0.065, 1.15, 0.065, 0.28, 0.02, 1.26, Math.PI / 2, 0, 0)); // long barrel
+          gunGroup.add(cyl(M.gun, 0.11, 0.34, 0.11, 0.28, 0.02, 1.88, Math.PI / 2, 0, 0)); // suppressor
+          gunGroup.add(cyl(M.gun, 0.12, 0.48, 0.12, 0.28, 0.17, 0.54, Math.PI / 2, 0, 0)); // telescopic scope
+          gunGroup.add(box(M.gunTrim, 0.04, 0.26, 0.04, 0.18, -0.14, 1.05, 0, 0, -0.4));
+          gunGroup.add(box(M.gunTrim, 0.04, 0.26, 0.04, 0.38, -0.14, 1.05, 0, 0, 0.4));
+          muzzle = part(G.cone, M.amber, 0.34, 0.72, 0.34, 0.28, 0.02, 2.35, Math.PI / 2, 0, 0);
+        } else if (kind === 'ranged') {
+          // Heavy Squad Machine Gun (LMG) with drum ammo box & vented barrel!
+          gunGroup.add(box(M.gun, 0.14, 0.22, 0.38, 0.28, -0.02, 0.18)); // stock
+          gunGroup.add(box(M.gunTrim, 0.18, 0.22, 0.62, 0.28, 0.02, 0.58)); // receiver
+          gunGroup.add(box(M.olive, 0.26, 0.26, 0.24, 0.14, -0.14, 0.52)); // ammo box
+          gunGroup.add(cyl(M.gun, 0.1, 0.75, 0.1, 0.28, 0.04, 1.18, Math.PI / 2, 0, 0)); // heavy barrel
+          gunGroup.add(box(M.gunTrim, 0.05, 0.34, 0.05, 0.18, -0.16, 1.05, 0, 0, -0.35));
+          gunGroup.add(box(M.gunTrim, 0.05, 0.34, 0.05, 0.38, -0.16, 1.05, 0, 0, 0.35));
+          muzzle = part(G.cone, M.amber, 0.36, 0.6, 0.36, 0.28, 0.04, 1.82, Math.PI / 2, 0, 0);
+        } else if (kind === 'bomber') {
+          // Tripod Steel Mortar Tube + Baseplate!
+          const tube = cyl(M.gun, 0.3, 1.25, 0.3, 0.24, 0.22, 0.48, 0.48, 0, 0);
+          gunGroup.add(tube);
+          gunGroup.add(cyl(M.gunTrim, 0.36, 0.12, 0.36, 0.24, 0.72, 0.74, 0.48, 0, 0)); // muzzle collar
+          gunGroup.add(cyl(M.dark, 0.52, 0.1, 0.52, 0.24, -0.35, 0.22)); // baseplate
+          gunGroup.add(box(M.gunTrim, 0.06, 0.7, 0.06, 0.04, 0.0, 0.58, -0.25, 0, 0.28)); // bipod L
+          gunGroup.add(box(M.gunTrim, 0.06, 0.7, 0.06, 0.44, 0.0, 0.58, -0.25, 0, -0.28)); // bipod R
+          muzzle = part(G.sphere, M.fire, 0.48, 0.48, 0.48, 0.24, 0.85, 0.82);
+        } else if (kind === 'flamer') {
+          // Heavy Flamethrower Nozzle + Pilot Flame!
+          gunGroup.add(box(M.gun, 0.18, 0.2, 0.72, 0.28, 0.0, 0.48));
+          gunGroup.add(cyl(M.gunTrim, 0.11, 0.56, 0.11, 0.28, 0.0, 1.02, Math.PI / 2, 0, 0));
+          gunGroup.add(sph(M.blueLight, 0.14, 0.14, 0.14, 0.28, 0.02, 1.35)); // blue pilot spark
+          muzzle = part(G.cone, M.fire, 0.48, 1.05, 0.48, 0.28, 0.02, 1.85, Math.PI / 2, 0, 0);
+        } else {
+          // Assault Carbine / Spec-Ops Suppressed SMG
+          gunGroup.add(box(M.dark, 0.1, 0.18, 0.34, 0.28, -0.02, 0.18)); // stock
+          gunGroup.add(box(M.gun, 0.12, 0.18, 0.5, 0.28, 0.02, 0.5)); // receiver
+          gunGroup.add(box(M.dark, 0.08, 0.24, 0.12, 0.28, -0.16, 0.54, 0.25, 0, 0)); // curved mag
+          gunGroup.add(cyl(M.gunTrim, 0.06, 0.48, 0.06, 0.28, 0.04, 0.96, Math.PI / 2, 0, 0)); // barrel
+          gunGroup.add(box(M.gunTrim, 0.08, 0.09, 0.12, 0.28, 0.15, 0.5)); // holo sight
+          if (kind === 'ninja') gunGroup.add(cyl(M.gun, 0.1, 0.26, 0.1, 0.28, 0.04, 1.28, Math.PI / 2, 0, 0));
+          muzzle = part(G.cone, M.amber, 0.28, 0.52, 0.28, 0.28, 0.04, kind === 'ninja' ? 1.62 : 1.38, Math.PI / 2, 0, 0);
         }
         muzzle.visible = false;
-        body.add(muzzle);
+        gunGroup.add(muzzle);
+        body.add(gunGroup);
       } else if (kind === 'cavalry') {
-        // Armored APC / Humvee!
-        const hull = box(primary, 1.65, 0.82, 2.55, 0, 0.78, 0); body.add(hull);
-        body.add(box(primary, 1.35, 0.58, 1.45, 0, 1.35, -0.15));
-        body.add(box(M.glass, 1.2, 0.36, 0.12, 0, 1.35, 0.58));
-        body.add(box(M.dark, 0.72, 0.34, 0.72, 0, 1.78, -0.1));
-        body.add(box(M.gun, 0.18, 0.18, 1.25, 0, 1.82, 0.62));
-        muzzle = box(M.amber, 0.38, 0.38, 0.45, 0, 1.82, 1.35);
-        muzzle.visible = false; body.add(muzzle);
-        [[-0.86, 0.82], [0.86, 0.82], [-0.86, -0.82], [0.86, -0.82]].forEach(([wx, wz]) => {
-          const w = new THREE.Mesh(G.cyl, M.dark);
-          w.scale.set(0.76, 0.36, 0.76);
-          w.rotation.z = Math.PI / 2;
-          w.position.set(wx, 0.38, wz);
-          w.castShadow = true;
-          wheels.push(w); body.add(w);
+        // Detailed Modern Armored APC / Infantry Fighting Vehicle!
+        // Lower armored tub + side skirts + wheel arches
+        body.add(box(armor, 1.88, 0.56, 3.0, 0, 0.72, 0));
+        // Sloped front glacis hood plate
+        body.add(box(primary, 1.72, 0.52, 1.12, 0, 0.96, 1.18, 0.32, 0, 0));
+        // Armored engine grille + front bullbar bumper
+        body.add(box(M.dark, 1.12, 0.28, 0.12, 0, 0.9, 1.68));
+        body.add(box(M.gun, 1.82, 0.16, 0.18, 0, 0.62, 1.66));
+        body.add(box(M.gun, 0.12, 0.42, 0.12, -0.58, 0.78, 1.7));
+        body.add(box(M.gun, 0.12, 0.42, 0.12, 0.58, 0.78, 1.7));
+        // Twin glowing LED headlights & red taillights
+        body.add(box(M.headlight, 0.28, 0.16, 0.08, -0.64, 0.88, 1.68));
+        body.add(box(M.headlight, 0.28, 0.16, 0.08, 0.64, 0.88, 1.68));
+        body.add(box(M.taillight, 0.28, 0.14, 0.08, -0.64, 0.88, -1.52));
+        body.add(box(M.taillight, 0.28, 0.14, 0.08, 0.64, 0.88, -1.52));
+
+        // Sloped upper crew cabin + armored windshield + faction stripe
+        body.add(box(primary, 1.68, 0.66, 2.02, 0, 1.32, -0.32));
+        body.add(box(M.glass, 1.4, 0.36, 0.12, 0, 1.34, 0.72, -0.22, 0, 0));
+        body.add(box(accent, 1.74, 0.14, 1.4, 0, 1.18, -0.36)); // tactical side ID stripe
+        // Rear spare tire + ramp door seam
+        const spare = cyl(M.tire, 0.76, 0.28, 0.76, 0, 1.05, -1.62, Math.PI / 2, 0, 0); body.add(spare);
+        body.add(cyl(M.rim, 0.38, 0.31, 0.38, 0, 1.05, -1.62, Math.PI / 2, 0, 0));
+        // Roof equipment rack + radio whip antenna
+        body.add(box(M.olive, 0.56, 0.22, 0.56, -0.42, 1.74, -0.92));
+        antenna = cyl(M.gunTrim, 0.04, 1.85, 0.04, -0.66, 2.48, -1.12);
+        body.add(antenna);
+
+        // Elevated Turret with Autocannon, Mantlet & Smoke Launchers
+        turret = new THREE.Group();
+        turret.position.set(0, 1.72, -0.08);
+        turret.add(part(G.cyl6, armor, 1.08, 0.42, 1.18, 0, 0.16, 0));
+        turret.add(box(primary, 0.62, 0.28, 0.44, 0, 0.18, 0.52)); // mantlet
+        turret.add(cyl(M.dark, 0.44, 0.14, 0.44, -0.22, 0.42, -0.18)); // hatch
+        turret.add(cyl(M.gun, 0.16, 1.65, 0.16, 0, 0.2, 1.38, Math.PI / 2, 0, 0)); // cannon barrel
+        turret.add(cyl(M.gunTrim, 0.24, 0.22, 0.24, 0, 0.2, 2.2, Math.PI / 2, 0, 0)); // muzzle brake
+        turret.add(box(M.gunTrim, 0.16, 0.14, 0.22, -0.5, 0.24, 0.28, -0.3, -0.3, 0)); // smoke L
+        turret.add(box(M.gunTrim, 0.16, 0.14, 0.22, 0.5, 0.24, 0.28, -0.3, 0.3, 0));  // smoke R
+        muzzle = part(G.cone, M.amber, 0.55, 0.95, 0.55, 0, 0.2, 2.68, Math.PI / 2, 0, 0);
+        muzzle.visible = false; turret.add(muzzle);
+        body.add(turret);
+
+        // 4 Oversized Off-Road Rubber Tires with Silver Wheel Hubs!
+        [[-0.98, 0.96], [0.98, 0.96], [-0.98, -0.96], [0.98, -0.96]].forEach(([wx, wz]) => {
+          const wg = new THREE.Group();
+          wg.position.set(wx, 0.46, wz);
+          wg.add(cyl(M.tire, 0.92, 0.42, 0.92, 0, 0, 0, 0, 0, Math.PI / 2));
+          wg.add(cyl(M.rim, 0.48, 0.45, 0.48, 0, 0, 0, 0, 0, Math.PI / 2));
+          wg.add(box(M.dark, 0.48, 0.1, 0.42, 0, 0, 0));
+          wheels.push(wg); body.add(wg);
         });
       } else if (kind === 'wall') {
-        // Stacked 3-tier sandbag bunker
+        // Realistic Curved Stacked Sandbag Bunker with Wooden Stakes!
         for (let r = 0; r < 3; r++) {
-          const off = r % 2 === 0 ? -0.45 : 0.45;
+          const off = r % 2 === 0 ? 0 : 0.28;
           for (let i = -1; i <= 1; i++) {
-            const bag = box(M.sandbag, 0.82, 0.42, 0.88, off * 0.18, 0.21 + r * 0.38, i * 0.78);
+            const bag = sph(i % 2 === 0 ? M.sandbag : M.sandbagAlt, 0.92, 0.48, 1.05, Math.abs(i) * -0.14 + (r % 2) * 0.08, 0.22 + r * 0.36, i * 0.78 + off * 0.25);
             body.add(bag);
           }
         }
-        body.add(box(accent, 0.22, 0.22, 2.3, 0, 1.28, 0));
+        // Wooden vertical reinforcement stakes
+        [-1.12, 1.12].forEach(sz => body.add(cyl(M.wood, 0.14, 1.55, 0.14, -0.45, 0.74, sz)));
+        // Small faction pennant pole so side is instantly readable
+        body.add(cyl(M.gunTrim, 0.05, 1.9, 0.05, 0, 1.15, -1.05));
+        body.add(box(accent, 0.06, 0.34, 0.56, 0, 1.92, -0.76));
       } else if (kind === 'dragon') {
-        // Heavy Hovering Apache Gunship!
+        // Sculpted AH-64 Apache Attack Gunship!
         const heli = body;
         heli.position.y = 5.4;
-        heli.add(box(primary, 1.55, 1.15, 3.8, 0, 0, 0.3));
-        heli.add(box(M.glass, 1.28, 0.78, 1.4, 0, 0.18, 1.55));
-        heli.add(box(primary, 4.4, 0.22, 1.0, 0, -0.1, 0.2));
-        // Rocket pods
-        const podL = box(M.dark, 0.6, 0.56, 1.2, -1.75, -0.35, 0.35); heli.add(podL);
-        const podR = box(M.dark, 0.6, 0.56, 1.2, 1.75, -0.35, 0.35); heli.add(podR);
-        // Tail boom & fin
-        heli.add(box(primary, 0.58, 0.56, 3.4, 0, 0.12, -2.9));
-        heli.add(box(accent, 0.22, 1.45, 0.9, 0, 0.68, -4.3));
-        // Nose 30mm autocannon
-        heli.add(box(M.gun, 0.22, 0.22, 1.2, 0, -0.68, 1.95));
-        muzzle = box(M.amber, 0.52, 0.52, 0.6, 0, -0.68, 2.65); muzzle.visible = false; heli.add(muzzle);
-        // Spinning main rotor
-        rotor = new THREE.Group(); rotor.position.set(0, 0.92, 0.2);
-        rotor.add(box(M.dark, 7.6, 0.08, 0.34, 0, 0, 0));
-        rotor.add(box(M.dark, 0.34, 0.08, 7.6, 0, 0, 0));
+
+        // Aerodynamic tapered fuselage + nose cone + sensor pod
+        heli.add(sph(armor, 1.68, 1.24, 4.4, 0, 0.04, 0.1));
+        heli.add(box(primary, 1.48, 0.95, 2.75, 0, 0.08, -0.15));
+        heli.add(sph(M.dark, 0.72, 0.58, 0.85, 0, -0.16, 2.25)); // TADS/PNVS nose optics
+        heli.add(box(accent, 0.42, 0.18, 0.12, 0, -0.14, 2.66)); // glowing sensor lens
+        // Tandem stepped cockpit glass canopy
+        heli.add(box(M.glass, 1.06, 0.62, 1.55, 0, 0.46, 1.25, 0.24, 0, 0));
+        heli.add(box(M.glass, 1.12, 0.58, 1.1, 0, 0.62, 0.38));
+        // Twin side jet turbine nacelles with intakes & dark exhausts
+        [-1.08, 1.08].forEach(ex => {
+          heli.add(cyl(primary, 0.62, 1.85, 0.62, ex, 0.36, -0.35, Math.PI / 2, 0, 0));
+          heli.add(cyl(M.gun, 0.48, 0.28, 0.48, ex, 0.36, -1.28, Math.PI / 2, 0, 0));
+          heli.add(cyl(M.gunTrim, 0.5, 0.22, 0.5, ex, 0.36, 0.56, Math.PI / 2, 0, 0));
+        });
+        // Swept Stub-Wings + Twin Hydra Rocket Pods + 4 Hellfire Missiles!
+        heli.add(box(armor, 4.8, 0.22, 1.05, 0, -0.12, 0.25));
+        [-1.6, 1.6].forEach(wx => {
+          heli.add(cyl(M.gun, 0.56, 1.35, 0.56, wx, -0.44, 0.38, Math.PI / 2, 0, 0));
+          heli.add(box(M.amber, 0.42, 0.42, 0.08, wx, -0.44, 1.04)); // rocket tubes front
+        });
+        [-2.25, 2.25].forEach(wx => {
+          heli.add(cyl(M.missileWhite, 0.14, 1.25, 0.14, wx, -0.42, 0.48, Math.PI / 2, 0, 0));
+          heli.add(part(G.cone, M.redMain, 0.15, 0.28, 0.15, wx, -0.42, 1.2, Math.PI / 2, 0, 0));
+        });
+        // Navigation wingtip lights
+        navDot = sph(isBlue ? M.navGreen : M.redLight, 0.22, 0.22, 0.22, -2.42, -0.05, 0.28);
+        heli.add(navDot);
+        heli.add(sph(M.redLight, 0.22, 0.22, 0.22, 2.42, -0.05, 0.28));
+
+        // Landing Gear Skids / Wheels
+        [-0.78, 0.78].forEach(gx => {
+          heli.add(box(M.gunTrim, 0.1, 0.65, 0.12, gx, -0.78, 0.55));
+          heli.add(cyl(M.tire, 0.56, 0.2, 0.56, gx, -1.06, 0.58, 0, 0, Math.PI / 2));
+        });
+
+        // Tapered Tail Boom + Horizontal Stabilizer + Tall Vertical Fin
+        heli.add(cyl(primary, 0.46, 3.8, 0.58, 0, 0.22, -2.95, Math.PI / 2, 0, 0));
+        heli.add(box(armor, 2.1, 0.12, 0.62, 0, 0.28, -4.35)); // horiz stabilizer
+        heli.add(box(primary, 0.2, 1.65, 0.95, 0, 0.92, -4.45, -0.25, 0, 0)); // fin
+        heli.add(box(accent, 0.22, 0.34, 0.85, 0, 1.38, -4.55, -0.25, 0, 0)); // faction stripe
+
+        // Gimbaled Under-Nose 30mm Chain Gun
+        heli.add(cyl(M.gun, 0.18, 1.38, 0.18, 0, -0.68, 1.85, Math.PI / 2 + 0.16, 0, 0));
+        muzzle = part(G.cone, M.amber, 0.62, 1.15, 0.62, 0, -0.78, 2.75, Math.PI / 2 + 0.16, 0, 0);
+        muzzle.visible = false; heli.add(muzzle);
+
+        // 4-Blade Sculpted Main Rotor + Motion Blur Disc!
+        rotor = new THREE.Group(); rotor.position.set(0, 1.02, 0.18);
+        rotor.add(cyl(M.gunTrim, 0.62, 0.38, 0.62, 0, -0.1, 0)); // hub
+        rotor.add(box(M.dark, 8.4, 0.06, 0.28, 0, 0.04, 0));
+        rotor.add(box(M.dark, 0.28, 0.06, 8.4, 0, 0.04, 0));
+        const blur = new THREE.Mesh(G.disc, M.rotorBlur);
+        blur.rotation.x = -Math.PI / 2; blur.scale.set(8.6, 8.6, 1); blur.position.y = 0.02;
+        rotor.add(blur);
         heli.add(rotor);
-        // Tail rotor
-        tailRotor = new THREE.Group(); tailRotor.position.set(0.24, 0.85, -4.3);
-        tailRotor.add(box(M.dark, 0.08, 1.9, 0.18, 0, 0, 0));
+
+        // Tail Rotor
+        tailRotor = new THREE.Group(); tailRotor.position.set(0.24, 1.25, -4.65);
+        tailRotor.add(box(M.dark, 0.08, 2.1, 0.18, 0, 0, 0));
+        tailRotor.add(box(M.dark, 0.08, 0.18, 2.1, 0, 0, 0));
         heli.add(tailRotor);
       }
 
@@ -893,7 +1106,7 @@
       if (team === 'blue' && starLv > 0) {
         const ring = new THREE.Mesh(G.ring, M.gold);
         ring.rotation.x = -Math.PI / 2;
-        const rs = kind === 'dragon' ? 2.1 : kind === 'cavalry' ? 1.55 : 0.92;
+        const rs = kind === 'dragon' ? 2.2 : kind === 'cavalry' ? 1.75 : 0.96;
         ring.scale.set(rs, rs, 1);
         ring.position.y = 0.09;
         root.add(ring);
@@ -902,18 +1115,18 @@
       // Subtle Billboard HP Bar (hidden until damaged)
       const hpGroup = new THREE.Group();
       const hpBg = new THREE.Mesh(G.plane, new THREE.MeshBasicMaterial({ color: 0x0a0e14, side: THREE.DoubleSide }));
-      const bw = kind === 'dragon' ? 3.2 : kind === 'cavalry' ? 2.0 : 1.3;
+      const bw = kind === 'dragon' ? 3.4 : kind === 'cavalry' ? 2.2 : 1.35;
       hpBg.scale.set(bw + 0.16, 0.28, 1);
       hpGroup.add(hpBg);
-      const hpFill = new THREE.Mesh(G.plane, new THREE.MeshBasicMaterial({ color: team === 'blue' ? 0x38bdf8 : 0xfb7185, side: THREE.DoubleSide }));
+      const hpFill = new THREE.Mesh(G.plane, new THREE.MeshBasicMaterial({ color: isBlue ? 0x38bdf8 : 0xfb7185, side: THREE.DoubleSide }));
       hpFill.scale.set(bw, 0.17, 1);
       hpFill.position.z = 0.02;
       hpGroup.add(hpFill);
-      hpGroup.position.y = kind === 'dragon' ? 7.4 : kind === 'cavalry' ? 2.55 : 2.15;
+      hpGroup.position.y = kind === 'dragon' ? 7.6 : kind === 'cavalry' ? 2.95 : 2.45;
       hpGroup.visible = false;
       root.add(hpGroup);
 
-      return { root, body, rotor, tailRotor, muzzle, wheels, hpGroup, hpFill, hpW: bw };
+      return { root, body, rotor, tailRotor, muzzle, wheels, legL, legR, gunGroup, turret, navDot, antenna, hpGroup, hpFill, hpW: bw };
     }
 
     function createBarrelMesh() {
@@ -1814,14 +2027,36 @@
         const pop = u.spawnPop < 1 ? 0.55 + Math.sin(u.spawnPop * Math.PI * 0.65) * 0.52 : 1;
         u.mesh.root.position.set(u.x, 0, u.z);
         u.mesh.root.scale.set(pop, pop, pop);
+        const spd = Math.hypot(u.vx, u.vz);
         const bob = u.kind === 'dragon'
           ? Math.sin(simTime * 5 + u.uid) * 0.35
-          : (u.kind === 'wall' ? 0 : (cheering && u.team === 'blue' ? Math.abs(Math.sin(simTime * 9 + u.uid)) * 0.85 : Math.abs(Math.sin(u.movePhase)) * 0.14));
+          : (u.kind === 'wall' ? 0 : (cheering && u.team === 'blue' ? Math.abs(Math.sin(simTime * 9 + u.uid)) * 0.85 : (u.kind === 'cavalry' ? Math.abs(Math.sin(u.movePhase * 1.4)) * 0.08 : Math.abs(Math.sin(u.movePhase)) * 0.14)));
         u.mesh.body.position.y = (u.kind === 'dragon' ? 5.4 : 0) + bob;
-        if (u.mesh.rotor) u.mesh.rotor.rotation.y += dt * 28;
-        if (u.mesh.tailRotor) u.mesh.tailRotor.rotation.x += dt * 36;
+        // Articulated soldier running stride, combat lean & weapon recoil!
+        if (u.mesh.legL && u.mesh.legR) {
+          const swing = spd > 0.25 ? Math.sin(u.movePhase) * 0.68 : 0;
+          u.mesh.legL.rotation.x = swing;
+          u.mesh.legR.rotation.x = -swing;
+          u.mesh.body.rotation.x = spd > 0.35 ? 0.12 : 0;
+        }
+        if (u.mesh.gunGroup) {
+          u.mesh.gunGroup.position.z = 0.1 - u.atkAnim * 0.18;
+          u.mesh.gunGroup.rotation.x = -u.atkAnim * 0.12;
+        }
+        if (u.mesh.turret) {
+          u.mesh.turret.position.z = -0.08 - u.atkAnim * 0.16;
+          u.mesh.body.rotation.x = -u.atkAnim * 0.045;
+        }
+        if (u.mesh.antenna) u.mesh.antenna.rotation.x = -Math.min(0.28, spd * 0.05) + Math.sin(simTime * 14 + u.uid) * 0.05;
+        if (u.kind === 'dragon') {
+          u.mesh.body.rotation.x = Math.min(0.18, spd * 0.045);
+          u.mesh.body.rotation.z = Math.sin(simTime * 2.2 + u.uid) * 0.05;
+          if (u.mesh.navDot) u.mesh.navDot.visible = (Math.sin(ts * 0.012 + u.uid) > -0.1);
+        }
+        if (u.mesh.rotor) u.mesh.rotor.rotation.y += dt * 32;
+        if (u.mesh.tailRotor) u.mesh.tailRotor.rotation.x += dt * 40;
         if (u.mesh.muzzle) u.mesh.muzzle.visible = u.atkAnim > 0.45;
-        u.mesh.wheels.forEach(w => { if (Math.hypot(u.vx, u.vz) > 0.2) w.rotation.x += dt * 14; });
+        u.mesh.wheels.forEach(w => { if (spd > 0.18) w.rotation.x += dt * (spd * 2.6); });
         if (u.hp < u.maxHp) {
           u.mesh.hpGroup.visible = true;
           u.mesh.hpGroup.lookAt(camera.position);
