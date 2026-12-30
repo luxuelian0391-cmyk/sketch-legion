@@ -13,196 +13,225 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 18% 12%, rgba(254, 231, 97, 0.06), transparent 42%),
-        radial-gradient(circle at 82% 88%, rgba(74, 222, 128, 0.08), transparent 45%),
-        linear-gradient(160deg, #161b17 0%, #111512 52%, #0c0f0d 100%);
+        radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.12), transparent 44%),
+        radial-gradient(circle at 82% 100%, rgba(56, 189, 248, 0.12), transparent 46%),
+        radial-gradient(circle at 50% 50%, #141c24 0%, #090d11 100%);
     }
     canvas { touch-action: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    #introCanvas { image-rendering: auto !important; }
     .pixel-icon { image-rendering: pixelated; image-rendering: crisp-edges; }
 
-    /* Tactical Olive-Steel Command Console */
+    /* Obsidian-Slate Modern Tactical Command Console */
     .game-shell {
       background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 2px, transparent 2px, transparent 10px),
-        linear-gradient(180deg, #2d342b 0%, #232922 52%, #191e19 100%);
-      border: 3px solid #101410;
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 6px),
+        linear-gradient(180deg, #1f2730 0%, #161d24 52%, #10151a 100%);
+      border: 2px solid #070a0d;
       box-shadow:
-        inset 0 2px 0 rgba(210, 228, 198, 0.16),
-        inset 0 -3px 0 rgba(0, 0, 0, 0.5),
-        0 20px 55px rgba(0, 0, 0, 0.72);
+        inset 0 1px 0 rgba(226, 232, 240, 0.2),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(148, 163, 184, 0.18),
+        0 28px 70px rgba(0, 0, 0, 0.82);
     }
 
-    /* Recessed Gunmetal Well */
+    /* Frosted Gunmetal Well */
     .wood-panel {
-      background: #171c17;
-      border: 2px solid #0d110d;
-      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.5), 0 1px 0 rgba(190, 212, 178, 0.12);
+      background: linear-gradient(180deg, rgba(13, 18, 24, 0.92) 0%, rgba(18, 24, 32, 0.86) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
-    /* Tactical Brass Pill */
+    /* Tactical Amber-Steel Pill */
     .brass-pill {
-      background: linear-gradient(180deg, #323a30 0%, #1d221c 100%);
-      border: 2px solid #7f744c;
-      box-shadow: inset 0 1px 0 rgba(254, 240, 178, 0.2), 0 2px 0 #0d110d;
+      background: linear-gradient(180deg, #27323f 0%, #182029 100%);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.22), 0 2px 0 #090d11;
     }
 
-    /* Map Bezel Frame */
+    /* Map Bezel Frame with Crisp Steel Rim */
     .map-frame {
-      background: #141814;
-      border: 3px solid #0d110d;
+      background: linear-gradient(180deg, #11171e 0%, #0b0f14 100%);
+      border: 2px solid #06090c;
       box-shadow:
-        inset 0 0 0 2px #7c876f,
-        inset 0 0 0 4px #1f251e,
-        0 4px 0 #0d110d,
-        0 10px 24px rgba(0, 0, 0, 0.5);
+        inset 0 0 0 1px rgba(56, 189, 248, 0.35),
+        inset 0 0 0 3px #141c24,
+        0 6px 20px rgba(0, 0, 0, 0.62),
+        0 0 22px rgba(251, 191, 36, 0.08);
     }
 
-    /* Corner Rivets */
+    /* Tactical Precision Corner Brackets (replaces legacy oak rivets) */
     .rivet {
       position: absolute;
-      width: 6px;
-      height: 6px;
-      background: #d8a95d;
-      border: 1px solid #3a2410;
-      box-shadow: inset 1px 1px 0 #fff1b8;
+      width: 10px;
+      height: 10px;
+      border: 0 solid rgba(251, 191, 36, 0.72);
       pointer-events: none;
-      z-index: 5;
+      z-index: 6;
     }
+    .rivet.top-1\.5.left-1\.5, .rivet.top-2.left-2 { border-top-width: 2px; border-left-width: 2px; }
+    .rivet.top-1\.5.right-1\.5, .rivet.top-2.right-2 { border-top-width: 2px; border-right-width: 2px; }
+    .rivet.bottom-1\.5.left-1\.5, .rivet.bottom-2.left-2 { border-bottom-width: 2px; border-left-width: 2px; }
+    .rivet.bottom-1\.5.right-1\.5, .rivet.bottom-2.right-2 { border-bottom-width: 2px; border-right-width: 2px; }
 
-    /* Tactile Arcade 3D Push Buttons */
+    /* Tactile Precision Arcade Push Buttons */
     .btn-3d {
-      border: 2px solid #18100b;
+      border: 1px solid rgba(0, 0, 0, 0.85);
       transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
       cursor: pointer;
     }
-    .btn-3d:hover { filter: brightness(1.06); }
+    .btn-3d:hover { filter: brightness(1.08); }
     .btn-3d:active { transform: translateY(2px); }
 
     .btn-gold {
-      background: linear-gradient(180deg, #ffe566 0%, #f5b62c 60%, #d98d16 100%);
-      color: #261606;
-      box-shadow: inset 0 2px 0 #fff7b8, 0 3px 0 #7a4906;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 62%, #d97706 100%);
+      color: #1c1102;
+      box-shadow: inset 0 1px 0 #fef9c3, 0 3px 0 #78350f, 0 6px 14px rgba(245, 158, 11, 0.25);
     }
-    .btn-gold:active { box-shadow: inset 0 2px 0 #fff7b8, 0 1px 0 #7a4906; }
+    .btn-gold:active { box-shadow: inset 0 1px 0 #fef9c3, 0 1px 0 #78350f; }
 
     .btn-emerald {
-      background: linear-gradient(180deg, #4ade80 0%, #1ea657 62%, #157d41 100%);
-      color: #0b2614;
-      box-shadow: inset 0 2px 0 #a7f3c6, 0 3px 0 #0a4220;
+      background: linear-gradient(180deg, #34d399 0%, #10b981 58%, #047857 100%);
+      color: #032218;
+      box-shadow: inset 0 1px 0 #a7f3d0, 0 3px 0 #064e3b, 0 6px 14px rgba(16, 185, 129, 0.22);
     }
-    .btn-emerald:active { box-shadow: inset 0 2px 0 #a7f3c6, 0 1px 0 #0a4220; }
+    .btn-emerald:active { box-shadow: inset 0 1px 0 #a7f3d0, 0 1px 0 #064e3b; }
 
+    /* Brushed Gunmetal Secondary Button */
     .btn-wood {
-      background: linear-gradient(180deg, #5a422f 0%, #433021 100%);
-      color: #f4e2c2;
-      box-shadow: inset 0 1px 0 rgba(255, 228, 184, 0.25), 0 3px 0 #1c130d;
+      background: linear-gradient(180deg, #2d3846 0%, #1e2731 100%);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 0 #0c1116;
     }
-    .btn-wood:active { box-shadow: inset 0 1px 0 rgba(255, 228, 184, 0.25), 0 1px 0 #1c130d; }
+    .btn-wood:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 0 #0c1116; }
 
     .btn-blue {
-      background: linear-gradient(180deg, #4da3ff 0%, #2563eb 100%);
-      color: #ffffff;
-      box-shadow: inset 0 2px 0 #93c5fd, 0 3px 0 #17347a;
+      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+      color: #f8fafc;
+      box-shadow: inset 0 1px 0 #bae6fd, 0 3px 0 #1e3a8a, 0 6px 14px rgba(37, 99, 235, 0.26);
     }
-    .btn-blue:active { box-shadow: inset 0 2px 0 #93c5fd, 0 1px 0 #17347a; }
+    .btn-blue:active { box-shadow: inset 0 1px 0 #bae6fd, 0 1px 0 #1e3a8a; }
 
     .btn-red {
       background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
-      color: #ffffff;
-      box-shadow: inset 0 2px 0 #fecdd3, 0 3px 0 #7a0d27;
+      color: #fff1f2;
+      box-shadow: inset 0 1px 0 #fecdd3, 0 3px 0 #881337, 0 6px 14px rgba(225, 29, 72, 0.25);
     }
-    .btn-red:active { box-shadow: inset 0 2px 0 #fecdd3, 0 1px 0 #7a0d27; }
+    .btn-red:active { box-shadow: inset 0 1px 0 #fecdd3, 0 1px 0 #881337; }
 
-    /* Unit RPG Card Slot */
+    /* Sleek Modern Tactical Unit Card */
     .unit-slot {
-      background: linear-gradient(180deg, #3b2c20 0%, #2a1f16 100%);
-      border: 2px solid #160f0a;
-      box-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.14), 0 2px 0 #120c08;
-      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+      background: linear-gradient(180deg, #212a34 0%, #151c23 100%);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 2px 0 #080c10;
+      transition: transform 0.1s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
     .unit-slot:hover {
-      background: linear-gradient(180deg, #4a3728 0%, #34261c 100%);
+      background: linear-gradient(180deg, #2b3744 0%, #1c252e 100%);
+      border-color: rgba(148, 163, 184, 0.45);
     }
     .unit-slot-active {
-      background: linear-gradient(180deg, #274a7a 0%, #1b3254 100%);
-      border: 2px solid #fee761;
-      box-shadow: inset 0 1px 0 rgba(255, 247, 184, 0.45), 0 0 0 1px #7a4906, 0 3px 0 #120c08;
+      background: linear-gradient(180deg, #1d3f5e 0%, #10253a 100%);
+      border: 1px solid #fbbf24;
+      box-shadow:
+        inset 0 1px 0 rgba(254, 243, 199, 0.42),
+        0 0 0 1px rgba(251, 191, 36, 0.35),
+        0 0 14px rgba(56, 189, 248, 0.28),
+        0 3px 0 #080c10;
       transform: translateY(-2px);
     }
     .unit-slot-erase-active {
-      background: linear-gradient(180deg, #7c3b20 0%, #522512 100%);
-      border: 2px solid #fee761;
-      box-shadow: inset 0 1px 0 rgba(255, 247, 184, 0.45), 0 3px 0 #120c08;
+      background: linear-gradient(180deg, #5c222e 0%, #3a141d 100%);
+      border: 1px solid #fbbf24;
+      box-shadow: inset 0 1px 0 rgba(254, 205, 211, 0.38), 0 0 12px rgba(244, 63, 94, 0.3), 0 3px 0 #080c10;
       transform: translateY(-2px);
     }
 
-    /* Banner Card for Modals */
+    /* Frosted Dark-Slate Tactical Briefing Card */
     .rpg-modal-card {
-      background: linear-gradient(180deg, #3c2b1f 0%, #271c14 100%);
-      border: 3px solid #140d09;
+      background: linear-gradient(180deg, rgba(28, 36, 46, 0.96) 0%, rgba(15, 20, 27, 0.98) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.38);
       box-shadow:
-        inset 0 0 0 2px #9a7042,
-        inset 0 0 0 4px #2c1e14,
-        0 18px 48px rgba(0, 0, 0, 0.72);
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 24px 64px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(56, 189, 248, 0.08);
     }
     .parchment-well {
-      background: linear-gradient(180deg, #efe1be 0%, #e0cca0 100%);
-      border: 2px solid #6b4c2b;
-      color: #2b1d12;
-      box-shadow: inset 0 2px 4px rgba(74, 48, 22, 0.22);
+      background: linear-gradient(180deg, rgba(15, 23, 32, 0.9) 0%, rgba(22, 32, 44, 0.88) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #e2e8f0;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
     }
     .modal-backdrop {
-      background: rgba(14, 10, 7, 0.76);
-      backdrop-filter: blur(4px);
+      background: rgba(6, 10, 14, 0.78);
+      backdrop-filter: blur(8px);
     }
     .ad-tag {
       display: inline-flex;
       align-items: center;
       padding: 1px 4px;
-      border-radius: 4px;
-      font-size: 10px;
+      border-radius: 3px;
+      font-size: 9px;
       font-weight: 900;
       line-height: 1.1;
-      background: #140d09;
-      color: #fee761;
-      letter-spacing: 0.02em;
+      background: #0b0f14;
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      letter-spacing: 0.04em;
     }
     .bar-gloss {
-      background-image: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 48%, rgba(0,0,0,0.18) 100%);
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.22) 100%);
     }
+    .scanlines {
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px);
+    }
+    .hero-shine {
+      background: linear-gradient(110deg, transparent 22%, rgba(254, 243, 199, 0.32) 48%, transparent 74%);
+      background-size: 220% 100%;
+      animation: sheenSweep 3.2s ease-in-out infinite;
+    }
+    @keyframes sheenSweep {
+      0%, 100% { background-position: 160% 0; }
+      50% { background-position: -60% 0; }
+    }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .rec-dot { animation: recPulse 1s step-end infinite; }
     @keyframes popIn {
-      0% { transform: scale(0.86) translateY(8px); opacity: 0; }
-      72% { transform: scale(1.03) translateY(-1px); opacity: 1; }
+      0% { transform: scale(0.92) translateY(10px); opacity: 0; }
+      72% { transform: scale(1.02) translateY(-1px); opacity: 1; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
     @keyframes adBar {
       0% { width: 0%; }
       100% { width: 100%; }
     }
-    .pop-in { animation: popIn 0.22s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
+    .pop-in { animation: popIn 0.26s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
   </style>
 </head>
-<body class="flex items-center justify-center p-0 sm:p-4 antialiased text-[#f6ead0]">
+<body class="flex items-center justify-center p-0 sm:p-4 antialiased text-[#e2e8f0]">
 
   <div id="app" class="game-shell relative w-full max-w-[500px] min-h-[756px] sm:rounded-[20px] overflow-hidden flex flex-col justify-between">
 
     <!-- Top Command Bar -->
-    <header class="relative z-20 px-3 pt-3 pb-2 space-y-2 border-b-2 border-[#1b120c] bg-[#2a1f16]/90">
+    <header class="relative z-20 px-3 pt-3 pb-2 space-y-2 border-b border-slate-400/15 bg-[#0f161e]/90 backdrop-blur-md">
       <!-- Row 1: Crest + Mode Switch + Utility -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <div class="w-9 h-9 rounded-lg bg-[#231912] border-2 border-[#9a7042] shadow-[0_2px_0_#140d09] flex items-center justify-center shrink-0 overflow-hidden">
-            <img id="headerCrestImg" class="pixel-icon w-7 h-7" alt="笔尖军团" />
+          <div class="w-9 h-9 rounded-lg bg-[#0d131a] border border-amber-400/60 shadow-[0_0_12px_rgba(251,191,36,0.18)] flex items-center justify-center shrink-0 overflow-hidden">
+            <img id="headerCrestImg" class="pixel-icon w-7 h-7" alt="笔尖战区" />
           </div>
           <div class="min-w-0 leading-tight">
             <div class="flex items-center gap-1.5">
-              <h1 class="text-sm font-black tracking-wide text-[#f4f7ef] truncate">笔尖战区</h1>
-              <span id="stageTag" class="px-1.5 py-0.5 rounded bg-[#fee761] text-[#2b1a06] text-[10px] font-black whitespace-nowrap shadow-[0_1px_0_#7a4906]">第1关</span>
+              <h1 class="text-sm font-black tracking-wide text-slate-50 truncate">笔尖战区</h1>
+              <span id="stageTag" class="px-1.5 py-0.5 rounded bg-amber-400 text-[#1c1102] text-[10px] font-black whitespace-nowrap shadow-[0_1px_0_#78350f]">第1关</span>
             </div>
             <div class="flex items-center gap-2 mt-0.5 text-[11px] font-mono tabular-nums font-bold">
-              <span id="inkDisplay" class="text-[#73eff7]">军费 165</span>
-              <span class="text-[#7d8a72]">·</span>
-              <span id="coinDisplay" class="text-[#fee761]">¥100</span>
+              <span id="inkDisplay" class="text-sky-300">军费 220</span>
+              <span class="text-slate-600">·</span>
+              <span id="coinDisplay" class="text-amber-300">¥500</span>
             </div>
           </div>
         </div>
@@ -279,67 +308,112 @@
       </div>
     </main>
 
-    <!-- Bottom Balanced 5×2 Pixel RPG Card Dock -->
-    <footer class="relative z-20 px-2.5 pt-2 pb-3 border-t-2 border-[#121612] bg-[#1e241e] space-y-1.5">
+    <!-- Bottom Balanced 5×2 Pixel Tactical Card Dock -->
+    <footer class="relative z-20 px-2.5 pt-2 pb-3 border-t border-slate-400/15 bg-[#0e141b]/95 backdrop-blur-md space-y-1.5">
       <div id="unitDock" class="grid grid-cols-5 gap-1.5"></div>
       <div class="flex items-center justify-between gap-1.5 text-[11px] px-0.5 pt-0.5">
-        <span id="selectedUnitInfo" class="text-[#c9d4be] font-bold truncate min-w-0 flex-1">突击兵 · 机动步战（消耗 6）</span>
+        <span id="selectedUnitInfo" class="text-slate-300 font-bold truncate min-w-0 flex-1">突击兵 · 机动步战（消耗 6）</span>
         <button id="armoryBtn" class="btn-3d btn-gold px-2 py-1 rounded-lg text-[11px] font-black flex items-center gap-0.5 shrink-0 whitespace-nowrap" title="兵种星级强化">
           <span>🔧</span><span>强化</span>
         </button>
-        <button id="adDragonBtn" class="btn-3d brass-pill px-2 py-1 rounded-lg text-[11px] font-black text-[#fee761] flex items-center gap-1 shrink-0 whitespace-nowrap">
+        <button id="adDragonBtn" class="btn-3d brass-pill px-2 py-1 rounded-lg text-[11px] font-black text-amber-300 flex items-center gap-1 shrink-0 whitespace-nowrap">
           <span class="ad-tag">AD</span>
           <span>武直</span>
         </button>
       </div>
     </footer>
 
-    <!-- Start Welcome Modal (16-Bit Banner) -->
-    <div id="startModal" class="modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-4">
-      <div class="pop-in rpg-modal-card relative w-full max-w-[344px] rounded-2xl p-5 text-center space-y-4">
+    <!-- Cinematic Splash / Intro Video Overlay (Canvas2D + High-Res Key Art + Synced Web Audio Score) -->
+    <div id="introOverlay" class="absolute inset-0 z-[80] bg-[#070b0f] overflow-hidden transition-opacity duration-500">
+      <canvas id="introCanvas" class="w-full h-full block"></canvas>
+      <div class="scanlines pointer-events-none absolute inset-0 opacity-35"></div>
+      <!-- Letterbox Bars -->
+      <div class="pointer-events-none absolute top-0 inset-x-0 h-11 bg-gradient-to-b from-black/95 to-black/70 border-b border-amber-400/20 flex items-center justify-between px-3 text-[10px] font-mono">
+        <div class="flex items-center gap-1.5 text-amber-300 font-bold tracking-widest">
+          <span class="rec-dot inline-block w-2 h-2 rounded-full bg-rose-500"></span>
+          <span>TAC-CAM · SECTOR 07</span>
+        </div>
+        <span id="introTimecode" class="text-sky-300/90 tabular-nums">00:00:00</span>
+      </div>
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-black via-black/90 to-transparent flex flex-col justify-end px-4 pb-3 gap-2">
+        <div id="introCaption" class="text-center text-xs font-black tracking-[0.2em] text-slate-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] min-h-[18px]"></div>
+        <div class="w-full h-1 rounded-full bg-white/15 overflow-hidden">
+          <div id="introProgress" class="h-full bg-gradient-to-r from-sky-400 via-amber-300 to-rose-400" style="width: 0%"></div>
+        </div>
+      </div>
+      <!-- Top Interactive Controls -->
+      <div class="absolute top-14 right-3 z-10 flex items-center gap-1.5">
+        <button id="introSoundBtn" class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-sky-400/45 text-[11px] font-bold text-sky-200 hover:bg-black/85 cursor-pointer transition">
+          🔇 开启配乐
+        </button>
+        <button id="introSkipBtn" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-amber-400/60 text-[11px] font-black text-amber-300 hover:bg-amber-400 hover:text-[#1c1102] cursor-pointer transition">
+          跳过 ▸
+        </button>
+      </div>
+    </div>
+
+    <!-- Start Welcome Modal (Premium Key-Art Poster Banner) -->
+    <div id="startModal" class="modal-backdrop absolute inset-0 z-50 flex items-center justify-center p-3.5">
+      <div class="pop-in rpg-modal-card relative w-full max-w-[356px] rounded-2xl overflow-hidden text-center">
         <span class="rivet top-2 left-2"></span>
         <span class="rivet top-2 right-2"></span>
         <span class="rivet bottom-2 left-2"></span>
         <span class="rivet bottom-2 right-2"></span>
 
-        <!-- Live Pixel Diorama Banner -->
-        <div class="wood-panel rounded-xl py-3 px-4 flex items-center justify-center gap-4 relative overflow-hidden">
-          <div class="absolute inset-x-0 bottom-0 h-3 bg-[#b69c6d] border-t-2 border-[#7f6942]"></div>
-          <img id="heroLeftImg" class="pixel-icon relative z-10 h-12 w-auto" alt="装甲车" />
-          <span class="relative z-10 px-2 py-0.5 rounded bg-[#fee761] text-[#261606] text-xs font-black border-2 border-[#18100b] shadow-[0_2px_0_#7a4906]">VS</span>
-          <img id="heroRightImg" class="pixel-icon relative z-10 h-14 w-auto" style="transform: scaleX(-1);" alt="武直炮艇" />
-        </div>
-
-        <div class="space-y-1.5">
-          <span class="inline-block px-2 py-0.5 rounded bg-[#fee761]/15 border border-[#fee761]/45 text-[11px] font-black text-[#fee761] tracking-wider">16-BIT 现代战争 · 硬核战术</span>
-          <h2 class="text-2xl font-black text-[#f4f7ef] tracking-wider">笔尖战区</h2>
-          <div class="parchment-well rounded-xl px-3 py-2 text-xs font-bold leading-relaxed">
-            手绘部署突击兵、装甲车、狙击手、迫击炮与特种兵，<br />突破高难度掩体防线与敌方 <strong>武装直升机</strong>！
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-          <div class="wood-panel rounded-lg py-2 px-1">
-            <div class="font-black text-[#73eff7]">兵种克制</div>
-            <div class="text-[#a8b59f] mt-0.5">高难战役</div>
-          </div>
-          <div class="wood-panel rounded-lg py-2 px-1">
-            <div class="font-black text-[#ff85b3]">9大武装</div>
-            <div class="text-[#a8b59f] mt-0.5">装甲与武直</div>
-          </div>
-          <div class="wood-panel rounded-lg py-2 px-1">
-            <div class="font-black text-[#fee761]">沙盒切片</div>
-            <div class="text-[#a8b59f] mt-0.5">百人大会战</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="startCampaignBtn" class="btn-3d btn-gold py-3 rounded-xl font-black text-sm tracking-wide">
-            开始战役
+        <!-- Key-Art Hero Poster -->
+        <div class="relative h-[226px] overflow-hidden border-b border-amber-400/35">
+          <img src="./assets/intro_battle.jpg" alt="笔尖战区主视觉" class="w-full h-full object-cover object-center scale-[1.03]" />
+          <div class="hero-shine pointer-events-none absolute inset-0"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0f141b] via-[#0f141b]/25 to-black/35"></div>
+          <!-- Replay Intro Button -->
+          <button id="replayIntroBtn" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/25 text-[10px] font-black text-amber-200 hover:border-amber-300 cursor-pointer transition">
+            🎬 重播开场
           </button>
-          <button id="startSandboxBtn" class="btn-3d btn-blue py-3 rounded-xl font-black text-sm tracking-wide">
-            自由沙盒
-          </button>
+          <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-amber-400 text-[#1c1102] text-[10px] font-black tracking-wider shadow">
+            v3.0 典藏版
+          </span>
+          <!-- Title Lockup Overlaid on Poster -->
+          <div class="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2 text-left">
+            <div>
+              <div class="text-[10px] font-mono font-bold tracking-[0.22em] text-sky-300">PEN WARZONE · 16-BIT</div>
+              <h2 class="text-[28px] leading-none font-black text-white tracking-wider drop-shadow-[0_3px_10px_rgba(0,0,0,0.95)] mt-0.5">笔尖战区</h2>
+            </div>
+            <div class="flex items-center gap-1.5 bg-black/55 backdrop-blur-sm border border-amber-400/35 rounded-xl px-2 py-1">
+              <img id="heroLeftImg" class="pixel-icon h-7 w-auto" alt="装甲车" />
+              <span class="text-[9px] font-black text-amber-300">VS</span>
+              <img id="heroRightImg" class="pixel-icon h-8 w-auto" style="transform: scaleX(-1);" alt="武直" />
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <div class="parchment-well rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed text-slate-200">
+            手绘部署现代特遣队，引爆公路<strong class="text-rose-300">红色油桶</strong>连锁殉爆，<br />在军械库强化 <strong class="text-amber-300">★5 武装</strong> 击溃敌方武直要塞！
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <div class="wood-panel rounded-lg py-2 px-1">
+              <div class="font-black text-rose-400">油桶殉爆</div>
+              <div class="text-slate-400 text-[10px] mt-0.5">连锁大爆炸</div>
+            </div>
+            <div class="wood-panel rounded-lg py-2 px-1">
+              <div class="font-black text-amber-300">军械强化</div>
+              <div class="text-slate-400 text-[10px] mt-0.5">★1→★5 养成</div>
+            </div>
+            <div class="wood-panel rounded-lg py-2 px-1">
+              <div class="font-black text-sky-300">好友挑战</div>
+              <div class="text-slate-400 text-[10px] mt-0.5">3×倍速激战</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+            <button id="startCampaignBtn" class="btn-3d btn-gold py-3 rounded-xl font-black text-sm tracking-wide">
+              开始战役
+            </button>
+            <button id="startSandboxBtn" class="btn-3d btn-blue py-3 rounded-xl font-black text-sm tracking-wide">
+              自由沙盒
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -2173,54 +2247,75 @@
           ctx.translate(Math.round((Math.random() - 0.5) * screenShake), Math.round((Math.random() - 0.5) * screenShake));
         }
 
-        // 16-bit Modern Warfare Desert / Urban Tactical Zone!
+        // Elevated 16-bit Golden-Hour Desert Warzone!
         const tileSz = 24;
         for (let gy = 0; gy < Math.ceil(height / tileSz); gy++) {
+          const band = Math.sin(gy * 0.42) > 0.25 ? 1 : 0;
           for (let gx = 0; gx < Math.ceil(width / tileSz); gx++) {
             const alt = (gx + gy) % 2 === 0;
             const hash = ((gx * 73 + gy * 137) & 31);
-            ctx.fillStyle = alt ? '#c2ab7f' : '#b79f73';
+            ctx.fillStyle = band
+              ? (alt ? '#ccb182' : '#c3a776')
+              : (alt ? '#be9f6f' : '#b49565');
             ctx.fillRect(gx * tileSz, gy * tileSz, tileSz, tileSz);
-            // Subtle pixel desert gravel, tire ruts & dry scrub
             if (hash === 3 || hash === 19) {
-              ctx.fillStyle = '#9e8860';
-              ctx.fillRect(gx * tileSz + 6, gy * tileSz + 10, 4, 3);
-              ctx.fillRect(gx * tileSz + 12, gy * tileSz + 13, 3, 3);
+              ctx.fillStyle = '#997c52';
+              ctx.fillRect(gx * tileSz + 6, gy * tileSz + 10, 5, 3);
+              ctx.fillRect(gx * tileSz + 12, gy * tileSz + 13, 3, 2);
             } else if (hash === 11) {
-              ctx.fillStyle = '#7b8a57';
+              ctx.fillStyle = '#6d7e4b';
               ctx.fillRect(gx * tileSz + 9, gy * tileSz + 9, 4, 3);
               ctx.fillRect(gx * tileSz + 11, gy * tileSz + 6, 3, 3);
+              ctx.fillStyle = '#4e5d34';
+              ctx.fillRect(gx * tileSz + 10, gy * tileSz + 12, 4, 2);
             } else if (hash === 26) {
-              ctx.fillStyle = '#8b7a5e';
-              ctx.fillRect(gx * tileSz + 5, gy * tileSz + 6, 6, 2);
-              ctx.fillRect(gx * tileSz + 14, gy * tileSz + 15, 5, 2);
+              ctx.fillStyle = '#8b7150';
+              ctx.fillRect(gx * tileSz + 4, gy * tileSz + 6, 7, 2);
+              ctx.fillRect(gx * tileSz + 13, gy * tileSz + 15, 6, 2);
+            } else if (hash === 7) {
+              ctx.fillStyle = 'rgba(255, 240, 200, 0.16)';
+              ctx.fillRect(gx * tileSz + 2, gy * tileSz + 4, 8, 2);
             }
           }
         }
 
-        // Asphalt tactical supply highway down the middle
+        // Asphalt tactical supply highway with gravel shoulders & markings
         const midX = Math.round(width * 0.5);
         for (let gy = 0; gy < Math.ceil(height / 16); gy++) {
-          ctx.fillStyle = gy % 2 === 0 ? '#4a5056' : '#43494f';
-          ctx.fillRect(midX - 18, gy * 16, 36, 16);
-          ctx.fillStyle = '#2d3238';
-          ctx.fillRect(midX - 20, gy * 16, 2, 16);
-          ctx.fillRect(midX + 18, gy * 16, 2, 16);
-          // Dashed road lane marking
+          // Gravel shoulder
+          ctx.fillStyle = gy % 2 === 0 ? '#7c7160' : '#716655';
+          ctx.fillRect(midX - 25, gy * 16, 50, 16);
+          // Asphalt roadbed
+          ctx.fillStyle = gy % 2 === 0 ? '#3f4750' : '#384048';
+          ctx.fillRect(midX - 19, gy * 16, 38, 16);
+          // Crisp painted edge lines
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+          ctx.fillRect(midX - 17, gy * 16, 2, 16);
+          ctx.fillRect(midX + 15, gy * 16, 2, 16);
+          // Asphalt cracks
+          if ((gy * 17) % 9 === 0) {
+            ctx.fillStyle = '#242a31';
+            ctx.fillRect(midX - 12, gy * 16 + 6, 7, 2);
+            ctx.fillRect(midX + 5, gy * 16 + 11, 8, 2);
+          }
+          // Amber dashed centerline
           if (gy % 2 === 0) {
-            ctx.fillStyle = '#fee761';
+            ctx.fillStyle = '#fbbf24';
             ctx.fillRect(midX - 1, gy * 16 + 3, 2, 9);
           }
         }
 
-        // Prep mode deployment zones + black/yellow hazard strip border
+        // Prep mode holographic tactical deployment grid + hazard frontline
         if (phase === 'prep') {
-          ctx.fillStyle = 'rgba(45, 127, 249, 0.14)';
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
           ctx.fillRect(0, 0, Math.round(width * 0.48), height);
-          ctx.fillStyle = 'rgba(228, 59, 68, 0.12)';
+          ctx.fillStyle = 'rgba(244, 63, 94, 0.11)';
           ctx.fillRect(Math.round(width * 0.52), 0, Math.round(width * 0.48), height);
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.14)';
+          for (let gx = 24; gx < width * 0.48; gx += 24) ctx.fillRect(gx, 0, 1, height);
+          for (let gy = 24; gy < height; gy += 24) ctx.fillRect(0, gy, Math.round(width * 0.48), 1);
           for (let y = 0; y < height; y += 12) {
-            ctx.fillStyle = (Math.floor(y / 12) % 2 === 0) ? '#fee761' : '#181425';
+            ctx.fillStyle = (Math.floor(y / 12) % 2 === 0) ? '#fbbf24' : '#0f172a';
             ctx.fillRect(midX - 2, y, 4, 12);
           }
         }
@@ -2434,6 +2529,24 @@
           ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
         }
         ctx.globalAlpha = 1;
+
+        // Ambient drifting golden desert dust motes + cinematic sunset vignette
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.28)';
+        for (let i = 0; i < 14; i++) {
+          const dx = ((i * 97 + simTime * (14 + (i % 5) * 4)) % (width + 20)) - 10;
+          const dy = (i * 53 + Math.sin(simTime * 0.8 + i) * 14) % height;
+          ctx.fillRect(Math.round(dx), Math.round(dy), i % 3 === 0 ? 3 : 2, 2);
+        }
+        const sunGlow = ctx.createRadialGradient(width * 0.08, height * 0.08, 10, width * 0.08, height * 0.08, width * 0.65);
+        sunGlow.addColorStop(0, 'rgba(251, 191, 36, 0.14)');
+        sunGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = sunGlow;
+        ctx.fillRect(0, 0, width, height);
+        const vig = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.34, width / 2, height / 2, Math.max(width, height) * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(9,13,17,0.34)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, width, height);
 
         ctx.restore();
       }
@@ -2828,6 +2941,257 @@
         });
       });
 
+      // ===== Cinematic Splash / Intro Video Engine (Canvas2D + High-Res Key Art + Synced Audio) =====
+      const introOverlay = document.getElementById('introOverlay');
+      const introCanvas = document.getElementById('introCanvas');
+      const introCtx = introCanvas.getContext('2d');
+      const introCaptionEl = document.getElementById('introCaption');
+      const introProgressEl = document.getElementById('introProgress');
+      const introTimecodeEl = document.getElementById('introTimecode');
+      const introSoundBtn = document.getElementById('introSoundBtn');
+      const INTRO_DUR = 6.6;
+      const introImgRadar = new Image();
+      const introImgBattle = new Image();
+      introImgRadar.src = './assets/intro_radar.jpg';
+      introImgBattle.src = './assets/intro_battle.jpg';
+      const introEmbers = Array.from({ length: 42 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: 0.04 + Math.random() * 0.14,
+        vy: -(0.08 + Math.random() * 0.22),
+        sz: 1.5 + (i % 4) * 1.1,
+        hue: i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#fb923c' : '#ef4444'
+      }));
+      let introRunning = false;
+      let introStartTs = 0;
+      let introRaf = 0;
+      let introBeatPlayed = { s0: false, s1: false, s2: false, s3: false };
+      let introAudioOn = false;
+
+      function playIntroCue(kind) {
+        if (!introAudioOn || muted) return;
+        ensureAudio();
+        if (kind === 'radar') {
+          playNote(68, 1.3, 'sine', 0.22, 46, 260, 0);
+          playNote(1380, 0.14, 'sine', 0.07, null, 3400, 0.1);
+          playNote(1380, 0.14, 'sine', 0.06, null, 3400, 0.55);
+          playNoise(0.35, 1800, 600, 0.04, 'bandpass', 1.8, 0);
+        } else if (kind === 'outpost') {
+          playNote(73.42, 1.8, 'triangle', 0.14, 65.41, 320, 0);
+          playNoise(1.4, 340, 180, 0.055, 'lowpass', 1.0, 0);
+        } else if (kind === 'clash') {
+          sfx.boom();
+          playNote(110, 0.45, 'sawtooth', 0.08, 40, 620, 0);
+          for (let i = 0; i < 4; i++) {
+            playNoise(0.05, 3800, 700, 0.11, 'bandpass', 1.0, 0.18 + i * 0.11);
+          }
+          playNoise(0.18, 280, 110, 0.09, 'lowpass', 1.2, 0.6);
+          playNoise(0.18, 260, 100, 0.08, 'lowpass', 1.2, 0.85);
+        } else if (kind === 'slam') {
+          sfx.boom();
+          [130.81, 196.0, 261.63, 392.0].forEach(f => {
+            playNote(f, 0.9, 'triangle', 0.12, f * 0.99, 1800, 0.04);
+          });
+        }
+      }
+
+      function drawCover(c, img, w, h, zoom = 1, panX = 0, panY = 0) {
+        if (!img.complete || !img.naturalWidth) return false;
+        const ir = img.naturalWidth / img.naturalHeight;
+        const cr = w / h;
+        let dw, dh;
+        if (ir > cr) { dh = h * zoom; dw = dh * ir; }
+        else { dw = w * zoom; dh = dw / ir; }
+        const ox = (w - dw) / 2 + panX * (dw - w) * 0.5;
+        const oy = (h - dh) / 2 + panY * (dh - h) * 0.5;
+        c.drawImage(img, ox, oy, dw, dh);
+        return true;
+      }
+
+      function stopIntro() {
+        introRunning = false;
+        if (introRaf) cancelAnimationFrame(introRaf);
+        introOverlay.style.opacity = '0';
+        introOverlay.style.pointerEvents = 'none';
+        setTimeout(() => introOverlay.classList.add('hidden'), 480);
+      }
+
+      function tickIntro(ts) {
+        if (!introRunning) return;
+        if (!introStartTs) introStartTs = ts;
+        const t = (ts - introStartTs) / 1000;
+        if (t >= INTRO_DUR) {
+          stopIntro();
+          return;
+        }
+        const rect = introCanvas.getBoundingClientRect();
+        const cw = Math.max(300, Math.round(rect.width));
+        const ch = Math.max(500, Math.round(rect.height));
+        const idpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (introCanvas.width !== Math.round(cw * idpr) || introCanvas.height !== Math.round(ch * idpr)) {
+          introCanvas.width = Math.round(cw * idpr);
+          introCanvas.height = Math.round(ch * idpr);
+        }
+        const c = introCtx;
+        c.setTransform(idpr, 0, 0, idpr, 0, 0);
+        c.fillStyle = '#070b0f';
+        c.fillRect(0, 0, cw, ch);
+
+        const mm = String(Math.floor(t)).padStart(2, '0');
+        const ff = String(Math.floor((t % 1) * 30)).padStart(2, '0');
+        introTimecodeEl.textContent = `00:${mm}:${ff}`;
+        introProgressEl.style.width = `${Math.min(100, (t / INTRO_DUR) * 100).toFixed(1)}%`;
+
+        if (t < 1.25) {
+          if (!introBeatPlayed.s0) { introBeatPlayed.s0 = true; playIntroCue('radar'); }
+          const p = t / 1.25;
+          introCaptionEl.textContent = '卫星链路已建立 · 锁定战区 SECTOR-07';
+          // Tactical radar rings + sweeping sonar cone
+          const cx = cw / 2, cy = ch * 0.47;
+          const R = Math.min(cw, ch) * 0.36;
+          c.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+          c.lineWidth = 1;
+          for (let x = 0; x < cw; x += 32) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, ch); c.stroke(); }
+          for (let y = 0; y < ch; y += 32) { c.beginPath(); c.moveTo(0, y); c.lineTo(cw, y); c.stroke(); }
+          for (let ri = 1; ri <= 3; ri++) {
+            c.strokeStyle = `rgba(56, 189, 248, ${0.28 + ri * 0.1})`;
+            c.lineWidth = ri === 3 ? 2 : 1;
+            c.beginPath(); c.arc(cx, cy, R * (ri / 3) * (0.4 + p * 0.6), 0, Math.PI * 2); c.stroke();
+          }
+          const ang = t * 5.2 - Math.PI / 2;
+          const grad = c.createRadialGradient(cx, cy, 2, cx, cy, R);
+          grad.addColorStop(0, 'rgba(56,189,248,0.45)');
+          grad.addColorStop(1, 'rgba(56,189,248,0.02)');
+          c.fillStyle = grad;
+          c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, ang - 0.55, ang); c.closePath(); c.fill();
+          c.strokeStyle = '#fbbf24';
+          c.lineWidth = 2;
+          c.beginPath(); c.moveTo(cx - 18, cy); c.lineTo(cx - 6, cy); c.moveTo(cx + 6, cy); c.lineTo(cx + 18, cy);
+          c.moveTo(cx, cy - 18); c.lineTo(cx, cy - 6); c.moveTo(cx, cy + 6); c.lineTo(cx, cy + 18); c.stroke();
+          // Boot emblem
+          c.globalAlpha = Math.min(1, p * 2.2);
+          c.fillStyle = '#fde047';
+          c.font = '900 13px monospace';
+          c.textAlign = 'center';
+          c.fillText('TACTICAL WARZONE COMMAND', cx, cy + R + 28);
+          c.globalAlpha = 1;
+        } else if (t < 3.35) {
+          if (!introBeatPlayed.s1) { introBeatPlayed.s1 = true; playIntroCue('outpost'); }
+          const p = (t - 1.25) / 2.1;
+          introCaptionEl.textContent = '前线雷达失联 · 特遣装甲连全速逼近';
+          drawCover(c, introImgRadar, cw, ch, 1.05 + p * 0.14, -0.35 + p * 0.55, 0.25 - p * 0.35);
+          // Warm dust light sweep
+          const g = c.createLinearGradient(0, 0, cw, ch);
+          g.addColorStop(0, 'rgba(14,165,233,0.16)');
+          g.addColorStop(0.5, 'rgba(0,0,0,0)');
+          g.addColorStop(1, 'rgba(251,146,60,0.22)');
+          c.fillStyle = g;
+          c.fillRect(0, 0, cw, ch);
+          // Crossfade from radar
+          if (p < 0.16) {
+            c.fillStyle = `rgba(7,11,15,${(1 - p / 0.16).toFixed(2)})`;
+            c.fillRect(0, 0, cw, ch);
+          }
+        } else if (t < 5.35) {
+          if (!introBeatPlayed.s2) { introBeatPlayed.s2 = true; playIntroCue('clash'); }
+          const p = (t - 3.35) / 2.0;
+          introCaptionEl.textContent = '火力全开 · 引爆红油桶 · 夺回制空权';
+          const shake = Math.max(0, 1 - p * 2.2) * 10;
+          c.save();
+          if (shake > 0.3) c.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+          drawCover(c, introImgBattle, cw, ch, 1.18 - p * 0.1, 0.2 - p * 0.35, -0.1 + p * 0.2);
+          // Live diagonal tracer streaks fired by Apache!
+          for (let i = 0; i < 4; i++) {
+            const tp = ((p * 2.8 + i * 0.26) % 1);
+            const x0 = cw * (0.48 - i * 0.03) + tp * cw * 0.45;
+            const y0 = ch * (0.37 + i * 0.025) + tp * ch * 0.22;
+            c.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+            c.lineWidth = 2.5;
+            c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + 28, y0 + 14); c.stroke();
+          }
+          // Flying glowing embers
+          for (const em of introEmbers) {
+            const ex = ((em.x + p * em.vx * 1.4) % 1) * cw;
+            const ey = ((em.y + p * em.vy * 1.6 + 2) % 1) * ch;
+            c.fillStyle = em.hue;
+            c.globalAlpha = 0.85;
+            c.fillRect(ex, ey, em.sz, em.sz);
+          }
+          c.globalAlpha = 1;
+          c.restore();
+          // Impact flash on cut!
+          if (p < 0.18) {
+            c.fillStyle = `rgba(254, 215, 170, ${((1 - p / 0.18) * 0.85).toFixed(2)})`;
+            c.fillRect(0, 0, cw, ch);
+          }
+        } else {
+          if (!introBeatPlayed.s3) { introBeatPlayed.s3 = true; playIntroCue('slam'); }
+          const p = (t - 5.35) / (INTRO_DUR - 5.35);
+          introCaptionEl.textContent = 'DRAW · DEPLOY · CONQUER';
+          drawCover(c, introImgBattle, cw, ch, 1.08 + p * 0.04, 0, 0);
+          c.fillStyle = `rgba(8, 12, 18, ${(0.52 + p * 0.24).toFixed(2)})`;
+          c.fillRect(0, 0, cw, ch);
+          const scale = p < 0.22 ? 1.65 - (p / 0.22) * 0.65 : 1 + Math.sin(p * Math.PI) * 0.02;
+          c.save();
+          c.translate(cw / 2, ch * 0.46);
+          c.scale(scale, scale);
+          c.textAlign = 'center';
+          c.font = '900 12px monospace';
+          c.fillStyle = '#38bdf8';
+          c.fillText('PEN WARZONE · v3.0', 0, -40);
+          c.font = '900 50px sans-serif';
+          c.fillStyle = '#090d11';
+          c.fillText('笔尖战区', 3, 6);
+          const tg = c.createLinearGradient(0, -34, 0, 14);
+          tg.addColorStop(0, '#fef9c3');
+          tg.addColorStop(0.55, '#fbbf24');
+          tg.addColorStop(1, '#d97706');
+          c.fillStyle = tg;
+          c.fillText('笔尖战区', 0, 2);
+          c.font = '900 12px sans-serif';
+          c.fillStyle = '#e2e8f0';
+          c.fillText('现代战争 · 16-BIT 像素推演', 0, 34);
+          c.restore();
+        }
+        introRaf = requestAnimationFrame(tickIntro);
+      }
+
+      function startIntro(withSound = false) {
+        introBeatPlayed = { s0: false, s1: false, s2: false, s3: false };
+        introStartTs = 0;
+        introRunning = true;
+        if (withSound) {
+          introAudioOn = true;
+          muted = false;
+          ensureAudio();
+          introSoundBtn.textContent = '🔊 配乐已开';
+        }
+        introOverlay.classList.remove('hidden');
+        introOverlay.style.pointerEvents = 'auto';
+        introOverlay.style.opacity = '1';
+        if (introRaf) cancelAnimationFrame(introRaf);
+        introRaf = requestAnimationFrame(tickIntro);
+      }
+
+      introSoundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        introAudioOn = !introAudioOn;
+        if (introAudioOn) {
+          muted = false;
+          ensureAudio();
+          introSoundBtn.textContent = '🔊 配乐已开';
+          playIntroCue('radar');
+        } else {
+          introSoundBtn.textContent = '🔇 开启配乐';
+        }
+      });
+      document.getElementById('introSkipBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        ensureAudio();
+        stopIntro();
+      });
+      document.getElementById('replayIntroBtn').addEventListener('click', () => startIntro(true));
+
       window.addEventListener('resize', resizeCanvas);
       // Hydrate UI crest & welcome diorama with real 16-bit pixel sprites!
       document.getElementById('headerCrestImg').src = getPixelSprite('cavalry', 'blue', 0, false).toDataURL();
@@ -2840,6 +3204,7 @@
       renderLevelPills();
       updateHud();
       requestAnimationFrame(loop);
+      startIntro(false);
     })();
   </script>
 </body>
