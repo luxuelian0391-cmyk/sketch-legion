@@ -175,7 +175,8 @@
           <button id="camModeBtn" class="btn-3d btn-steel px-2 py-1 rounded-lg text-[11px] font-bold text-sky-300 whitespace-nowrap" title="切换3D战斗视角">🎬 俯瞰</button>
           <a href="./classic.html" class="btn-3d btn-steel px-2 py-1 rounded-lg text-[11px] font-bold text-slate-300 whitespace-nowrap hidden sm:inline-block" title="切换到2D像素版">2D版</a>
           <button id="adStatsBtn" class="btn-3d btn-steel px-2 py-1 rounded-lg text-[11px] font-bold hidden sm:inline-block">收益</button>
-          <button id="muteBtn" class="btn-3d btn-steel w-7 h-7 rounded-lg flex items-center justify-center text-xs" aria-label="开关音效">🔊</button>
+          <button id="musicBtn" class="btn-3d btn-steel w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="开关战斗配乐" aria-label="开关战斗配乐">🎵</button>
+          <button id="muteBtn" class="btn-3d btn-steel w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="开关全部声音" aria-label="开关音效">🔊</button>
         </div>
       </div>
 
@@ -1202,8 +1203,9 @@
       return { root: g, cyl, pulseRing };
     }
 
-    // ===== Realistic Layered Firearm Web Audio Synth =====
-    let audioCtx = null, masterBus = null, noiseBufCache = null, muted = false;
+    // ===== Realistic Layered Firearm + Whistling Bullets + Dynamic Battle BGM Engine =====
+    let audioCtx = null, masterBus = null, sfxBus = null, musicBus = null, noiseBufCache = null;
+    let muted = false, musicEnabled = true;
     const throttle = {};
     function ensureAudio() {
       if (!audioCtx) {
@@ -1211,50 +1213,89 @@
         if (!AC) return;
         audioCtx = new AC();
         const comp = audioCtx.createDynamicsCompressor();
-        comp.threshold.value = -14; comp.knee.value = 14; comp.ratio.value = 6; comp.attack.value = 0.002; comp.release.value = 0.12;
+        comp.threshold.value = -13; comp.knee.value = 14; comp.ratio.value = 5.5; comp.attack.value = 0.002; comp.release.value = 0.14;
         const filt = audioCtx.createBiquadFilter();
-        filt.type = 'lowpass'; filt.frequency.value = 6200; filt.Q.value = 0.65;
-        masterBus = audioCtx.createGain(); masterBus.gain.value = 0.62;
+        filt.type = 'lowpass'; filt.frequency.value = 7200; filt.Q.value = 0.6;
+        masterBus = audioCtx.createGain(); masterBus.gain.value = muted ? 0.0001 : 0.68;
+        sfxBus = audioCtx.createGain(); sfxBus.gain.value = 0.92;
+        musicBus = audioCtx.createGain(); musicBus.gain.value = (musicEnabled && !muted) ? 0.44 : 0.0001;
+        sfxBus.connect(masterBus);
+        musicBus.connect(masterBus);
         masterBus.connect(filt).connect(comp).connect(audioCtx.destination);
       }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      syncAudioBusGains();
+    }
+    function syncAudioBusGains() {
+      if (!audioCtx || !masterBus) return;
+      const now = audioCtx.currentTime;
+      masterBus.gain.setTargetAtTime(muted ? 0.0001 : 0.68, now, 0.04);
+      if (musicBus) musicBus.gain.setTargetAtTime((musicEnabled && !muted) ? 0.44 : 0.0001, now, 0.08);
+    }
+    function duckMusic(depth = 0.55, dur = 0.28) {
+      if (!audioCtx || !musicBus || muted || !musicEnabled) return;
+      const now = audioCtx.currentTime;
+      musicBus.gain.cancelScheduledValues(now);
+      musicBus.gain.setTargetAtTime(0.44 * depth, now, 0.02);
+      musicBus.gain.setTargetAtTime(0.44, now + dur, 0.18);
     }
     function allowSfx(k, gap) {
       const t = performance.now();
       if (throttle[k] && t - throttle[k] < gap) return false;
       throttle[k] = t; return true;
     }
-    function playNote(freq, dur = 0.12, type = 'triangle', vol = 0.12, slideTo = null, filterHz = 2800, delay = 0) {
-      if (muted || !audioCtx || !masterBus) return;
-      const t0 = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator();
-      const f = audioCtx.createBiquadFilter();
-      const g = audioCtx.createGain();
-      osc.type = type; osc.frequency.setValueAtTime(freq, t0);
-      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
-      f.type = 'lowpass'; f.frequency.setValueAtTime(filterHz, t0);
-      const atk = Math.min(0.012, dur * 0.2);
-      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + atk); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(f).connect(g).connect(masterBus);
-      osc.start(t0); osc.stop(t0 + dur + 0.02);
-    }
-    function playNoise(dur = 0.16, f0 = 900, f1 = 220, vol = 0.1, type = 'lowpass', q = 1, delay = 0) {
-      if (muted || !audioCtx || !masterBus) return;
-      if (!noiseBufCache) {
+    function getNoiseBuf() {
+      if (!noiseBufCache && audioCtx) {
         const len = audioCtx.sampleRate;
         noiseBufCache = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
         const d = noiseBufCache.getChannelData(0);
         for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       }
+      return noiseBufCache;
+    }
+    function connectOut(node, destBus, pan = 0) {
+      const target = destBus || sfxBus || masterBus;
+      if (pan && audioCtx.createStereoPanner) {
+        const p = audioCtx.createStereoPanner();
+        p.pan.value = Math.max(-1, Math.min(1, pan));
+        node.connect(p).connect(target);
+      } else {
+        node.connect(target);
+      }
+    }
+    function playNote(freq, dur = 0.12, type = 'triangle', vol = 0.12, slideTo = null, filterHz = 2800, delay = 0, pan = 0, destBus = null, atkOverride = null) {
+      if (muted || !audioCtx || !masterBus) return;
       const t0 = audioCtx.currentTime + delay;
-      const src = audioCtx.createBufferSource(); src.buffer = noiseBufCache;
+      const osc = audioCtx.createOscillator();
+      const f = audioCtx.createBiquadFilter();
+      const g = audioCtx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(Math.max(80, filterHz), t0);
+      const atk = atkOverride !== null ? atkOverride : Math.min(0.012, dur * 0.2);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(f).connect(g);
+      connectOut(g, destBus, pan);
+      osc.start(t0); osc.stop(t0 + dur + 0.03);
+    }
+    function playNoise(dur = 0.16, f0 = 900, f1 = 220, vol = 0.1, type = 'lowpass', q = 1, delay = 0, pan = 0, destBus = null, atkOverride = null) {
+      if (muted || !audioCtx || !masterBus) return;
+      const buf = getNoiseBuf(); if (!buf) return;
+      const t0 = audioCtx.currentTime + delay;
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
       const f = audioCtx.createBiquadFilter(); f.type = type; f.Q.value = q;
       f.frequency.setValueAtTime(Math.max(40, f0), t0);
       if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
       const g = audioCtx.createGain();
-      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      src.connect(f).connect(g).connect(masterBus);
-      src.start(t0, Math.random() * 0.4, dur + 0.02);
+      const atk = atkOverride !== null ? atkOverride : 0.006;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f).connect(g);
+      connectOut(g, destBus, pan);
+      src.start(t0, Math.random() * 0.4, dur + 0.03);
     }
     const sfx = {
       paint() { if (!allowSfx('paint', 35)) return; playNoise(0.022, 3400, 1400, 0.08, 'bandpass', 2.4); playNote(180 + Math.random() * 28, 0.035, 'triangle', 0.06, 95, 1600); },
@@ -1262,7 +1303,7 @@
         playNoise(0.055, 2200, 1800, 0.055, 'bandpass', 1.6, 0);
         playNote(1040, 0.075, 'triangle', 0.08, null, 2800, 0.02);
         playNote(1320, 0.11, 'triangle', 0.09, null, 3200, 0.11);
-        playNote(92, 0.22, 'sine', 0.18, 42, 360, 0.06);
+        playNote(92, 0.24, 'sine', 0.2, 42, 360, 0.06);
       },
       hit() {
         if (!allowSfx('hit', 75)) return;
@@ -1278,6 +1319,22 @@
           playNoise(0.052, 3600 * p, 700, 0.12, 'bandpass', 0.95, dl);
           playNote(132 * p, 0.048, 'triangle', 0.11, 44, 680, dl);
         }
+        // Occasional bullet fly-by whistle mixed right into sustained MG fire
+        if (Math.random() < 0.42) sfx.whistle(Math.random() * 1.4 - 0.7);
+      },
+      whistle(pan = 0) {
+        // Supersonic bullet zip + faint Doppler whistle screaming past the camera
+        if (!allowSfx('whistle', 175)) return;
+        const p = 0.85 + Math.random() * 0.35;
+        const dur = 0.12 + Math.random() * 0.08;
+        playNoise(dur, 4800 * p, 980 * p, 0.068, 'bandpass', 3.4, 0.01, pan);
+        playNote(2350 * p, dur * 0.9, 'sine', 0.028, 720 * p, 4200, 0.015, pan);
+      },
+      ricochet(pan = 0) {
+        if (!allowSfx('ricochet', 460)) return;
+        const p = 0.9 + Math.random() * 0.3;
+        playNote(2650 * p, 0.11, 'triangle', 0.032, 920 * p, 3600, 0, pan);
+        playNoise(0.028, 5200 * p, 1800, 0.035, 'highpass', 1.2, 0, pan);
       },
       sniper() {
         if (!allowSfx('sniper', 140)) return;
@@ -1285,15 +1342,26 @@
         playNoise(0.07, 5600 * p, 850, 0.24, 'bandpass', 0.85, 0);
         playNote(195 * p, 0.16, 'triangle', 0.2, 42, 720, 0);
         playNoise(0.28, 1200, 280, 0.085, 'lowpass', 0.9, 0.08);
+        // Supersonic sniper round crack & tail whistle
+        playNoise(0.18, 5400 * p, 1250, 0.075, 'bandpass', 3.2, 0.04, (Math.random() - 0.5) * 1.1);
+        playNote(2800 * p, 0.15, 'sine', 0.032, 860 * p, 4600, 0.045, (Math.random() - 0.5) * 1.1);
       },
       flamer() { if (!allowSfx('flamer', 180)) return; playNoise(0.24, 950, 2400, 0.1, 'bandpass', 1.2, 0); },
       mortarLaunch() { if (!allowSfx('mortar', 170)) return; playNote(155, 0.16, 'sine', 0.16, 48, 420, 0); playNoise(0.11, 560, 160, 0.11, 'bandpass', 1.3, 0); },
+      mortarWhistle(pan = 0) {
+        // Incoming descending artillery shell scream right before impact
+        if (!allowSfx('mortarW', 360)) return;
+        const p = 0.92 + Math.random() * 0.16;
+        playNoise(0.34, 1450 * p, 340 * p, 0.065, 'bandpass', 4.0, 0, pan, sfxBus, 0.04);
+        playNote(940 * p, 0.34, 'sine', 0.028, 250 * p, 1800, 0, pan, sfxBus, 0.04);
+      },
       boom() {
         if (!allowSfx('boom', 110)) return;
-        playNoise(0.06, 3400, 650, 0.2, 'bandpass', 0.8, 0);
-        playNote(118, 0.34, 'sine', 0.26, 28, 360, 0);
-        playNote(68, 0.38, 'triangle', 0.15, 22, 240, 0);
-        playNoise(0.46, 780, 95, 0.22, 'lowpass', 0.7, 0.02);
+        playNoise(0.06, 3400, 650, 0.22, 'bandpass', 0.8, 0);
+        playNote(118, 0.36, 'sine', 0.26, 28, 360, 0);
+        playNote(68, 0.4, 'triangle', 0.16, 22, 240, 0);
+        playNoise(0.48, 780, 95, 0.22, 'lowpass', 0.7, 0.02);
+        duckMusic(0.56, 0.22);
       },
       dragon() {
         if (!allowSfx('dragon', 210)) return;
@@ -1308,6 +1376,158 @@
       win() { [[523.25,0.12,0],[659.25,0.12,0.1],[783.99,0.12,0.2],[1046.5,0.42,0.31]].forEach(([f,d,dl]) => playNote(f,d,'triangle',0.14,null,2800,dl)); },
       lose() { [[392,0.2,0],[349.23,0.2,0.16],[311.13,0.24,0.32],[261.63,0.42,0.5]].forEach(([f,d,dl]) => playNote(f,d,'triangle',0.12,f*0.97,1100,dl)); }
     };
+
+    // ===== Procedural Tactical Battle BGM (132 BPM D-Minor Action Score) =====
+    let bgmTimer = null, bgmStep = 0, bgmNextTime = 0, bgmIntensity = 0.55;
+    const BGM_BPM = 132;
+    const BGM_STEP_SEC = 60 / BGM_BPM / 4; // 16th note (~0.1136s)
+    // D minor progression across 8 bars (roots in Hz)
+    const BGM_ROOTS = [73.42, 73.42, 58.27, 65.41, 73.42, 58.27, 49.00, 55.00]; // D2 D2 Bb1 C2 D2 Bb1 G1 A1
+    const BGM_BRASS_CHORDS = [
+      [146.83, 174.61, 220.00], // Dm
+      [146.83, 220.00, 293.66], // D5
+      [116.54, 174.61, 233.08], // Bb
+      [130.81, 196.00, 261.63], // C
+      [146.83, 174.61, 220.00], // Dm
+      [116.54, 146.83, 233.08], // Bb
+      [98.00,  146.83, 196.00], // Gm
+      [110.00, 164.81, 220.00], // A (tense dominant)
+    ];
+
+    function mNote(freq, startT, dur, type, vol, filterHz, pan = 0, atk = 0.012, slideTo = null) {
+      if (!audioCtx || !musicBus || muted || !musicEnabled) return;
+      const osc = audioCtx.createOscillator();
+      const f = audioCtx.createBiquadFilter();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(Math.max(20, freq), startT);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), startT + dur);
+      f.type = 'lowpass';
+      f.frequency.setValueAtTime(filterHz, startT);
+      g.gain.setValueAtTime(0.0001, startT);
+      g.gain.linearRampToValueAtTime(vol, startT + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+      osc.connect(f).connect(g);
+      connectOut(g, musicBus, pan);
+      osc.start(startT); osc.stop(startT + dur + 0.03);
+    }
+    function mNoise(startT, dur, f0, f1, vol, type = 'bandpass', q = 1.4, pan = 0) {
+      if (!audioCtx || !musicBus || muted || !musicEnabled) return;
+      const buf = getNoiseBuf(); if (!buf) return;
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const f = audioCtx.createBiquadFilter(); f.type = type; f.Q.value = q;
+      f.frequency.setValueAtTime(f0, startT);
+      if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), startT + dur);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, startT);
+      g.gain.linearRampToValueAtTime(vol, startT + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+      src.connect(f).connect(g);
+      connectOut(g, musicBus, pan);
+      src.start(startT, Math.random() * 0.4, dur + 0.02);
+    }
+
+    function scheduleBgmStep(stepIdx, t) {
+      const bar = Math.floor(stepIdx / 16) % 8;
+      const s = stepIdx % 16;
+      const root = BGM_ROOTS[bar];
+      const hot = bgmIntensity; // 0.5 -> 1.0 as battle escalates
+
+      // 1. Taiko / War Drum Kick (syncopated urgent pulse)
+      if (s === 0 || s === 6 || s === 8 || s === 10 || (hot > 0.65 && (s === 3 || s === 14))) {
+        const accent = (s === 0 || s === 8) ? 1 : 0.72;
+        mNote(122, t, 0.22, 'sine', 0.34 * accent, 320, 0, 0.004, 36);
+        mNoise(t, 0.045, 280, 90, 0.14 * accent, 'lowpass', 0.9);
+      }
+
+      // 2. Military Snare & Urgent Cadence Rolls
+      if (s === 4 || s === 12) {
+        mNoise(t, 0.095, 1900, 700, 0.18, 'bandpass', 1.2, -0.15);
+        mNote(210, t, 0.06, 'triangle', 0.08, 600, -0.15, 0.004, 95);
+      } else if (bar % 2 === 1 && (s === 11 || s === 14 || s === 15)) {
+        mNoise(t, 0.055, 2200, 950, 0.07 + hot * 0.06, 'bandpass', 1.8, 0.2);
+      }
+
+      // 3. Driving 16th-note Tactical String / Synth Bass Ostinato
+      const ostPattern = [1, 1, 1, 1.189, 1, 1, 1.335, 1, 1, 1, 1.5, 1, 1.189, 1, 1.335, 1]; // root, m3, 4th, 5th
+      const fBass = root * (s % 4 === 2 ? ostPattern[s] : (s % 4 === 0 ? 1 : 1));
+      const bassCutoff = 320 + hot * 480 + (s % 4 === 0 ? 220 : 0);
+      mNote(fBass, t, BGM_STEP_SEC * 0.88, 'sawtooth', 0.12 + (s % 4 === 0 ? 0.04 : 0), bassCutoff, 0, 0.006);
+      // Sub layer on downbeats
+      if (s % 4 === 0) mNote(root, t, BGM_STEP_SEC * 1.9, 'triangle', 0.11, 240, 0, 0.01);
+
+      // 4. Crisp Metallic Hi-Hat / Radar Clock Tick
+      if (s % 2 === 0 || (hot > 0.72 && s % 2 === 1)) {
+        const hiVol = (s % 2 === 0 ? 0.055 : 0.032) * (0.75 + hot * 0.45);
+        mNoise(t, 0.032, 6800, 4200, hiVol, 'highpass', 1.1, s % 4 === 0 ? -0.35 : 0.35);
+      }
+
+      // 5. Low Brass Cinematic Horn Swell (bar downbeats)
+      if (s === 0 && (bar % 2 === 0 || hot > 0.7)) {
+        const chord = BGM_BRASS_CHORDS[bar];
+        chord.forEach((f, idx) => {
+          const detune = (idx - 1) * 0.6;
+          mNote(f + detune, t, BGM_STEP_SEC * 13.5, 'sawtooth', 0.055 + hot * 0.025, 580 + hot * 420, (idx - 1) * 0.32, 0.11);
+        });
+      }
+
+      // 6. Escalation High Tension String Pulse (kicks in as battle heats up!)
+      if (hot > 0.6 && (s === 0 || s === 3 || s === 6 || s === 8 || s === 12)) {
+        const hiNotes = [587.33, 587.33, 466.16, 523.25, 587.33, 698.46, 587.33, 554.37]; // D5 Bb4 C5 D5 F5 D5 C#5
+        const freq = hiNotes[bar] * (s === 6 ? 1.0 : 1.0);
+        mNote(freq, t, BGM_STEP_SEC * 1.4, 'sawtooth', 0.024 + (hot - 0.6) * 0.032, 1850, (s % 6 === 0 ? -0.45 : 0.45), 0.015);
+      }
+
+      // 7. Distant Battlefield Artillery Rumble (ambient war atmosphere)
+      if (s === 10 && bar % 2 === 0 && Math.random() < 0.75) {
+        mNoise(t, 0.55, 220, 75, 0.085, 'lowpass', 0.8, Math.random() > 0.5 ? -0.65 : 0.65);
+      }
+    }
+
+    function bgmScheduler() {
+      if (!audioCtx || phase !== 'battle') return;
+      const horizon = audioCtx.currentTime + 0.15;
+      while (bgmNextTime < horizon) {
+        scheduleBgmStep(bgmStep, bgmNextTime);
+        bgmStep++;
+        bgmNextTime += BGM_STEP_SEC;
+      }
+    }
+
+    function startBattleBgm() {
+      ensureAudio();
+      if (!audioCtx) return;
+      if (bgmTimer) return;
+      bgmStep = 0;
+      bgmIntensity = 0.55;
+      bgmNextTime = audioCtx.currentTime + 0.06;
+      syncAudioBusGains();
+      if (musicBus && musicEnabled && !muted) {
+        musicBus.gain.cancelScheduledValues(audioCtx.currentTime);
+        musicBus.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        musicBus.gain.linearRampToValueAtTime(0.44, audioCtx.currentTime + 0.45);
+      }
+      bgmTimer = setInterval(bgmScheduler, 40);
+      bgmScheduler();
+    }
+
+    function stopBattleBgm(fadeSec = 0.55) {
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      if (audioCtx && musicBus) {
+        const now = audioCtx.currentTime;
+        musicBus.gain.cancelScheduledValues(now);
+        musicBus.gain.setTargetAtTime(0.0001, now, Math.max(0.05, fadeSec * 0.35));
+      }
+    }
+
+    function updateBgmIntensity() {
+      if (phase !== 'battle') return;
+      const alive = units.filter(u => u.kind !== 'wall').length;
+      const startTot = Math.max(1, initialBlueCount + initialRedCount);
+      const lossRatio = 1 - Math.min(1, alive / startTot);
+      const timeBoost = Math.min(0.32, battleElapsed / 35);
+      bgmIntensity = Math.min(1, 0.52 + timeBoost + lossRatio * 0.35 + (waveSpawned ? 0.14 : 0));
+    }
 
     // ===== Game State & Entities =====
     let mode = 'campaign'; // 'campaign' | 'sandbox' | 'challenge'
@@ -1652,6 +1872,7 @@
 
     // Loaders
     function loadLevel(lv) {
+      stopBattleBgm(0.3);
       mode = 'campaign'; currentLevel = lv; phase = 'prep';
       battleSpeed = 1; battleElapsed = 0; waveSpawned = false; dragonUnlockedThisRound = false;
       camMode = 'drone'; camYaw = 0; camPitch = 0; camZoom = 1;
@@ -1667,6 +1888,7 @@
     }
 
     function loadSandbox(preset = 'ninja_vs_dragon') {
+      stopBattleBgm(0.3);
       mode = 'sandbox'; phase = 'prep'; battleSpeed = 1; battleElapsed = 0;
       waveSpawned = false; dragonUnlockedThisRound = true;
       camMode = 'drone'; camYaw = 0; camPitch = 0; camZoom = 1;
@@ -1697,6 +1919,7 @@
     }
 
     function loadChallenge(data) {
+      stopBattleBgm(0.3);
       mode = 'challenge'; phase = 'prep'; battleSpeed = 1; battleElapsed = 0;
       waveSpawned = false; dragonUnlockedThisRound = false;
       camMode = 'drone'; camYaw = 0; camPitch = 0; camZoom = 1;
@@ -2157,6 +2380,11 @@
           const x = p.sx + (p.tx - p.sx) * f, z = p.sz + (p.tz - p.sz) * f;
           const y = p.kind === 'bomb' ? (1.5 * (1 - f) + Math.sin(f * Math.PI) * 9.5) : p.sy * (1 - f);
           p.mesh.position.set(x, y, z);
+          if ((p.kind === 'bomb' || p.kind === 'airstrike') && f > 0.42 && !p.whistled) {
+            p.whistled = true;
+            const pan = Math.max(-0.85, Math.min(0.85, p.tx / HALF_W));
+            sfx.mortarWhistle(pan);
+          }
           if (f >= 1) {
             scene.remove(p.mesh); projectiles.splice(i, 1);
             sfx.boom();
@@ -2186,7 +2414,11 @@
         if (!hit) {
           for (const o of units) {
             if (o.team !== p.team && o.hp > 0 && Math.hypot(o.x - p.x, o.z - p.z) < o.r + p.r) {
-              dealDamage(o, p.dmg, p.attackerType); hit = true; break;
+              dealDamage(o, p.dmg, p.attackerType);
+              if ((o.kind === 'cavalry' || o.kind === 'wall') && Math.random() < 0.35) {
+                sfx.ricochet(Math.max(-0.85, Math.min(0.85, o.x / HALF_W)));
+              }
+              hit = true; break;
             }
           }
         }
@@ -2194,6 +2426,7 @@
       }
 
       units = units.filter(u => u.hp > 0);
+      updateBgmIntensity();
 
       // Reinforcement wave
       const blueLeft = units.filter(u => u.team === 'blue' && u.kind !== 'wall').length;
@@ -2212,6 +2445,7 @@
 
       if (blueLeft === 0 || redLeft === 0) {
         phase = 'ended'; screenShake = 0; updateModeUI();
+        stopBattleBgm(0.65);
         const blueWon = blueLeft > 0 && redLeft === 0;
         if (blueWon) sfx.win(); else sfx.lose();
         const snap = battleElapsed;
@@ -2476,9 +2710,11 @@
         // Dramatic instant swoop straight into the on-the-ground battlefield!!
         camMode = 'ground'; camYaw = 0; camPitch = 0; camZoom = 1;
         sfx.horn(); addShake(0.35);
+        startBattleBgm();
         hintPillEl.textContent = '交火开始！拖动可 360° 环绕观战 · 引爆红油桶扭转战局';
         updateModeUI();
       } else {
+        stopBattleBgm(0.35);
         phase = 'prep'; battleElapsed = 0; waveSpawned = false;
         camMode = 'drone'; camYaw = 0; camPitch = 0; camZoom = 1;
         clearEntities();
@@ -2510,16 +2746,32 @@
     document.getElementById('resultCloseBtn').addEventListener('click', () => resultModal.classList.add('hidden'));
     resultModal.addEventListener('click', (e) => { if (e.target === resultModal) resultModal.classList.add('hidden'); });
     document.getElementById('resultHomeBtn').addEventListener('click', () => {
+      stopBattleBgm(0.35);
       resultModal.classList.add('hidden');
       startModal.classList.remove('hidden');
     });
     document.getElementById('resultReplayBtn').addEventListener('click', () => {
+      stopBattleBgm(0.35);
       resultModal.classList.add('hidden'); phase = 'prep'; camMode = 'drone'; battleElapsed = 0; waveSpawned = false;
       clearEntities(); units = blueprint.map(bp => spawnUnit(bp.typeId, bp.team, bp.x, bp.z, bp.locked));
       blueprintBarrels.forEach(bp => spawnBarrel(bp.x, bp.z)); updateModeUI(); updateHud();
     });
     document.getElementById('resultNextBtn').addEventListener('click', () => { resultModal.classList.add('hidden'); loadLevel(Math.min(LEVELS.length, currentLevel + 1)); });
-    document.getElementById('muteBtn').addEventListener('click', e => { muted = !muted; e.currentTarget.textContent = muted ? '🔇' : '🔊'; });
+    const musicBtnEl = document.getElementById('musicBtn');
+    const muteBtnEl = document.getElementById('muteBtn');
+    musicBtnEl.addEventListener('click', () => {
+      ensureAudio();
+      musicEnabled = !musicEnabled;
+      musicBtnEl.textContent = musicEnabled ? '🎵' : '🚫';
+      musicBtnEl.style.opacity = musicEnabled ? '1' : '0.6';
+      syncAudioBusGains();
+      showToast(musicEnabled ? '🎵 战斗配乐已开启' : '战斗配乐已关闭（保留枪声）');
+    });
+    muteBtnEl.addEventListener('click', () => {
+      muted = !muted;
+      muteBtnEl.textContent = muted ? '🔇' : '🔊';
+      syncAudioBusGains();
+    });
     document.getElementById('adStatsBtn').addEventListener('click', () => {
       document.getElementById('statAdCount').textContent = `${adWatchCount} 次`;
       document.getElementById('statAdRev').textContent = `¥${(adWatchCount * 0.08).toFixed(2)}`;
@@ -2642,16 +2894,156 @@
     const imgR = new Image(); imgR.src = './assets/intro_radar.jpg';
     const imgB = new Image(); imgB.src = './assets/intro_battle.jpg';
     const embers = Array.from({ length: 44 }, (_, i) => ({ x: Math.random(), y: Math.random(), vx: 0.04 + Math.random() * 0.14, vy: -(0.08 + Math.random() * 0.22), sz: 1.5 + (i % 4) * 1.1, col: i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#fb923c' : '#ef4444' }));
-    let iRun = false, iStart = 0, iRaf = 0, iAudio = false, iBeats = {};
+    let iRun = false, iStart = 0, iRaf = 0, iAudio = true, iBeats = {}, introBus = null, introUnlockBound = false, iElapsed = 0;
 
-    function iCue(k) {
-      if (!iAudio || muted) return;
-      ensureAudio();
-      if (k === 'r') { playNote(68, 1.3, 'sine', 0.22, 46, 260); playNote(1380, 0.14, 'sine', 0.07, null, 3400, 0.1); }
-      else if (k === 'o') { playNote(73.42, 1.8, 'triangle', 0.14, 65.41, 320); }
-      else if (k === 'c') { sfx.boom(); for (let i = 0; i < 4; i++) playNoise(0.05, 3800, 700, 0.11, 'bandpass', 1, 0.18 + i * 0.11); }
-      else if (k === 's') { sfx.boom(); [130.81, 196, 261.63, 392].forEach(f => playNote(f, 0.9, 'triangle', 0.12, f * 0.99, 1800, 0.04)); }
+    function stopIntroScore(fadeSec = 0.25) {
+      if (introBus && audioCtx) {
+        const bus = introBus;
+        introBus = null;
+        try {
+          const now = audioCtx.currentTime;
+          bus.gain.cancelScheduledValues(now);
+          bus.gain.setTargetAtTime(0.0001, now, Math.max(0.04, fadeSec * 0.35));
+          setTimeout(() => { try { bus.disconnect(); } catch {} }, Math.round(fadeSec * 1200) + 120);
+        } catch {}
+      }
     }
+
+    function playIntroNote(bus, freq, t0, dur, type, vol, f0, f1 = null, pan = 0, atk = 0.02, slideTo = null) {
+      if (!audioCtx || !bus) return;
+      const osc = audioCtx.createOscillator();
+      const f = audioCtx.createBiquadFilter();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      f.type = 'lowpass';
+      f.frequency.setValueAtTime(Math.max(80, f0), t0);
+      if (f1 && f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(80, f1), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(f).connect(g);
+      connectOut(g, bus, pan);
+      osc.start(t0); osc.stop(t0 + dur + 0.05);
+    }
+
+    function playIntroNoise(bus, t0, dur, f0, f1, vol, type = 'bandpass', q = 1.6, pan = 0, atk = 0.01) {
+      if (!audioCtx || !bus) return;
+      const buf = getNoiseBuf(); if (!buf) return;
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const f = audioCtx.createBiquadFilter(); f.type = type; f.Q.value = q;
+      f.frequency.setValueAtTime(Math.max(40, f0), t0);
+      if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f).connect(g);
+      connectOut(g, bus, pan);
+      src.start(t0, Math.random() * 0.35, dur + 0.05);
+    }
+
+    function syncIntroSoundBtn() {
+      const playing = iAudio && !muted && musicEnabled && audioCtx && audioCtx.state === 'running';
+      introSoundBtn.textContent = playing ? '🔊 配乐已开' : '🔇 开启配乐';
+      introSoundBtn.classList.toggle('animate-pulse', !playing && iRun);
+    }
+
+    function scheduleIntroScore(fromSec = 0) {
+      stopIntroScore(0.12);
+      if (!iAudio || muted || !musicEnabled) { syncIntroSoundBtn(); return; }
+      ensureAudio();
+      if (!audioCtx || !masterBus) { syncIntroSoundBtn(); return; }
+      syncIntroSoundBtn();
+      if (audioCtx.state !== 'running') return;
+
+      introBus = audioCtx.createGain();
+      introBus.gain.value = 0.85;
+      introBus.connect(masterBus);
+      const bus = introBus;
+      const base = audioCtx.currentTime;
+      const at = (sec) => {
+        const dt = sec - fromSec;
+        return dt >= -0.04 ? base + Math.max(0, dt) : null;
+      };
+
+      // Act 1 (0.00–1.15s): Satellite boot sub-drone + twin sonar pings + rising air
+      let t;
+      if ((t = at(0.0)) !== null) {
+        playIntroNote(bus, 55, t, 1.35, 'sine', 0.28, 220, 480, 0, 0.08, 73.42);
+        playIntroNote(bus, 110, t, 1.35, 'triangle', 0.1, 300, 720, 0, 0.12, 146.83);
+        playIntroNoise(bus, t, 1.25, 220, 1400, 0.08, 'bandpass', 2.0, 0, 0.25);
+      }
+      if ((t = at(0.18)) !== null) playIntroNote(bus, 1396.9, t, 0.26, 'sine', 0.085, 3600, null, -0.35, 0.005);
+      if ((t = at(0.68)) !== null) playIntroNote(bus, 1760, t, 0.28, 'sine', 0.075, 4000, null, 0.35, 0.005);
+
+      // Act 2 (1.15–3.15s): Accelerating heartbeat war drums + tense Dm brass pad + riser
+      if ((t = at(1.15)) !== null) {
+        [73.42, 146.83, 220].forEach((f, idx) =>
+          playIntroNote(bus, f, t, 2.05, 'sawtooth', 0.085, 240, 1200, (idx - 1) * 0.35, 0.18)
+        );
+        playIntroNoise(bus, t, 1.98, 260, 4400, 0.15, 'bandpass', 2.2, 0, 1.45);
+      }
+      [1.15, 1.56, 1.92, 2.22, 2.48, 2.71, 2.91, 3.05].forEach((bt, idx) => {
+        if ((t = at(bt)) !== null) {
+          const boost = 0.72 + idx * 0.06;
+          playIntroNote(bus, 118, t, 0.22, 'sine', 0.3 * boost, 280, null, 0, 0.005, 36);
+          playIntroNoise(bus, t, 0.09, 1400 + idx * 140, 480, 0.08 * boost, 'bandpass', 1.4, idx % 2 ? 0.25 : -0.25, 0.004);
+        }
+      });
+
+      // Act 3 (3.15–4.95s): MASSIVE drop — trailer BRAAM + gunfire + whistling bullets!
+      if ((t = at(3.15)) !== null) {
+        playIntroNote(bus, 73.42, t, 1.55, 'sawtooth', 0.22, 920, 260, -0.35, 0.015, 72.8);
+        playIntroNote(bus, 74.1, t, 1.55, 'sawtooth', 0.22, 980, 280, 0.35, 0.015, 73.42);
+        playIntroNote(bus, 146.83, t, 1.35, 'sawtooth', 0.11, 1450, 420, 0, 0.02);
+        playIntroNote(bus, 110, t, 0.45, 'sine', 0.42, 320, null, 0, 0.004, 28);
+        playIntroNoise(bus, t, 0.58, 920, 95, 0.28, 'lowpass', 0.8, 0, 0.005);
+      }
+      // Action pulse drums + crackling MG burst + bullet whizz-bys!
+      [3.38, 3.60, 3.82, 4.04, 4.26, 4.48, 4.70].forEach((dt0, idx) => {
+        if ((t = at(dt0)) !== null) {
+          playIntroNoise(bus, t, 0.055, 3600, 720, 0.13, 'bandpass', 1.0, idx % 2 ? 0.35 : -0.35, 0.003);
+          playIntroNote(bus, 126, t, 0.08, 'triangle', 0.14, 520, null, 0, 0.003, 46);
+        }
+      });
+      [[3.55, -0.75], [4.18, 0.78], [4.62, -0.6]].forEach(([wt, pan]) => {
+        if ((t = at(wt)) !== null) {
+          playIntroNoise(bus, t, 0.18, 5000, 960, 0.11, 'bandpass', 3.4, pan, 0.008);
+          playIntroNote(bus, 2450, t, 0.15, 'sine', 0.05, 4200, null, pan, 0.01, 740);
+        }
+      });
+
+      // Act 4 (4.95–6.20s): Title Slam — Heroic impact + D-minor resonant brass chord tail
+      if ((t = at(4.95)) !== null) {
+        playIntroNote(bus, 118, t, 0.55, 'sine', 0.4, 300, null, 0, 0.004, 30);
+        playIntroNoise(bus, t, 0.65, 1100, 120, 0.22, 'lowpass', 0.85, 0, 0.005);
+        [73.42, 110, 146.83, 174.61, 220, 293.66].forEach((f, idx) => {
+          playIntroNote(bus, f, t + 0.02, 1.55, idx < 2 ? 'sawtooth' : 'triangle', idx < 2 ? 0.12 : 0.085, 1900, 420, (idx - 2.5) * 0.22, 0.025);
+        });
+      }
+    }
+
+    function bindIntroAutoUnlock() {
+      if (introUnlockBound) return;
+      introUnlockBound = true;
+      const unlock = () => {
+        if (!iRun) return;
+        if (iAudio && !muted && musicEnabled) {
+          ensureAudio();
+          if (audioCtx && audioCtx.state === 'running' && !introBus) {
+            scheduleIntroScore(iElapsed);
+          } else if (audioCtx) {
+            audioCtx.resume().then(() => { if (iRun && !introBus) scheduleIntroScore(iElapsed); }).catch(() => {});
+          }
+        }
+        syncIntroSoundBtn();
+      };
+      window.addEventListener('pointerdown', unlock, { passive: true });
+      window.addEventListener('keydown', unlock, { passive: true });
+    }
+
     function drawCover(c, img, w, h, z = 1, px = 0, py = 0) {
       if (!img.complete || !img.naturalWidth) return;
       const ir = img.naturalWidth / img.naturalHeight, cr = w / h;
@@ -2661,6 +3053,8 @@
     }
     function stopIntro() {
       iRun = false; if (iRaf) cancelAnimationFrame(iRaf);
+      stopIntroScore(0.28);
+      introSoundBtn.classList.remove('animate-pulse');
       introOverlay.style.opacity = '0'; introOverlay.style.pointerEvents = 'none';
       setTimeout(() => introOverlay.classList.add('hidden'), 480);
     }
@@ -2668,6 +3062,7 @@
       if (!iRun) return;
       if (!iStart) iStart = ts;
       const t = (ts - iStart) / 1000, DUR = 6.2;
+      iElapsed = t;
       if (t >= DUR) { stopIntro(); return; }
       const cw = window.innerWidth, ch = window.innerHeight, d = Math.min(window.devicePixelRatio || 1, 2);
       if (introCanvas.width !== Math.round(cw * d) || introCanvas.height !== Math.round(ch * d)) { introCanvas.width = Math.round(cw * d); introCanvas.height = Math.round(ch * d); }
@@ -2677,7 +3072,6 @@
       introProg.style.width = `${Math.min(100, (t / DUR) * 100)}%`;
 
       if (t < 1.15) {
-        if (!iBeats.r) { iBeats.r = 1; iCue('r'); }
         introCap.textContent = '3D 卫星链路已建立 · 切入实地战场';
         const cx = cw / 2, cy = ch / 2, R = Math.min(cw, ch) * 0.34, p = t / 1.15;
         for (let ri = 1; ri <= 3; ri++) { c.strokeStyle = `rgba(56,189,248,${0.2 + ri * 0.1})`; c.beginPath(); c.arc(cx, cy, R * (ri / 3) * (0.4 + p * 0.6), 0, Math.PI * 2); c.stroke(); }
@@ -2685,12 +3079,10 @@
         c.fillStyle = 'rgba(56,189,248,0.22)'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, ang - 0.55, ang); c.closePath(); c.fill();
         c.fillStyle = '#fde047'; c.font = '900 13px monospace'; c.textAlign = 'center'; c.fillText('PEN WARZONE 3D · ENGINE READY', cx, cy + R + 28);
       } else if (t < 3.15) {
-        if (!iBeats.o) { iBeats.o = 1; iCue('o'); }
         const p = (t - 1.15) / 2.0; introCap.textContent = '前线雷达失联 · 装甲连正在逼近';
         drawCover(c, imgR, cw, ch, 1.05 + p * 0.14, -0.3 + p * 0.5, 0.2 - p * 0.3);
         if (p < 0.18) { c.fillStyle = `rgba(7,11,15,${1 - p / 0.18})`; c.fillRect(0, 0, cw, ch); }
       } else if (t < 4.95) {
-        if (!iBeats.c) { iBeats.c = 1; iCue('c'); }
         const p = (t - 3.15) / 1.8; introCap.textContent = '俯冲直入战场 · 引爆红油桶 · 夺回制空权';
         const sh = Math.max(0, 1 - p * 2.2) * 10;
         c.save(); if (sh > 0.3) c.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
@@ -2699,7 +3091,6 @@
         c.restore();
         if (p < 0.18) { c.fillStyle = `rgba(254,215,170,${(1 - p / 0.18) * 0.85})`; c.fillRect(0, 0, cw, ch); }
       } else {
-        if (!iBeats.s) { iBeats.s = 1; iCue('s'); }
         const p = (t - 4.95) / (DUR - 4.95); introCap.textContent = 'REAL-TIME 3D BATTLEFIELD';
         drawCover(c, imgB, cw, ch, 1.06 + p * 0.04, 0, 0);
         c.fillStyle = `rgba(8,12,18,${0.5 + p * 0.25})`; c.fillRect(0, 0, cw, ch);
@@ -2713,15 +3104,39 @@
       }
       iRaf = requestAnimationFrame(tickIntro);
     }
-    function startIntro(withSound = false) {
-      iBeats = {}; iStart = 0; iRun = true;
-      if (withSound) { iAudio = true; muted = false; ensureAudio(); introSoundBtn.textContent = '🔊 配乐已开'; }
+    function startIntro(withSound = true) {
+      iBeats = {}; iStart = 0; iElapsed = 0; iRun = true;
+      iAudio = withSound;
+      if (withSound) {
+        ensureAudio();
+        scheduleIntroScore(0);
+      } else {
+        stopIntroScore(0.1);
+        syncIntroSoundBtn();
+      }
+      bindIntroAutoUnlock();
       introOverlay.classList.remove('hidden'); introOverlay.style.pointerEvents = 'auto'; introOverlay.style.opacity = '1';
       if (iRaf) cancelAnimationFrame(iRaf); iRaf = requestAnimationFrame(tickIntro);
     }
-    introSoundBtn.addEventListener('click', e => { e.stopPropagation(); iAudio = !iAudio; if (iAudio) { muted = false; ensureAudio(); introSoundBtn.textContent = '🔊 配乐已开'; iCue('r'); } else introSoundBtn.textContent = '🔇 开启配乐'; });
+    introSoundBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!iAudio || muted || !musicEnabled || !audioCtx || audioCtx.state !== 'running') {
+        iAudio = true; muted = false; musicEnabled = true;
+        muteBtnEl.textContent = '🔊'; musicBtnEl.textContent = '🎵'; musicBtnEl.style.opacity = '1';
+        ensureAudio();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().then(() => scheduleIntroScore(iElapsed)).catch(() => {});
+        } else {
+          scheduleIntroScore(iElapsed);
+        }
+      } else {
+        iAudio = false;
+        stopIntroScore(0.15);
+      }
+      syncIntroSoundBtn();
+    });
     document.getElementById('introSkipBtn').addEventListener('click', e => { e.stopPropagation(); ensureAudio(); stopIntro(); });
-    document.getElementById('replayIntroBtn').addEventListener('click', () => startIntro(true));
+    document.getElementById('replayIntroBtn').addEventListener('click', () => { stopBattleBgm(0.2); startIntro(true); });
 
     // Resize & Launch!
     window.addEventListener('resize', () => {
@@ -2731,7 +3146,7 @@
     });
     loadLevel(1);
     requestAnimationFrame(loop);
-    startIntro(false);
+    startIntro(true);
   })();
   </script>
 </body>
