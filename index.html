@@ -770,16 +770,55 @@
       disc: new THREE.CircleGeometry(0.5, 20),
       plane: new THREE.PlaneGeometry(1, 1)
     };
+    // Procedural Digital Camo & Tactical Face CanvasTextures (sharp close-up realism!)
+    function makeCamoTex(colors, px = 8) {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+      const g = c.getContext('2d');
+      g.fillStyle = colors[0]; g.fillRect(0, 0, 64, 64);
+      for (let y = 0; y < 64; y += px) {
+        for (let x = 0; x < 64; x += px) {
+          const r = ((x * 37 + y * 91) % 13);
+          if (r < 4) { g.fillStyle = colors[1]; g.fillRect(x, y, px, px); }
+          else if (r === 7 || r === 11) { g.fillStyle = colors[2]; g.fillRect(x, y, px, px); }
+          else if (r === 9) { g.fillStyle = colors[3]; g.fillRect(x, y, px, px); }
+        }
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.magFilter = THREE.NearestFilter;
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
+    function makeFaceTex() {
+      const c = document.createElement('canvas'); c.width = 32; c.height = 32;
+      const g = c.getContext('2d');
+      g.fillStyle = '#e6b88a'; g.fillRect(0, 0, 32, 32);
+      // Warm cheeks + slight jaw stubble
+      g.fillStyle = 'rgba(130, 82, 54, 0.25)'; g.fillRect(0, 21, 32, 11);
+      // Eyebrows
+      g.fillStyle = '#3b2618'; g.fillRect(7, 11, 6, 2); g.fillRect(19, 11, 6, 2);
+      // Sharp determined eyes
+      g.fillStyle = '#f8fafc'; g.fillRect(8, 14, 5, 3); g.fillRect(19, 14, 5, 3);
+      g.fillStyle = '#1e293b'; g.fillRect(10, 14, 2, 3); g.fillRect(21, 14, 2, 3);
+      // Nose bridge shadow + firm mouth
+      g.fillStyle = '#c48f63'; g.fillRect(15, 14, 2, 6);
+      g.fillStyle = '#8b573b'; g.fillRect(12, 23, 8, 2);
+      const t = new THREE.CanvasTexture(c);
+      t.magFilter = THREE.NearestFilter;
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
     const M = {
-      blueMain: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.48, metalness: 0.2 }),
-      blueArmor: new THREE.MeshStandardMaterial({ color: 0x2f5fa8, roughness: 0.42, metalness: 0.3 }),
+      blueMain: new THREE.MeshStandardMaterial({ color: 0x2563eb, map: makeCamoTex(['#2563eb', '#1d4ed8', '#3b82f6', '#1e3a8a']), roughness: 0.48, metalness: 0.18 }),
+      blueArmor: new THREE.MeshStandardMaterial({ color: 0x3b6db8, map: makeCamoTex(['#2f5fa8', '#1e3a8a', '#4778c7', '#1e293b']), roughness: 0.42, metalness: 0.28 }),
       blueLight: new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, emissive: 0x0ea5e9, emissiveIntensity: 0.45 }),
-      redMain: new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.48, metalness: 0.2 }),
-      redArmor: new THREE.MeshStandardMaterial({ color: 0x8f2828, roughness: 0.42, metalness: 0.3 }),
+      redMain: new THREE.MeshStandardMaterial({ color: 0xc82323, map: makeCamoTex(['#b91c1c', '#991b1b', '#dc2626', '#450a0a']), roughness: 0.48, metalness: 0.18 }),
+      redArmor: new THREE.MeshStandardMaterial({ color: 0x9c2e2e, map: makeCamoTex(['#8f2828', '#6b1d1d', '#b03838', '#271212']), roughness: 0.42, metalness: 0.28 }),
       redLight: new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.3, emissive: 0xe11d48, emissiveIntensity: 0.45 }),
-      uniformBlue: new THREE.MeshStandardMaterial({ color: 0x4b5c6e, roughness: 0.85 }),
-      uniformRed: new THREE.MeshStandardMaterial({ color: 0x5c4742, roughness: 0.85 }),
+      uniformBlue: new THREE.MeshStandardMaterial({ map: makeCamoTex(['#4b5f73', '#334155', '#64748b', '#1e293b'], 6), roughness: 0.88 }),
+      uniformRed: new THREE.MeshStandardMaterial({ map: makeCamoTex(['#634e46', '#473630', '#7a6357', '#2b201c'], 6), roughness: 0.88 }),
       skin: new THREE.MeshStandardMaterial({ color: 0xe6b88a, roughness: 0.72 }),
+      faceFront: new THREE.MeshStandardMaterial({ map: makeFaceTex(), roughness: 0.72 }),
       dark: new THREE.MeshStandardMaterial({ color: 0x1c222a, roughness: 0.75, metalness: 0.2 }),
       tire: new THREE.MeshStandardMaterial({ color: 0x181b1f, roughness: 0.94, metalness: 0.05 }),
       rim: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.32, metalness: 0.78 }),
@@ -788,7 +827,7 @@
       glass: new THREE.MeshStandardMaterial({ color: 0x102333, roughness: 0.12, metalness: 0.92 }),
       sandbag: new THREE.MeshStandardMaterial({ color: 0xc9b283, roughness: 0.96 }),
       sandbagAlt: new THREE.MeshStandardMaterial({ color: 0xb39b6d, roughness: 0.96 }),
-      olive: new THREE.MeshStandardMaterial({ color: 0x4c5d3f, roughness: 0.76, metalness: 0.12 }),
+      olive: new THREE.MeshStandardMaterial({ map: makeCamoTex(['#4c5d3f', '#36442c', '#637552', '#26301f'], 6), roughness: 0.8 }),
       desertTan: new THREE.MeshStandardMaterial({ color: 0xa68e66, roughness: 0.8 }),
       khaki: new THREE.MeshStandardMaterial({ color: 0x7c6f52, roughness: 0.86 }),
       wood: new THREE.MeshStandardMaterial({ color: 0x6b4b2d, roughness: 0.9 }),
@@ -905,9 +944,13 @@
           body.add(box(M.glass, 0.36, 0.15, 0.1, 0, 1.69, 0.25)); // visor
           body.add(cyl(M.gunTrim, 0.14, 0.14, 0.14, 0, 1.54, 0.29, Math.PI / 2, 0, 0)); // filter
         } else {
-          // Tactical sunglasses/goggles on helmet or brow + subtle eye visor
-          body.add(box(M.glass, 0.38, 0.12, 0.08, 0, 1.68, 0.21));
-          body.add(box(M.dark, 0.14, 0.1, 0.08, 0, 1.84, 0.24)); // NVG bracket
+          // Crisp realistic face plate (brows, eyes, nose shadow, jaw stubble) + helmet brow goggles
+          const facePlate = new THREE.Mesh(G.plane, M.faceFront);
+          facePlate.scale.set(0.36, 0.34, 1);
+          facePlate.position.set(0, 1.65, 0.215);
+          body.add(facePlate);
+          body.add(box(M.glass, 0.44, 0.11, 0.1, 0, 1.81, 0.22)); // tactical goggles pushed onto helmet
+          body.add(box(M.dark, 0.14, 0.1, 0.08, 0, 1.88, 0.24)); // NVG bracket
           if (kind === 'sniper') {
             body.add(box(M.olive, 0.62, 0.14, 0.62, 0, 1.78, -0.02)); // boonie camo brim
           }

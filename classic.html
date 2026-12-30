@@ -672,243 +672,360 @@
       ].filter(u => !u.hidden);
 
       // ===== 16-bit Handcrafted Modern Warfare Pixel Art Sprite Engine =====
+      // High-Detail 16-bit / 32-bit Tactical Military Pixel Art (Metal-Slug / Advance-Wars proportions!)
       const PIXEL_MATRICES = {
-        melee: [ // Assault Trooper with tactical helmet & carbine
+        melee: [ // 18x18 Realistic Assault Trooper (FAST helmet, comms, plate carrier, rifle, knee pads, boots)
           [
-            "....OOOO....",
-            "...OTTTTO...",
-            "...OLLLLO...",
-            "...OSSESO...",
-            "...OOBBBO...",
-            "..OOTTTTOGG.",
-            "..OTTTTTGGGM",
-            "...ODDDDO...",
-            "...OB..BO...",
-            "...O....O..."
+            "......OOOOOO......",
+            ".....OLLTTTTD.....",
+            "....OOTTTTTTTD....",
+            "....OBBCCCCBBO....",
+            "....OOsSSESsO.....",
+            "....OOsSSssSO.....",
+            ".....OOSSSSO......",
+            "...OOKKOTTTTO.....",
+            "..OKNNOOTLLTTDO...",
+            "..OKNNOTTTTNTTDO..",
+            "..OKNNOHTTTTTTOG..",
+            "...OOOBBGGGGGGGMM.",
+            "....OOBBGGCCGCGM..",
+            "....OHHBBGGO..O...",
+            "....OHHO.OHHO.....",
+            "...OOCOO.OOCOO....",
+            "...OBBBO.OBBBO....",
+            "...OOOOO.OOOOO...."
           ],
           [
-            "....OOOO....",
-            "...OTTTTO...",
-            "...OLLLLO...",
-            "...OSSESO...",
-            "...OOBBBO...",
-            "..OOTTTTOGG.",
-            "..OTTTTTGGGM",
-            "...ODDDDO...",
-            "..OB....BO..",
-            "..O......O.."
+            "......OOOOOO......",
+            ".....OLLTTTTD.....",
+            "....OOTTTTTTTD....",
+            "....OBBCCCCBBO....",
+            "....OOsSSESsO.....",
+            "....OOsSSssSO.....",
+            ".....OOSSSSO......",
+            "...OOKKOTTTTO.....",
+            "..OKNNOOTLLTTDO...",
+            "..OKNNOTTTTNTTDO..",
+            "..OKNNOHTTTTTTOG..",
+            "...OOOBBGGGGGGGMM.",
+            "....OOBBGGCCGCGM..",
+            "...OHHBBGGO..O....",
+            "...OHHO...OHHO....",
+            "..OOCOO...OOCOO...",
+            "..OBBBO...OBBBO...",
+            "..OOOOO...OOOOO..."
           ]
         ],
-        ranged: [ // Heavy MG / Suppression Rifleman
+        ranged: [ // 20x18 Heavy Machine Gunner (ammo box, bipod, vented barrel, brass flash)
           [
-            "....OOOO....",
-            "...OTTTTO...",
-            "...OSSESO...",
-            "...OSWSSO...",
-            "...ODTTTO...",
-            "..OOTTTTGGYY",
-            "..ODGGGGGGGM",
-            "...ODDDDO...",
-            "...OB..BO...",
-            "...O....O..."
+            "......OOOOOO........",
+            ".....OLLTTTTD.......",
+            "....OOTTTTTTTD......",
+            "....OBBCCCCBBO......",
+            "....OOsSSESsO.......",
+            "....OOsSSssSO.......",
+            ".....OOSSSSO........",
+            "...OOKKOTTTTO.......",
+            "..OKNNOOTLLTTDO.....",
+            "..OKNNOTTTTNNTDO....",
+            "..OOKNOHTTTTGGGYO...",
+            "...OOOBBGGMGGGGGFY..",
+            "....OOBBGGCCGGGGMY..",
+            "....OHHOOHHCG..GO...",
+            "....OHHO.OHHO..O....",
+            "...OOCOO.OOCOO......",
+            "...OBBBO.OBBBO......",
+            "...OOOOO.OOOOO......"
           ],
           [
-            "....OOOO....",
-            "...OTTTTO...",
-            "...OSSESO...",
-            "...OSWSSO...",
-            "...ODTTTO...",
-            "..OOTTTTGGFO",
-            "..ODGGGGGGYM",
-            "...ODDDDO...",
-            "..OB....BO..",
-            "..O......O.."
+            "......OOOOOO........",
+            ".....OLLTTTTD.......",
+            "....OOTTTTTTTD......",
+            "....OBBCCCCBBO......",
+            "....OOsSSESsO.......",
+            "....OOsSSssSO.......",
+            ".....OOSSSSO........",
+            "...OOKKOTTTTO.......",
+            "..OKNNOOTLLTTDO.....",
+            "..OKNNOTTTTNNTDO....",
+            "..OOKNOHTTTTGGGYW...",
+            "...OOOBBGGMGGGGGGFO.",
+            "....OOBBGGCCGGGGYY..",
+            "...OHHOOHHCG...GO...",
+            "...OHHO...OHHO.O....",
+            "..OOCOO...OOCOO.....",
+            "..OBBBO...OBBBO.....",
+            "..OOOOO...OOOOO....."
           ]
         ],
-        cavalry: [ // Armored APC / Humvee with turret & wheels
+        cavalry: [ // 26x14 Detailed Modern Armored APC / IFV (sloped armor, turret, headlights, 4 hubbed tires)
           [
-            "......OOMMOO....",
-            "....OOTTTTOGGO..",
-            "...OLLTTTTTGGGM.",
-            "..OOTTTTTTTTOOO.",
-            ".OODDDDDDDDDDDDO",
-            ".OTTTTTYYYTTTTTO",
-            ".OOGGOOOOOOGGOO.",
-            ".OGMMGO..OGMMGO.",
-            "..OOOO....OOOO..",
-            "................"
+            "..........OOCCOOOO........",
+            "........OOTTTTLTTTOGGO....",
+            ".......OOTTTTDTTTTTGGGMM..",
+            "....OOOTTTTTTTTTTTCCGOOO..",
+            "...OLLTTTTTTCCCVVTTTTOOO..",
+            "..OOTTTTTTTDDDDDDDDTTTTO..",
+            ".OODTTTTTTTTTLLTTTTTTYYO..",
+            ".OOOTTTTTTDDDDDDDDTTTFFO..",
+            ".OOBBGGGOOOOOOOOOOGGGGBBO.",
+            ".OOBCMCBBO......OOBCMCBBO.",
+            ".OOBCMCBBO......OOBCMCBBO.",
+            "..OOBBBBO........OOBBBBO..",
+            "...OOOOO..........OOOOO...",
+            ".........................."
           ],
           [
-            "......OOMMOO....",
-            "....OOTTTTOGGO..",
-            "...OLLTTTTTGGGM.",
-            "..OOTTTTTTTTOOO.",
-            ".OODDDDDDDDDDDDO",
-            ".OTTTTTFFFTTTTTO",
-            ".OOGGOOOOOOGGOO.",
-            ".OGEMGO..OGEMGO.",
-            "..OOOO....OOOO..",
-            "................"
+            "..........OOCCOOOO........",
+            "........OOTTTTLTTTOGGO....",
+            ".......OOTTTTDTTTTTGGGFY..",
+            "....OOOTTTTTTTTTTTCCGOOO..",
+            "...OLLTTTTTTCCCVVTTTTOOO..",
+            "..OOTTTTTTTDDDDDDDDTTTTO..",
+            ".OODTTTTTTTTTLLTTTTTTWWO..",
+            ".OOOTTTTTTDDDDDDDDTTTYYO..",
+            ".OOBBGGGOOOOOOOOOOGGGGBBO.",
+            ".OOBCMCBBO......OOBCMCBBO.",
+            ".OOBCMCBBO......OOBCMCBBO.",
+            "..OOBBBBO........OOBBBBO..",
+            "...OOOOO..........OOOOO...",
+            ".........................."
           ]
         ],
-        flamer: [ // Hazmat Pyro Trooper
+        flamer: [ // 20x18 Hazmat Pyro Trooper (twin fuel tanks, respirator mask, flame nozzle & pilot flame)
           [
-            "....OGGGO...",
-            "...OGFFGGO..",
-            "...OGEYGGO..",
-            ".OFOOOTTT...",
-            ".OYODTTTTGG.",
-            ".OFOODTTGGFO",
-            ".OFO.ODDDGG.",
-            ".....OBBO...",
-            "....O...O...",
-            "............"
+            "......OOGGGGO.......",
+            ".....OGGMGGGGGO.....",
+            "....OGGVVVVGGGO.....",
+            "....OGGBBBBBGGO.....",
+            "....OOGGCCCGGGO.....",
+            ".OFOOOOHHHHHO.......",
+            ".OYOFOOHLHHHOO......",
+            ".OFOYOOHHNHHOOG.....",
+            ".OFOFOOHHHHHHGGGO...",
+            ".OFOFOOOHHHGGMGGVO..",
+            ".OFOO...OOHHGGGGFY..",
+            ".OOO....OHHO.O.OY...",
+            "........OHHO........",
+            ".......OOCOO.O......",
+            ".......OHHO..O......",
+            "......OOCOO.OOCOO...",
+            "......OBBBO.OBBBO...",
+            "......OOOOO.OOOOO..."
           ],
           [
-            "....OGGGO...",
-            "...OGFFGGO..",
-            "...OGEYGGO..",
-            ".OFOOOTTT...",
-            ".OYODTTTTGG.",
-            ".OFOODTTGGYO",
-            ".OFO.ODDDGG.",
-            ".....O..O...",
-            "...O....O...",
-            "............"
+            "......OOGGGGO.......",
+            ".....OGGMGGGGGO.....",
+            "....OGGVVVVGGGO.....",
+            "....OGGBBBBBGGO.....",
+            "....OOGGCCCGGGO.....",
+            ".OFOOOOHHHHHO.......",
+            ".OYOFOOHLHHHOO......",
+            ".OFOYOOHHNHHOOG.....",
+            ".OFOFOOHHHHHHGGGO...",
+            ".OFOFOOOHHHGGMGGFY..",
+            ".OFOO...OOHHGGGGYW..",
+            ".OOO....OHHO.O.OF...",
+            ".......OHHO.........",
+            "......OOCOO..OHHO...",
+            "......OHHO...OHHO...",
+            ".....OOCOO...OOCOO..",
+            ".....OBBBO...OBBBO..",
+            ".....OOOOO...OOOOO.."
           ]
         ],
-        sniper: [ // Ghillie Recon Sniper
+        sniper: [ // 22x18 Ghillie Recon Sniper (camo boonie hat, ghillie shawl, scoped suppressor rifle)
           [
-            "...ODDDDO...",
-            "..ODTTTTO...",
-            "...OSSESO...",
-            "...OSWSSO...",
-            "...OTTTTO...",
-            "...ODTTTOGG.",
-            ".OOGGGGGGGGM",
-            "...ODDDDO...",
-            "....O..O....",
-            "...O....O..."
+            ".....OOOOOOOO.........",
+            "....OHHUUHHUHO........",
+            "...OOUUUUUUUUUO.......",
+            "....OOsSSESsO.........",
+            "....OOsSSssSO.........",
+            "....OOOHHHHHO.........",
+            "...OOUHHLHHHHO........",
+            "..OUUHHUUUUHHUHO......",
+            "..OHUHOOHHUUHHO.OOO...",
+            "..OUHOOOBBGGMGGGGMGO..",
+            "...OOO.OBBGGCCGGGGGGMO",
+            "....OHHOOO...O...O.OO.",
+            "....OHHOOHHO.O........",
+            "....OHHO.OHHO.........",
+            "...OOUOO.OOUOO........",
+            "...OBBBO.OBBBO........",
+            "...OOOOO.OOOOO........",
+            "......................"
           ],
           [
-            "...ODDDDO...",
-            "..ODTTTTO...",
-            "...OSSESO...",
-            "...OSWSSO...",
-            "...OTTTTO...",
-            "...ODTTTOGG.",
-            ".OOGGGGGGGGM",
-            "...ODDDDO...",
-            "...O...O....",
-            "....O..O...."
+            ".....OOOOOOOO.........",
+            "....OHHUUHHUHO........",
+            "...OOUUUUUUUUUO.......",
+            "....OOsSSESsO.........",
+            "....OOsSSssSO.........",
+            "....OOOHHHHHO.........",
+            "...OOUHHLHHHHO........",
+            "..OUUHHUUUUHHUHO......",
+            "..OHUHOOHHUUHHO.OOO...",
+            "..OUHOOOBBGGMGGGGMGO..",
+            "...OOO.OBBGGCCGGGGGGMO",
+            "...OHHO.OO...O...O.OO.",
+            "...OHHO..OHHO.........",
+            "..OOHHO..OHHO.........",
+            "..OOUOO..OOUOO........",
+            "..OBBBO..OBBBO........",
+            "..OOOOO..OOOOO........",
+            "......................"
           ]
         ],
-        bomber: [ // Mortar / RPG Grenadier
+        bomber: [ // 20x18 Mortar / Heavy Grenadier (shell rack backpack, steel mortar tube & bipod)
           [
-            "........OFY.",
-            ".......OEEO.",
-            "...OTTOOOOO.",
-            "..ODTTTTO...",
-            "..OSSESO....",
-            ".OKOTTTTGG..",
-            ".OKODDDDGG..",
-            "..O.OBBO....",
-            "....O..O....",
-            "............"
+            "............OOOFY...",
+            "...........OGGMFO...",
+            "......OOOOOOGGGMO...",
+            ".....OLLTTTTDGGGO...",
+            "....OOTTTTTTTDGGO...",
+            "....OBBCCCCBBO.O....",
+            "....OOsSSESsO.......",
+            "....OOsSSssSO..O....",
+            "..OMOKKOTTTTO..O....",
+            "..OMOKKOTLLTDO.O....",
+            "..OOKKKOHTTTTO.O....",
+            "...OOOOOHDDHHO.O....",
+            "....OHHO.OHHO.OOO...",
+            "....OHHO.OHHO.......",
+            "...OOCOO.OOCOO......",
+            "...OBBBO.OBBBO......",
+            "...OOOOO.OOOOO......",
+            "...................."
           ],
           [
-            "........OYF.",
-            ".......OEEO.",
-            "...OTTOOOOO.",
-            "..ODTTTTO...",
-            "..OSSESO....",
-            ".OKOTTTTGG..",
-            ".OKODDDDGG..",
-            "..O.O..O....",
-            "...O....O...",
-            "............"
+            "............OOOYW...",
+            "...........OGGMFY...",
+            "......OOOOOOGGGMO...",
+            ".....OLLTTTTDGGGO...",
+            "....OOTTTTTTTDGGO...",
+            "....OBBCCCCBBO.O....",
+            "....OOsSSESsO.......",
+            "....OOsSSssSO..O....",
+            "..OMOKKOTTTTO..O....",
+            "..OMOKKOTLLTDO.O....",
+            "..OOKKKOHTTTTO.O....",
+            "...OOOOOHDDHHO.O....",
+            "...OHHO..OHHO.OOO...",
+            "...OHHO..OHHO.......",
+            "..OOCOO..OOCOO......",
+            "..OBBBO..OBBBO......",
+            "..OOOOO..OOOOO......",
+            "...................."
           ]
         ],
-        ninja: [ // Spec-Ops with glowing Night-Vision Goggles
+        ninja: [ // 18x18 Spec-Ops Operator (matte black suit, glowing quad-NVG goggles, suppressed SMG)
           [
-            "...OBBBBO...",
-            "..OOBBBBOO..",
-            "..OBLBBBLO..",
-            "..OBBBBBBO..",
-            "...OBBBBO...",
-            "..OOTTTTOGG.",
-            "..O.OBBBOGGM",
-            "....OBBO....",
-            "...O...O....",
-            "............"
+            "......OOOOOO......",
+            ".....OCCCCCCCO....",
+            "....OBBBBBBBBBO...",
+            "....OBBVBVBVBBO...",
+            "....OBBBBBBBBBO...",
+            "....OOBBCCCBBBO...",
+            "...OBBOOBBBBBO....",
+            "..OBBBOTTTTBBBO...",
+            "..OBBOOBBBBBGGO...",
+            "..OBBBOBBGGGGGGMM.",
+            "...OO.OBBGGCCGGM..",
+            "....OBBBBO.O.O....",
+            "....OBBO.OBBO.....",
+            "...OCCCO.OCCCO....",
+            "...OBBBO.OBBBO....",
+            "...OOOOO.OOOOO....",
+            "..................",
+            ".................."
           ],
           [
-            "...OBBBBO...",
-            "..OOBBBBOO..",
-            "..OBLBBBLO..",
-            "..OBBBBBBO..",
-            "...OBBBBO...",
-            "..OOTTTTOMM.",
-            "...OBBBBO...",
-            "....O..O....",
-            "..O.....O...",
-            "............"
+            "......OOOOOO......",
+            ".....OCCCCCCCO....",
+            "....OBBBBBBBBBO...",
+            "....OBBVBVBVBBO...",
+            "....OBBBBBBBBBO...",
+            "....OOBBCCCBBBO...",
+            "...OBBOOBBBBBO....",
+            "..OBBBOTTTTBBBO...",
+            "..OBBOOBBBBBGGO...",
+            "..OBBBOBBGGGGGGMM.",
+            "...OO.OBBGGCCGGM..",
+            "...OBBBBO..O.O....",
+            "...OBBO...OBBO....",
+            "..OCCCO...OCCCO...",
+            "..OBBBO...OBBBO...",
+            "..OOOOO...OOOOO...",
+            "..................",
+            ".................."
           ]
         ],
-        wall: [ // Fortified Sandbag Bunker
+        wall: [ // 18x14 Realistic Stacked Sandbag Bunker with Wooden Stakes
           [
-            "OOKKKO.OOKKKO.",
-            "ONNNNNOONNNNNO",
-            "OOOOOOOOOOOOOO",
-            "ONNNNNNONNNNNO",
-            "OKNNNNOKNNNNKO",
-            "OOOOOOOOOOOOOO",
-            "ODDDDDDDDDDDDO",
-            "OTTTTTTTTTTTTO",
-            "OOOOOOOOOOOOOO",
-            "ONNNNNONNNNNNO",
-            "OKKKKKOKKKKKKO",
-            "OOOOOOOOOOOOOO"
+            ".OKOO.OOKKKO.OOKOO",
+            ".OKOOONNNNNNOOOKOO",
+            "OOKOOONNNNKKOOOKOO",
+            "ONNNNNNOOOOOONNNNO",
+            "OKNNNNKOOONNNNNKNO",
+            "OOOOOOOOOOOOOOOOOO",
+            "OTTTTTTTTTTTTTTTTO",
+            "ODDLLLLLLLLLLLLDDO",
+            "OOOOOOOOOOOOOOOOOO",
+            "ONNNNNNOOONNNNNNNO",
+            "OKNNNNKOOOKNNNNKNO",
+            "OOOOOOOOOOOOOOOOOO",
+            "ONNKKNNOONNNNKKNNO",
+            "OOOOOOOOOOOOOOOOOO"
           ],
           [
-            "OOKKKO.OOKKKO.",
-            "ONNNNNOONNNNNO",
-            "OOOOOOOOOOOOOO",
-            "ONNNNNNONNNNNO",
-            "OKNNNNOKNNNNKO",
-            "OOOOOOOOOOOOOO",
-            "ODDDDDDDDDDDDO",
-            "OTTTTTTTTTTTTO",
-            "OOOOOOOOOOOOOO",
-            "ONNNNNONNNNNNO",
-            "OKKKKKOKKKKKKO",
-            "OOOOOOOOOOOOOO"
+            ".OKOO.OOKKKO.OOKOO",
+            ".OKOOONNNNNNOOOKOO",
+            "OOKOOONNNNKKOOOKOO",
+            "ONNNNNNOOOOOONNNNO",
+            "OKNNNNKOOONNNNNKNO",
+            "OOOOOOOOOOOOOOOOOO",
+            "OTTTTTTTTTTTTTTTTO",
+            "ODDLLLLLLLLLLLLDDO",
+            "OOOOOOOOOOOOOOOOOO",
+            "ONNNNNNOOONNNNNNNO",
+            "OKNNNNKOOOKNNNNKNO",
+            "OOOOOOOOOOOOOOOOOO",
+            "ONNKKNNOONNNNKKNNO",
+            "OOOOOOOOOOOOOOOOOO"
           ]
         ],
-        dragon: [ // Attack Helicopter / Apache Gunship (spinning rotor frames!)
+        dragon: [ // 28x14 Detailed AH-64 Apache Attack Gunship (spinning rotor + Hellfires + tandem canopy)
           [
-            ".MMMMMMMMMMMMMMMMMM.",
-            "..........OO........",
-            ".OO......OLLO.......",
-            ".OTOO...OOTTTTOOO...",
-            ".OTOOOOOTTTTTLLWWO..",
-            "..OOTTTTTTTTTTTTWW..",
-            "....ODDDDDDDDDDDDO..",
-            ".....OO.OYYYYOO.O...",
-            ".......OOGGGGGGO....",
-            "......O..O...O..O..."
+            "..WWWWWWWWWWWWWWWWWWWWWWWW..",
+            "..............OO............",
+            "..OO.........OMMO...........",
+            ".OTLO......OOTTTTOOO........",
+            ".OTTOO....OOTTTLLVVWO.......",
+            ".OTTOOOOOOTTTTTLLVVVWO......",
+            "..OOTTTTTTTTTTTTTTTTVW......",
+            "....OODDDDDTTTTTTTTDDDO.....",
+            ".....OOOGGGGOOFFFFOO.O......",
+            ".......OOMMGOOGGGGGGMM......",
+            ".......O.O..O.O..O..O.......",
+            "........O....O....O.........",
+            "............................",
+            "............................"
           ],
           [
-            ".....MMMMMMMMMM.....",
-            "..........OO........",
-            ".OO......OLLO.......",
-            ".OTOO...OOTTTTOOO...",
-            ".OTOOOOOTTTTTLLWWO..",
-            "..OOTTTTTTTTTTTTWW..",
-            "....ODDDDDDDDDDDDO..",
-            ".....OO.OFFFFOO.O...",
-            ".......OOGGGGGGO....",
-            "......O..O...O..O..."
+            "........MMMMMMMMMMMM........",
+            "..............OO............",
+            "..OO.........OMMO...........",
+            ".OTLO......OOTTTTOOO........",
+            ".OTTOO....OOTTTLLVVWO.......",
+            ".OTTOOOOOOTTTTTLLVVVWO......",
+            "..OOTTTTTTTTTTTTTTTTVW......",
+            "....OODDDDDTTTTTTTTDDDO.....",
+            ".....OOOGGGGOOYYYYOO.O......",
+            ".......OOMMGOOGGGGGGMM......",
+            ".......O.O..O.O..O..O.......",
+            "........O....O....O.........",
+            "............................",
+            "............................"
           ]
         ],
         ghost: [
@@ -927,25 +1044,29 @@
       const SPRITE_CACHE = {};
       function getPaletteMap(team, hit) {
         if (hit) {
-          return { O: '#ffffff', T: '#ffffff', L: '#ffffff', D: '#e2e8f0', S: '#ffffff', M: '#ffffff', G: '#ffffff', Y: '#ffffff', F: '#ffffff', W: '#ffffff', B: '#ffffff', N: '#ffffff', K: '#ffffff', C: '#ffffff', E: '#cbd5e1' };
+          return { O: '#ffffff', T: '#ffffff', L: '#ffffff', D: '#e2e8f0', H: '#ffffff', U: '#e2e8f0', S: '#ffffff', s: '#f1f5f9', M: '#ffffff', G: '#ffffff', Y: '#ffffff', F: '#ffffff', W: '#ffffff', B: '#f8fafc', N: '#ffffff', K: '#e2e8f0', C: '#ffffff', E: '#cbd5e1', V: '#ffffff' };
         }
         const isBlue = team === 'blue';
         return {
-          O: '#181425',
-          T: isBlue ? '#2d7ff9' : '#e43b44',
-          L: isBlue ? '#73eff7' : '#ff85b3',
-          D: isBlue ? '#1c449f' : '#9e2835',
-          S: '#ffcd94',
-          M: '#e2e8f0',
-          G: '#64748b',
-          Y: '#fee761',
-          F: '#fe8f32',
-          W: '#ffffff',
-          B: '#262b44',
-          N: '#a25f36',
-          K: '#5a3420',
-          C: '#94b0c2',
-          E: '#0f0f1b'
+          O: '#11131a',                          // Crisp dark ink outline
+          T: isBlue ? '#2563eb' : '#dc2626',     // Faction armor midtone
+          L: isBlue ? '#60a5fa' : '#fb7185',     // Faction armor highlight
+          D: isBlue ? '#1e3a8a' : '#7f1d1d',     // Faction armor shadow
+          H: isBlue ? '#475569' : '#5c4b43',     // Tactical uniform midtone
+          U: isBlue ? '#2c3746' : '#3a2f2a',     // Tactical uniform shadow
+          S: '#f2c598',                          // Skin highlight
+          s: '#c99164',                          // Skin shadow
+          B: '#1c222b',                          // Matte black boots/gloves/balaclava/tires
+          C: '#334155',                          // Charcoal trim
+          G: '#64748b',                          // Gunmetal steel
+          M: '#cbd5e1',                          // Bright metal highlight
+          W: '#f8fafc',                          // Specular white
+          N: '#b89b6e',                          // Desert tan vest/pack/sandbag
+          K: '#6f5638',                          // Khaki/wood shadow
+          Y: '#fbbf24',                          // Brass / muzzle amber
+          F: '#f97316',                          // Fiery orange
+          V: isBlue ? '#38bdf8' : '#fb7185',     // Glowing NVG / canopy visor
+          E: '#0f172a'                           // Dark eyes / deep shadow
         };
       }
 
@@ -2393,8 +2514,8 @@
           const frame = u.kind === 'wall' ? 0
             : (phase === 'battle' ? Math.floor(u.movePhase * 0.45 + simTime * (u.kind === 'dragon' ? 5 : 2.5)) : Math.floor(simTime * (u.kind === 'dragon' ? 4 : 1.6) + u.bobSeed)) % 2;
 
-          // Choose crisp integer scale per unit class
-          const pxScale = u.kind === 'dragon' ? 3 : u.kind === 'cavalry' ? 2.5 : u.kind === 'wall' ? 2 : 2.5;
+          // Crisp integer/half scale tuned for high-detail tactical pixel matrices
+          const pxScale = u.kind === 'dragon' ? 2.15 : u.kind === 'cavalry' ? 1.7 : u.kind === 'wall' ? 1.5 : 1.55;
           const spr = getPixelSprite(u.kind, u.team, frame, hit);
           const drawW = Math.round(spr.width * pxScale);
           const drawH = Math.round(spr.height * pxScale);
