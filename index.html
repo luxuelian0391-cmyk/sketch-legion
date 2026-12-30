@@ -329,6 +329,7 @@
   <!-- Battle Result Modal -->
   <div id="resultModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="pop-in modal-card relative w-full max-w-[342px] rounded-2xl p-5 text-center space-y-3">
+      <button id="resultCloseBtn" class="btn-3d btn-steel absolute top-3 right-3 w-7 h-7 rounded-lg text-sm font-black flex items-center justify-center" title="关闭并返回战场">×</button>
       <div id="resultEmoji" class="text-4xl leading-none">🏆</div>
       <div id="resultStars" class="hidden text-2xl tracking-widest leading-none text-amber-300">★★★</div>
       <h3 id="resultTitle" class="text-xl font-black text-amber-300 tracking-wide">防线突破！</h3>
@@ -348,9 +349,10 @@
         </div>
       </div>
       <button id="resultAdBtn" class="btn-3d btn-emerald w-full py-2.5 rounded-xl font-black text-sm">看广告双倍领金币</button>
-      <div class="grid grid-cols-2 gap-2">
-        <button id="resultReplayBtn" class="btn-3d btn-steel py-2.5 rounded-xl font-bold text-xs">重新部署</button>
-        <button id="resultNextBtn" class="btn-3d btn-gold py-2.5 rounded-xl font-black text-xs">下一战区 →</button>
+      <div class="flex items-center gap-2">
+        <button id="resultHomeBtn" class="btn-3d btn-steel flex-1 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap">← 返回</button>
+        <button id="resultReplayBtn" class="btn-3d btn-steel flex-1 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap">重新部署</button>
+        <button id="resultNextBtn" class="btn-3d btn-gold flex-1 py-2.5 rounded-xl font-black text-xs whitespace-nowrap">下一战区 →</button>
       </div>
       <button id="resultChallengeBtn" class="btn-3d btn-blue w-full py-2 rounded-xl font-black text-xs">📤 分享此阵挑战好友（+100金币）</button>
     </div>
@@ -2236,6 +2238,12 @@
       const btn = document.getElementById('resultAdBtn'); if (btn.disabled) return;
       const rwd = Number(btn.dataset.reward || 0);
       triggerRewardedAd('结算双倍领金币', () => { coins += rwd; persist(); updateHud(); btn.disabled = true; btn.textContent = '已双倍领取！'; showToast(`再入账 +¥${rwd}！`); });
+    });
+    document.getElementById('resultCloseBtn').addEventListener('click', () => resultModal.classList.add('hidden'));
+    resultModal.addEventListener('click', (e) => { if (e.target === resultModal) resultModal.classList.add('hidden'); });
+    document.getElementById('resultHomeBtn').addEventListener('click', () => {
+      resultModal.classList.add('hidden');
+      startModal.classList.remove('hidden');
     });
     document.getElementById('resultReplayBtn').addEventListener('click', () => {
       resultModal.classList.add('hidden'); phase = 'prep'; camMode = 'drone'; battleElapsed = 0; waveSpawned = false;
