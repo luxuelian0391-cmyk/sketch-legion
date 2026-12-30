@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>笔尖战区 3D · 八大战区 · 全民指挥官 5.8</title>
+  <title>笔尖战区 3D · 八大战区 · 全民指挥官 5.9</title>
   <script src="./tailwindcss.min.js"></script>
   <script src="./three.min.js"></script>
   <style>
@@ -703,6 +703,585 @@ body[data-paused=yes] #pausedFlag{display:block}
 @media(max-width:365px){#homePanel .eyebrow{font-size:10px;letter-spacing:1px}#choose58 svg,#puzzleHome svg{display:none}#standings58 div{font-size:12px;padding:8px 5px}}
 #resultAlive{font-size:14px;white-space:nowrap} #resultModal .hud-well{min-width:0}@media (max-width:360px){#resultAlive{font-size:12px}}
 
+
+    /* 5.9 · tactical HUD */
+#returnHome::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M3%2011%2012%203l9%208M5%209.3V21h5v-7h4v7h5V9.3%22/%3E%3C/svg%3E") center / contain no-repeat}
+#musicBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M10%2017V6l10-2v12M10%2017a3%203%200%201%201-6%200%203%203%200%200%201%206%200Zm10-1a3%203%200%201%201-6%200%203%203%200%200%201%206%200ZM10%2010l10-2%22/%3E%3C/svg%3E") center / contain no-repeat}
+#muteBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M3%209h4l6-5v16l-6-5H3ZM16%209q3%203%200%206m3-9q6%206%200%2012%22/%3E%3C/svg%3E") center / contain no-repeat}
+#filmEnter::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M3%206h12v12H3Zm12%204%206-3v10l-6-3%22/%3E%3C/svg%3E") center / contain no-repeat}
+#focusBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M19%2012a7%207%200%201%201-14%200%207%207%200%201%201%2014%200ZM12%202v6m0%208v6M2%2012h6m8%200h6M11%2012h2%22/%3E%3C/svg%3E") center / contain no-repeat}
+#retreatBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22m12%206-6%206%206%206m7-12-6%206%206%206%22/%3E%3C/svg%3E") center / contain no-repeat}
+#quickBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M3%203h7v7H3Zm11%200h7v7h-7ZM3%2014h7v7H3Zm14.5%200v7M14%2017.5h7%22/%3E%3C/svg%3E") center / contain no-repeat}
+#undoBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M9%205%203%2011l6%206M3%2011h10q7%200%207%208%22/%3E%3C/svg%3E") center / contain no-repeat}
+#clearBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M4%206h16M9%206V3h6v3M6%206l1%2015h10l1-15m-8%204v7m4-7v7%22/%3E%3C/svg%3E") center / contain no-repeat}
+#armoryBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M4%2018l8-7%208%207M4%2011l8-7%208%207%22/%3E%3C/svg%3E") center / contain no-repeat}
+#pauseBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M8%205v14M16%205v14%22/%3E%3C/svg%3E") center / contain no-repeat}
+#camModeBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M3%207h5l2-3h4l2%203h5v13H3Zm13%206a4%204%200%201%201-8%200%204%204%200%201%201%208%200Z%22/%3E%3C/svg%3E") center / contain no-repeat}
+#supportBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M3%207l9-4%209%204v10l-9%204-9-4Zm0%200%209%204%209-4m-9%204v10M7%205l9%204%22/%3E%3C/svg%3E") center / contain no-repeat}
+#inspectUnit::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M12%202%203%207v10l9%205%209-5V7ZM3%207l9%205%209-5m-9%205v10%22/%3E%3C/svg%3E") center / contain no-repeat}
+#guideBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M2%205q5-2%2010%201%205-3%2010-1v14q-5-2-10%201-5-3-10-1ZM12%206v14%22/%3E%3C/svg%3E") center / contain no-repeat}
+#hqBtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M12%202%203%205v6q0%207%209%2011%209-4%209-11V5ZM8%2013l4-5%204%205%22/%3E%3C/svg%3E") center / contain no-repeat}
+body[data-paused=yes] #pauseBtn::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20stroke=%22black%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20fill=%22none%22%3E%3Cpath%20d=%22M6%203v18l15-9Z%22/%3E%3C/svg%3E") center / contain no-repeat}
+
+
+#command,footer.ops,#liveInfo,#camControls,#sandboxPresets{--edge:#9ec7de40;--sky:#70d8fa;--sun:#ffc05c;--muted59:#a8c2d7;--surface59:linear-gradient(168deg,#142b3aed,#09131df7 84%);--mono59:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#eff8ff}
+#command .panel,footer.ops .panel,#camControls{border:1px solid var(--edge);border-radius:10px;background:var(--surface59);box-shadow:0 7px 24px #01091645,inset 0 1px #bbdcff0e}
+#command .commandLine{border-left:3px solid var(--sun);gap:3%;padding:8px 11px}
+#command .identity{gap:8px}
+#command .identity b{line-height:1.4;font-weight:820;letter-spacing:.5px}
+#command .identity small{color:#57748b}
+#command .balance{font-size:13px;font-weight:720}
+#command #blueCount::before,#command #redCount::after{content:"";display:inline-block;width:6px;height:6px;vertical-align:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+#command #blueCount::before{margin-right:7px}
+#command #redCount::after{margin-left:7px}
+#command #redCount{color:#ff8e8a}
+#command #timerDisplay{font:800 15px/1.2 var(--mono59);letter-spacing:1px;color:#f5faff}
+#command .power{height:5px;gap:2px;background:#06111d;border-radius:1px;overflow:hidden;transform:skew(-17deg)}
+#blueBar{background:linear-gradient(95deg,#167ab8,#6adfff)}
+#redBar{background:linear-gradient(85deg,#ff9388,#ca4454)}
+#command .power::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#06111d66 calc(10% - 1px) 10%)}
+#command nav button,#actions>button,#fieldPick button,#fieldPad button{border-radius:7px;font-weight:750;letter-spacing:.015em}
+#command nav button[aria-pressed=true],#command nav button[aria-expanded=true],#actions #supportBtn[aria-expanded=true]{color:#9be9ff;background:#1a455b;border-color:#62cde99e;box-shadow:inset 0 -2px #5ecbf1}
+#command nav #menuBtn{padding:0;min-width:34px}
+#command nav #filmEnter{background:#44331c;border-color:#ffc15b76;color:#ffdb91}
+#missionLine{align-items:center}
+#levelPills{gap:4px}
+#command #levelPills button,#sideChoice button,#hintPill,#fieldReport span,#sandboxPresets button,#pausedFlag{background:#091723ec;border:1px solid var(--edge);border-radius:6px;box-shadow:0 2px 7px #0002}
+#command #levelPills button{font:700 13px/1 var(--mono59);padding:0;justify-content:center}
+#command #levelPills button[aria-pressed=true]{background:#ffc05c;color:#211607;border-color:#ffdc94}
+#command #levelPills button small{font:800 8px/1 sans-serif;letter-spacing:-.4px}
+#command #levelPills button:not([aria-pressed=true]):hover,#actions button:not(.gold):not(:disabled):hover{background-color:#22485f;border-color:#94d8ff99}
+#hintPill,#fieldReport span{font-weight:600;color:#d7e6f1;letter-spacing:.15px;line-height:1.38;padding:6px 10px}
+#command #hintPill,#liveInfo #waveInfo,#liveInfo #suppressInfo{border-left:2px solid #72ccf9}
+#liveInfo #suppressInfo{border-left-color:var(--sun);color:#ffcf80}
+#command #menuPanel,footer.ops #supportPanel{background:#0a1722fb;box-shadow:0 8px 28px #01061773;border-color:#7199b469;min-width:200px;padding:9px}
+#command #menuPanel button,footer.ops #supportPanel button{min-height:38px;font-size:13px;font-weight:730}
+#command #menuPanel #returnHome{color:var(--sun)}
+#command #menuPanel [aria-pressed=true]{color:#9be6ff;background:#16394b}
+#command #menuPanel>div button{padding:0 6px}
+#command #menuPanel a{font-size:12px;color:#b5cde2}
+#actions #supportPanel{min-width:180px;max-width:95vw;max-height:55dvh;overflow:auto}
+#actions #supportPanel small{font-size:12px}
+#liveInfo{top:calc(max(var(--outer),env(safe-area-inset-top)) + 64px);gap:8px}
+#liveInfo #mapSwitch{background:#091722eb;padding:4px;gap:4px;border-radius:8px;border-color:#aacbe05e;box-shadow:0 2px 8px #08131c44}
+#liveInfo #liveMap{width:clamp(95px,12vw,148px);border-radius:4px}
+#liveInfo #radarLabel{color:#b9d8ed;font-size:11px;letter-spacing:.5px}
+#fieldReport{max-width:calc(100vw - 180px)}
+#fieldReport span{max-width:100%}
+#pausedFlag{border-top:2px solid #ffc05c;border-radius:9px}
+#camControls{gap:3px;padding:3px;background:#0b1923d9}
+#camControls button{width:34px;height:32px;background:#2338499e;color:#dce9f2;border-radius:6px;border-color:#a5c4dc22}
+#camControls #zoomInBtn,#camControls #zoomLabel{color:#ffd688}
+#camControls #zoomLabel{padding:3px 0;font:750 11px/1 var(--mono59);background:none;border:0}
+#camControls #camResetBtn{color:#77d8f2}
+#camControls button svg{pointer-events:none;width:17px;height:17px}
+#camControls button:active{background:#225672}
+footer.ops .deck{padding:8px 10px}
+#unitIntel{margin-bottom:6px;min-height:23px;gap:4px}
+#unitIntel b{color:var(--sky);font-weight:850}
+#unitIntel #unitTip{color:#c9dbe8}
+#unitIntel button{font-weight:720;gap:4px}
+#unitIntel #guideBtn{color:#ffcf87}
+#unitDock{gap:5px}
+#unitDock button{border:1px solid #91b4ce40;border-radius:7px;padding:3px 0 4px;gap:3px;box-shadow:inset 0 1px #fff1;background:radial-gradient(ellipse at 50% 9%,#3c566b,#203342 72%)}
+#unitDock button:hover{border-color:#85c6e1}
+#unitDock button.unit-slot-active{transform:none;color:white;background:radial-gradient(ellipse at 50% 8%,#467d96,#154b62 82%);border-color:#86e5ff;box-shadow:inset 0 -3px #70d8fa,inset 0 0 0 1px #70d8fa2e}
+#unitDock button.unit-slot-active::after{position:absolute;right:4px;top:4px;content:"";width:9px;height:5px;transform:rotate(-45deg);border:solid #b4edff;border-width:0 0 2px 2px}
+#unitDock button:last-child{background:#2c2631;border-color:#bd839252;color:#ffc3bc}
+#unitDock button.unit-slot-erase-active{transform:none;background:#5a2935;border-color:#ff9898;box-shadow:inset 0 -3px #fa8c8c}
+#unitDock button .badge{font:800 10px/1.2 var(--mono59);padding:1px 3px;border-radius:3px;color:#ffce7b;background:#101720bf;top:3px;left:3px;z-index:2}
+#unitDock .model{width:100%;height:40px}
+#unitDock .model img{filter:brightness(1.34) contrast(1.07) drop-shadow(0 2px 2px #0914216b);max-height:100%;width:100%;height:100%}
+#unitDock .unitMeta{font-size:12px;gap:4px;line-height:1.25;font-weight:750}
+#unitDock .unitMeta small{font:800 11px/1.25 var(--mono59);letter-spacing:0;color:#a3edff;padding:1px 4px;border-radius:4px;background:#071520a6}
+#unitDock .unitMeta small.costly{color:#ffb0a7;background:#3c1725bc}
+#unitDock .model svg{max-height:100%}
+#actions{gap:6px;margin-top:7px}
+#actions>button{font-size:14px;gap:6px;min-height:39px;padding:0 6px}
+#actions #battleBtn,#fieldPick #tacticGo{background:linear-gradient(112deg,#ffdc8f,#ffc05c 68%,#ffb446);border:1px solid #ffdd90;color:#271c0a;box-shadow:inset 0 1px #fff4;font-size:15px;font-weight:880}
+#actions #quickBtn{background:#153c50;color:#a0e7ff;border-color:#64dcff70}
+#actions #supportBtn{color:#c7def0}
+#fieldPad{gap:8px;margin-bottom:7px}
+#fieldPad button,#fieldPick button{font-size:14px;min-height:38px;gap:6px}
+#fieldPad #focusBtn{color:#ffc5b7;background:#492b32;border-color:#ee907885}
+#fieldPad #retreatBtn{color:#a1e9ff;background:#143b51;border-color:#73d5f880}
+#fieldTip{color:var(--muted59)}
+#fieldPad button:disabled{color:#a8bdce;background:#182630;border-color:#95b9d051}
+#fieldPad button:disabled::before{display:none}
+#actions #speedBtn{font-family:var(--mono59);font-weight:800}
+body[data-paused=yes] #actions #pauseBtn{background:#234751;color:#a2f5dc;border-color:#78cfbf93}
+
+
+@media(min-width:681px) and (max-width:860px){
+  #unitDock .unitMeta{font-size:11px;gap:2px}
+  #unitDock .unitMeta small{font-size:10px;padding:1px 2px}
+  #unitDock .model{height:34px}
+  #actions>button{font-size:13px;padding:0 3px;gap:4px}
+}
+@media(max-width:680px){
+  #command .commandLine{gap:4px;padding:5px 6px}
+  #command .identity{gap:4px;min-width:0}
+  #command .identity b{font-size:13px;max-width:36vw}
+  #command .identity small{font-size:11px}
+  #command .balance{font-size:11px;line-height:1.1}
+  #command .balance .power{left:44px;right:44px;top:4px}
+  #command #timerDisplay{background:#102130;font-size:12px}
+  #command #blueCount::before,#command #redCount::after{width:4px;height:4px;vertical-align:2px}
+  #command #blueCount::before{margin-right:4px}#command #redCount::after{margin-left:4px}
+  #command nav{gap:4px}#command nav button{font-size:12px;min-height:32px;padding:0 7px}
+  #command nav #menuBtn{min-width:32px}
+  #command #levelPills button{font-size:12px;height:29px}
+  #hintPill,#fieldReport span{font-size:11px;padding:4px 7px;letter-spacing:0}
+  #fieldReport{max-width:calc(100vw - 133px)}
+  #liveInfo{top:calc(max(var(--outer),env(safe-area-inset-top)) + 70px);gap:6px}
+  #liveInfo #liveMap{width:90px}
+  #liveInfo #radarLabel{font-size:10px}
+  #sandboxPresets{left:88px;top:calc(max(var(--outer),env(safe-area-inset-top)) + 67px)}
+  #camControls{right:3px;padding:2px;gap:2px}
+  #camControls button{width:29px;height:30px}
+  #camControls button svg{width:16px;height:16px}
+  #camControls #zoomLabel{font-size:10px}
+  footer.ops .deck{padding:5px}
+  #unitIntel{font-size:11px;gap:2px;min-height:21px;margin-bottom:4px}
+  #unitIntel button{font-size:11px;padding:0 3px;min-height:21px}
+  #unitIntel button::before,#actions>button::before{display:none}
+  #unitIntel #unitTip{font-size:10.5px;line-height:1.2}
+  #unitDock{gap:4px}
+  #unitDock button{padding:1px 0 4px;gap:1px}
+  #unitDock .model{height:clamp(26px,3.85dvh,34px)}
+  #unitDock .unitMeta{font-size:11px;gap:3px}
+  #unitDock .unitMeta small{font-size:10px;padding:0 3px}
+  #unitDock button .badge{top:2px;left:2px;padding:0 2px;font-size:9px}
+  #unitDock button.unit-slot-active::after{width:7px;height:4px;right:3px;top:3px}
+  #actions{gap:4px;margin-top:5px}
+  #actions>button,#actions #orderBtn{font-size:12px;padding:0 3px;letter-spacing:0;min-height:37px}
+  #actions #battleBtn{font-size:13px;letter-spacing:0;flex:2.25}
+  #fieldPad{margin-bottom:5px;gap:4px}#fieldPad button,#fieldPick button{font-size:13px;min-height:34px;gap:4px}
+}
+@media(max-width:370px){
+  #command .identity b{font-size:12px;max-width:34vw}
+  #command .identity small{font-size:10px}
+  #command nav button{font-size:11px;padding:0 4px}
+  #actions>button,#actions #orderBtn{font-size:11px;padding:0 2px}
+  #actions #battleBtn{font-size:12px}
+  #unitIntel button,#unitIntel #unitTip{font-size:10px}
+  #unitDock .unitMeta{font-size:10px;gap:2px}
+  #unitDock .unitMeta small{padding:0 2px}
+  #fieldPad button{font-size:12px}
+}
+@media(max-height:715px) and (orientation:portrait){
+  #unitDock .model{height:24px}
+  #unitDock button{padding:1px 0 3px;gap:0}
+  #unitIntel button,#unitIntel{min-height:18px}
+  #unitDock .unitMeta,#actions>button{font-size:11px}
+  #actions>button{min-height:33px}
+  #command #levelPills button{height:27px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #command .commandLine{padding:4px 7px;gap:2%}
+  #command .identity{min-width:0}#command .identity b{font-size:12px;max-width:22vw}
+  #command .identity small{font-size:10px}
+  #command .balance{font-size:11px}#command #timerDisplay{font-size:11px}
+  #command nav button{min-height:29px;padding:0 7px;font-size:12px}
+  #command nav #menuBtn{min-width:29px}
+  #command #levelPills button{width:30px;height:26px;min-height:26px;font-size:11px}
+  #hintPill,#fieldReport span{font-size:10.5px;padding:4px 6px;letter-spacing:0}
+  #liveInfo,#sandboxPresets{top:calc(max(var(--outer),env(safe-area-inset-top)) + 46px)}
+  #liveInfo #liveMap{width:90px}#liveInfo #radarLabel{font-size:10px}
+  #camControls{padding:2px;gap:2px}#camControls button{width:26px;height:24px}
+  footer.ops .deck{padding:3px 6px}
+  #unitDock{gap:3px}
+  #unitDock .model{height:clamp(20px,5.8dvh,27px)}
+  #unitDock button{padding:0 0 3px;gap:0}
+  #unitDock .unitMeta{font-size:10px;gap:2px}
+  #unitDock .unitMeta small{font-size:10px;padding:0 2px}
+  #unitIntel{font-size:11px;min-height:16px;margin-bottom:2px}
+  #unitIntel button{min-height:16px;font-size:11px}
+  #unitIntel button::before{display:none}
+  #actions{margin-top:4px;gap:4px}
+  #actions>button,#fieldPad button,#fieldPick button{min-height:29px;font-size:12px;gap:4px;padding:0 4px}
+  #fieldPad{margin-bottom:4px}
+  #actions #battleBtn{font-size:13px}
+}
+@media(max-width:580px) and (orientation:landscape){
+  #unitDock .unitMeta{font-size:9px;gap:1px}
+  #unitDock .unitMeta small{font-size:9px;padding:0 1px}
+}
+
+/* After-action report, with pinned choices above short landscape safe areas. */
+#resultModal,#armoryModal,#challengeModal{
+  --line59:#9ec7de40;--steel59:#182f42;--gold59:#ffc05c;--accent59:#ffc05c;
+  background:rgba(3,10,19,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-variant-numeric:tabular-nums;line-height:1.5
+}
+#resultModal{padding:6px;--gap59:12px;--in59:22px}
+#resultModal[data-outcome=loss]{--accent59:#ff908b}
+#resultModal[data-outcome=loss] .rpWon59,#resultModal[data-outcome=win] .rpLost59{display:none}
+#resultModal>.modal-card,#armoryModal>.modal-card,#challengeModal>.modal-card,#extras58 #r58Dialog{
+  color:#e8f2f9;background:linear-gradient(132deg,#142a3b,#0d1d2b 64%,#09131d);
+  border-radius:14px;border:1px solid #9ec7de50;box-shadow:0 18px 80px #020a12ab,inset 0 1px #ffffff0e;
+  scrollbar-width:thin;scrollbar-color:#547188 #0e1e2d
+}
+#resultModal>.rpSheet59{
+  width:min(728px,96vw);max-width:none;max-height:95vh;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow:hidden;display:flex;flex-direction:column;text-align:left;position:relative;padding:0
+}
+#resultModal .rpSheet59>*{margin:0}
+.rpHero59,.rpBottom59,.rpMeta59,.rpInline59,#resultModal .rpBottom59 button:not(.hidden),#resultModal #resultCloseBtn{display:flex;align-items:center;gap:9px}
+.rpHero59{
+  --rgb59:250,176,58;position:relative;isolation:isolate;flex:none;gap:16px;padding:16px var(--in59);min-height:88px;
+  background:radial-gradient(ellipse 88% 225% at 5% 7%,rgba(var(--rgb59),.16),transparent 73%),#132331;
+  border-bottom:1px solid rgba(var(--rgb59),.2)
+}
+#resultModal[data-outcome=loss] .rpHero59{--rgb59:255,105,100}
+.rpHero59:after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:repeating-linear-gradient(114deg,transparent 0 7px,rgba(var(--rgb59),.078) 7px 9px);
+  mask-image:linear-gradient(90deg,transparent 40%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000)
+}
+#resultModal #resultEmoji{color:var(--accent59);display:block;flex:none;width:84px;filter:drop-shadow(0 4px 6px #0005)}
+#resultModal #resultEmoji svg{display:block;width:100%}
+.rpHeading59{flex:1;min-width:0}
+.rpMeta59{color:#d4e2ec;font-size:13px;font-weight:650;letter-spacing:.07em;flex-wrap:wrap;gap:3px 12px}
+#resultModal #resultStars{color:#ffcb6c;font-size:17px;letter-spacing:2px;line-height:1}
+#resultModal #resultTitle{font-weight:900;font-size:clamp(22px,3.1vw,28px);letter-spacing:.04em;line-height:1.24;margin-top:4px;color:var(--accent59);overflow-wrap:anywhere}
+#resultModal #resultCloseBtn,#challengeModal #closeChallengeBtn,#armoryModal #closeArmoryBtn{
+  width:36px;height:36px;justify-content:center;font-size:20px;flex:none;color:#eff7ff;box-shadow:none;
+  cursor:pointer;background:#0b18259c;border-radius:8px;border:1px solid var(--line59)
+}
+#rpBody59{
+  flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr .97fr;gap:20px;padding:18px var(--in59);
+  overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#547188 #0e1e2d
+}
+.rpColumn59{display:flex;flex-direction:column;gap:var(--gap59);min-width:0;justify-content:center}
+#resultModal #resultSub,#resultModal #fieldSummary,#resultModal #resultProgress{
+  color:#c2d6e6;font-size:13px;font-weight:550;line-height:1.55;overflow-wrap:anywhere
+}
+#resultModal #resultProgress{color:#fed594}#resultModal #fieldSummary{color:#a1e3d6}
+#resultModal #resultProgress:empty{display:none}
+.rpMetrics59{display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:0;text-align:center;border-block:1px solid var(--line59);padding:12px 0;margin:0}
+.rpMetrics59 div{min-width:0}.rpMetrics59 div+div{border-left:1px solid var(--line59)}
+.rpMetrics59 dt{font-size:12px;color:#a9c1d5;font-weight:600}
+.rpMetrics59 dd{line-height:1.35;font-size:15px;font-weight:850;margin:3px 0 0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#resultModal #resultCoins{color:#ffce73}#resultModal #resultAlive{color:#81dfff;font-size:14px}
+#resultModal[data-outcome=loss] #resultAlive{color:#ff9c97}
+#resultModal #resultMvp{font-size:14px;color:#8aead1}
+#resultModal #pressureSummary{
+  border-collapse:separate;border-spacing:0;text-align:center;font-weight:700;background:#07132075;border:1px solid #9ec7de24;font-size:14px;border-radius:8px
+}
+#pressureSummary th:first-child{width:24%}
+#resultModal #pressureSummary th,#resultModal #pressureSummary td{padding:5px 1px}
+#resultModal #pressureSummary thead{font-size:12px;color:#c7d9e7;background:#213749}
+#resultModal #pressureSummary tbody th{font-size:13px}
+#resultModal #pressureSummary tbody td{font:600 14px/1.45 ui-monospace,monospace}
+#pressureSummary td:after{
+  content:"";width:58%;height:2px;display:block;margin:1px auto 0;
+  background:linear-gradient(to right,currentColor var(--extent59,0%),#95b5c61e var(--extent59,0%));opacity:.8;border-radius:2px
+}
+#resultModal #award58{padding:7px 10px 7px 12px;border-radius:8px;font-size:13px;line-height:1.5;gap:5px}
+#resultModal #award58 button{font-size:12px;padding:3px 8px;min-height:31px;border-radius:6px}
+.rpBottom59{padding:14px var(--in59);background:#0a1724;border-top:1px solid var(--line59);flex:none}
+#resultModal .rpBottom59 button,#resultModal #resultActions button,#resultModal #resultChallengeBtn,#resultModal #r58Open{
+  cursor:pointer;justify-content:center;background:var(--steel59);border:1px solid var(--line59);border-radius:8px;
+  color:#e0effa;font-weight:750;padding:7px 4px;line-height:1.4;font-size:14px;min-height:39px
+}
+#resultModal .rpBottom59 button{flex:1.4;height:45px;white-space:nowrap;font-size:15px}
+#resultModal .rpBottom59 #resultHomeBtn{flex:1}
+#resultModal .rpBottom59 #resultNextBtn,#resultModal[data-next=no] .rpBottom59 #resultReplayBtn,#extras58 #r58Save,#challengeModal #loadChallengeBtn,#armoryList button.btn-gold{
+  background:linear-gradient(110deg,#ffd47d,#ffb451);border:1px solid #ffda8d;color:#241907;box-shadow:none;font-weight:850
+}
+#resultModal #resultChallengeBtn{color:#9ae9d4;background:#123937;border-color:#69dfbd50}
+#resultModal #r58Open{color:#a8e9ff;border-color:#5acbfa62;background:linear-gradient(115deg,#194563,#143448);justify-content:space-between;padding:9px 11px}
+#resultModal #r58State{font-size:12px;color:#c3e4fa}
+#resultModal #resultActions button{font-size:13px;min-height:36px;padding:3px 1px}
+#resultModal #resultActions #tryElite{color:#ffd888;background:#3a3021;border-color:#e9be6950}
+#resultModal #resultAdBtn,#armoryModal #armoryAdCoinBtn{background:transparent;border:0;box-shadow:none;cursor:pointer;color:#abc0d2;font-size:13px;min-height:32px;padding:4px}
+#resultModal #resultAdBtn:disabled{cursor:default;color:#8edcc6}
+#resultModal :is(button,a),#armoryModal button,#challengeModal button{transition:filter .15s,transform .1s}
+#resultModal :is(button,a):not(:disabled):hover,#armoryModal button:not(:disabled):hover,#challengeModal button:not(:disabled):hover{filter:brightness(1.14)}
+#resultModal :is(button,a):not(:disabled):active{transform:translateY(1px)}
+#resultModal :is(button,a):focus-visible,#challengeModal button:focus-visible,#armoryModal button:focus-visible{outline:2px solid #ffc05c;outline-offset:1px}
+#extras58 #r58Title{font-weight:800;font-size:17px}
+#extras58 #r58Title:before{content:"";display:inline-block;width:3px;height:.87em;margin-right:10px;background:#ffc05c}
+#extras58 #r58Note{font-size:13px;color:#c5d8e8}
+#extras58 #r58Actions>*{font-size:14px;text-align:center;padding:10px}
+#extras58 #r58Close{min-height:34px}
+#armoryModal>.modal-card,#challengeModal>.modal-card{width:min(428px,95vw);max-width:none}
+#challengeModal h3,#armoryModal h3{display:flex;align-items:center;gap:8px;font-size:20px;color:#edf5fb;letter-spacing:.04em}
+#challengeModal h3 svg,#armoryModal h3 svg{color:#ffc05c}
+#armoryModal h3+div,#armoryModal #armoryFocus,#challengeModal .modal-card>p{font-size:12px;line-height:1.55}
+#armoryModal h3+div{color:#a8bdcc}
+#armoryList>div,#challengeModal .hud-well{background:#0a1927;border:1px solid #9ec7de29;box-shadow:none;border-radius:9px}
+#armoryList>div>div:nth-child(2)>div:last-child{font-size:12px;color:#b6cadd}
+#armoryList .btn-3d,#armoryModal #armoryCoins{font-size:13px;box-shadow:none;border-radius:7px}
+#armoryList .btn-3d{padding:8px;min-height:37px}
+#challengeModal :is(#tabSendChallenge,#tabJoinChallenge){min-height:37px;font-size:14px}
+#challengeModal .bg-amber-400{background:#ffc05c}
+#challengeModal #copyChallengeBtn{border:1px solid #78e6ce;background:#79e5cc;color:#0c2528}
+#challengeModal :is(#copyRawCodeBtn,#demoArmorBtn,#demoSniperBtn){background:#142d41;border-color:var(--line59)}
+@media(max-width:660px){
+  #resultModal{--in59:16px;--gap59:10px}
+  #resultModal>.rpSheet59{width:min(448px,95vw)}
+  #rpBody59{grid-template-columns:1fr;gap:var(--gap59);padding:14px var(--in59) 10px}
+  .rpHero59{gap:12px;padding:14px var(--in59);min-height:80px}
+  #resultModal #resultEmoji{width:62px}.rpMeta59{letter-spacing:0;font-size:12px;gap:3px 6px}
+  #resultModal #resultStars{font-size:14px;letter-spacing:1px}
+  .rpMetrics59{padding:10px 0}
+  #resultModal .rpBottom59 button{font-size:14px;height:43px;gap:5px}
+  #resultModal .rpBottom59 svg{width:17px;height:17px}
+  #resultModal #pressureSummary th,#resultModal #pressureSummary td{padding:3px 1px}
+  .rpBottom59{gap:6px;padding-block:11px}
+}
+@media(max-height:750px) and (max-width:660px),(max-height:500px) and (orientation:landscape){
+  #resultModal{--gap59:7px;--in59:13px}
+  #resultModal #resultEmoji{width:52px}
+  .rpHero59{padding-block:9px;min-height:62px;gap:10px}
+  #resultModal #resultTitle{font-size:20px}
+  .rpMetrics59{padding:6px 0}
+  #rpBody59{padding-block:9px}
+  .rpBottom59{padding-block:8px}
+  #resultModal .rpBottom59 button{height:38px;min-height:38px}
+  #resultModal #resultActions button{min-height:33px}
+  #resultModal #r58Open,#resultModal #resultChallengeBtn{padding-block:6px;min-height:33px}
+  #resultModal #pressureSummary th,#resultModal #pressureSummary td{padding:2px 1px}
+  #resultModal #award58{padding-block:4px}
+}
+@media (max-width:365px){
+  #resultModal{--in59:11px}
+  #resultModal #resultEmoji{width:45px}
+  #resultModal #resultTitle{font-size:18px}
+  .rpMeta59{font-size:11px}
+  #resultModal .rpBottom59 button{font-size:13px}
+  #resultModal .rpBottom59 svg{width:15px;height:15px}
+  #resultModal #resultMvp,#resultModal #resultAlive{font-size:12px}
+  #armoryList>div{padding-inline:6px;gap:6px}
+  #armoryList>div>div:nth-child(2)>div:last-child{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#resultModal .rpSheet59{animation:none}}
+
+
+/* 5.9  Command screen */
+#startModal{position:fixed;inset:0;display:block;z-index:50;background:#081019;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#lobby59{--rail:clamp(22px,5.2vw,108px);--span:clamp(326px,min(34vw,58dvh),530px);--accent:#ffc05c;--pale:#e6eff6;isolation:isolate;position:relative;display:grid;grid-template-rows:auto 1fr auto;height:100%;height:100dvh;min-height:500px;overflow:hidden;color:var(--pale);font-size:15px;background:#080e14;letter-spacing:.01em}
+#lobby59 *{box-sizing:border-box}
+#lobby59 button,#lobby59 a{position:relative;inset:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:0;min-height:40px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:5px;line-height:1.3;font-size:inherit;letter-spacing:.04em;text-decoration:none;transition:color .18s,background-color .18s,filter .2s,transform .18s}
+#lobby59 button:hover,#lobby59 a:hover,#lobby59 [aria-expanded=true]{color:#ffcc71}
+#lobby59 button:focus-visible,#lobby59 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#lobby59 button:active{transform:scale(.975)}
+#lobby59 .glyph59,#lobby59 .crest59{flex:none;display:block}
+#lobby59 .glyph59{width:1.38em;height:1.38em}
+.scene59,.scene59:before,.scene59 img,.scene59:after,.embers59{position:absolute;inset:0;pointer-events:none}
+.scene59{z-index:-1;background:#0c1722}
+.scene59 img{height:100%;width:100%;max-width:none;object-fit:cover;object-position:68% 46%}
+.scene59:after{content:"";background:linear-gradient(90deg,#050c14a6,rgba(6,16,25,.24) 36%,transparent 59%),linear-gradient(180deg,#050d17c4 0,transparent 19%,transparent 57%,#060c13a6 88%,#060c13 100%)}
+.scene59:before{content:"";z-index:1;opacity:.25;background:repeating-linear-gradient(0deg,transparent 0 3px,#03132524 3px 4px);mask-image:linear-gradient(to right,#000,transparent 70%)}
+.embers59{left:35%;top:66%;height:18%;transform:rotate(-9deg)}
+.embers59 i{position:absolute;width:3px;height:3px;opacity:0;background:#ffdb8e;box-shadow:0 0 6px 1px #ff832e;animation:spark59 6.5s linear infinite}
+.embers59 i:nth-child(2){left:3%;animation-delay:-2.8s}.embers59 i:nth-child(3){left:34%;animation-delay:-1.1s}
+.embers59 i:nth-child(4){left:20%;animation-delay:-4s}.embers59 i:nth-child(5){left:24%;animation-delay:-5.4s}
+.embers59 i:nth-child(6){left:53%;animation-delay:-4.6s}.embers59 i:nth-child(7){left:14%;animation-delay:-.5s}
+@keyframes spark59{0%{opacity:0;transform:translate(0,20px)}24%{opacity:.74}70%,100%{opacity:0;transform:translate(40px,-125px)}}
+.toolbar59,.nav59,.funds59,.sector59,.aux59,.brandtag59,.sub59{display:flex;align-items:center}
+.toolbar59{z-index:5;position:relative;justify-content:flex-start;gap:clamp(16px,2.3vw,43px);padding:env(safe-area-inset-top) max(calc(var(--rail) * .84),env(safe-area-inset-right)) 0 max(calc(var(--rail) * .84),env(safe-area-inset-left));min-height:calc(clamp(70px,10dvh,94px) + env(safe-area-inset-top));border-bottom:1px solid #b0d3eb20;background:linear-gradient(180deg,#070f19af,#0c192543)}
+#lobby59 #grade58{gap:11px;min-height:48px;text-align:left}
+#grade58 .crest59{width:clamp(40px,3.6vw,54px);height:auto;filter:drop-shadow(0 2px 6px #090a0d)}
+#grade58 .stat59{display:grid;gap:6px;min-width:112px}
+#grade58 #gradeText58{font-size:15px;font-weight:800;color:#fff;letter-spacing:.03em}
+#grade58 .xp59{height:3px;width:100%;background:#bfe5ff33;overflow:hidden}
+.xp59 i{display:block;height:100%;min-width:2px;background:linear-gradient(100deg,#eca641,#ffd98b)}
+.nudge59{height:11px;width:auto;color:#bdd0dc}
+.funds59{gap:9px;border-left:1px solid #98b7ca42;padding-left:clamp(18px,2vw,40px);color:#ffd591;font:bold 16px ui-monospace,Menlo,monospace}
+.funds59 svg{width:22px;height:22px}
+.nav59{gap:clamp(14px,2.4vw,40px);margin-left:auto}
+#lobby59 .nav59 button{color:#eff5fa;font-weight:700;font-size:15px;text-shadow:0 1px 5px #0009}
+#lobby59 .nav59 button:hover{color:#ffcf7a}
+#lobby59 #config59{min-width:38px}
+#lobby59 #config59 svg{width:23px;height:23px}
+#preferences59{position:absolute;z-index:10;top:calc(100% - 5px);right:max(var(--rail),env(safe-area-inset-right));background:linear-gradient(120deg,#152836f7,#0a1622fa);backdrop-filter:blur(16px);border:1px solid #a4c3da42;width:238px;padding:12px;border-radius:11px;box-shadow:0 20px 60px #0009}
+#preferences59>div{display:flex;justify-content:space-between;align-items:center;padding:4px 10px 11px;margin-bottom:6px;color:#ffc568;border-bottom:1px solid #a4c3da26}
+#preferences59 small{font:12px ui-monospace,monospace;color:#a7bace}
+#lobby59 #preferences59 :is(button,a){justify-content:flex-start;padding:0 10px;width:100%;min-height:42px;gap:12px;font-size:14px}
+#lobby59 #preferences59 :is(button,a):hover{background:#3562863d}
+#preferences59 i{margin-left:auto;width:30px;height:17px;border-radius:12px;padding:3px;background:#455a6a}
+#preferences59 i:before{content:"";display:block;background:#d7e2ea;width:11px;height:11px;border-radius:50%}
+#preferences59 [aria-checked=true] i{background:#ffbf5e}
+#preferences59 [aria-checked=true] i:before{background:#1b1e21;margin-left:13px}
+.center59{position:relative;display:flex;align-items:center;padding:0 max(var(--rail),env(safe-area-inset-right)) 0 max(var(--rail),env(safe-area-inset-left))}
+.lead59{width:var(--span);padding:14px 0;display:flex;flex-direction:column;gap:clamp(25px,6dvh,65px)}
+.brandblock59{position:relative;width:100%;filter:drop-shadow(0 4px 12px #04091070)}
+.brandtag59{gap:13px;color:#ffca76;font:900 clamp(13px,1.14vw,18px)/1 ui-monospace,Menlo,monospace;letter-spacing:.29em;transform:skew(-8deg)}
+.brandtag59 i{width:27px;height:.92em;display:block;transform:skew(-22deg);margin-left:4px;background:linear-gradient(90deg,#ffc161 0 24%,transparent 24% 36%,#ffbb51 36% 60%,transparent 60% 72%,#ffc971 72%)}
+#brand59{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:calc(var(--span) * .237);letter-spacing:.028em;line-height:1.22;white-space:nowrap;text-align:left;transform:skew(-9deg) translateX(-1%);font-weight:1000;-webkit-text-stroke:.024em;margin:.05em 0 .06em;color:#f5f6f0;-webkit-text-fill-color:transparent;background:linear-gradient(175deg,#fffffa 32%,#f3f0e7 60%,#bdc7cd 100%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 4px 0 #0c10145c)}
+.sub59{justify-content:center;gap:12px;font-size:clamp(15px,calc(var(--span)*.047),24px);color:#ffce81;line-height:1.3;letter-spacing:.48em;font-weight:800}
+.sub59 span{margin-right:-.48em}
+.sub59:before,.sub59:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#f4b454)}
+.sub59:after{transform:rotate(180deg)}
+.sector59{justify-content:space-between;color:#eaf2fa;font-size:clamp(15px,calc(var(--span)*.042),21px);font-weight:750;letter-spacing:.03em}
+#lobby59 #starTotal{font-family:ui-monospace,monospace;font-size:.9em;letter-spacing:.03em;color:#ffcc76}
+#lobby59 #progressMarks{display:flex;gap:5px;transform:skew(-18deg);margin:13px 1px 19px}
+#lobby59 #progressMarks span{border-radius:1px;background:#f1f8ff3b;height:4px}
+#lobby59 #progressMarks .cleared{background:#ffc362}
+#lobby59 #progressMarks .pending{background:#8ee1fe;box-shadow:0 0 9px #45cfff66}
+#lobby59 #startCampaignBtn{position:relative;width:100%;overflow:hidden;border-radius:5px;height:clamp(55px,8.5dvh,76px);font-size:clamp(21px,calc(var(--span)*.058),29px);font-weight:900;color:#21190f;background:linear-gradient(112deg,#ffd681 0,#ffbf55 58%,#f3a235 100%);box-shadow:inset 0 0 0 1px #ffdc98,inset 0 -3px 0 #a9651d84;clip-path:polygon(12px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 12px);letter-spacing:.17em;padding-left:.17em}
+#startCampaignBtn:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-60deg,transparent 0 6px,#74350017 6px 8px);mask-image:linear-gradient(to right,black,transparent 26%,transparent 74%,black)}
+#startCampaignBtn:after{content:"";position:absolute;right:6%;width:28px;height:20px;background:#31200e;clip-path:polygon(0 0,24% 0,52% 50%,24% 100%,0 100%,28% 50%,0 0,48% 0,72% 0,100% 50%,72% 100%,48% 100%,76% 50%,48% 0)}
+#lobby59 #startCampaignBtn:hover,#lobby59 #startCampaignBtn:focus-visible{filter:brightness(1.12);box-shadow:inset 0 0 0 2px #fff7d2}
+.aux59{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+#lobby59 .aux59 button{border:1px solid #b1cfdf50;border-radius:6px;font-weight:650;min-height:clamp(42px,6dvh,52px);background:#152537a1;letter-spacing:.045em;color:#d7e6f1}
+#lobby59 .aux59 button:hover{background:#233d50db;border-color:#81c7ed99}
+#lobby59 #warPreview{position:absolute;right:var(--rail);bottom:clamp(20px,4dvh,56px);font-size:14px;min-height:42px;border:1px solid #cee4f154;padding:0 15px;backdrop-filter:blur(10px);background:#101c28a6;border-radius:22px}
+#lobby59 #warPreview svg{color:var(--accent);height:22px;width:22px}
+#lobby59 #warPreview span{color:inherit;font-size:inherit}
+#lobby59 .modes59{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(0deg,#07101a,#0f202ecf);border-top:1px solid #97b4cd47;padding:0 max(3.1vw,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(3.1vw,env(safe-area-inset-left));backdrop-filter:blur(12px)}
+#lobby59 .modes59 button{gap:clamp(12px,1.35vw,24px);min-height:clamp(83px,13.6dvh,133px);font-weight:700;color:#eef5fb;border-radius:0}
+#lobby59 .modes59 button+button:after{content:"";position:absolute;left:0;top:28%;height:44%;border-left:1px solid #a1c1d133;transform:skew(-10deg)}
+#lobby59 .modes59 button span{display:grid;text-align:left;gap:4px}
+.modes59 b{font-size:clamp(16px,1.37vw,22px);letter-spacing:.06em}
+.modes59 small{color:#9eb4c7;font-size:clamp(12px,1vw,15px);font-weight:500}
+#lobby59 .modes59 .glyph59{height:clamp(29px,2.7vw,43px);width:auto;color:#a9d7f1;filter:drop-shadow(0 0 12px #407bbc44)}
+#lobby59 #daily58 .glyph59,#lobby59 #dailySub59{color:var(--accent)}
+#lobby59 .modes59 button:hover,#lobby59 .modes59 button:focus-visible{background:linear-gradient(0deg,#84d4fa1c,transparent);box-shadow:inset 0 -3px #ffbe5a}
+#lobby59 .modes59 button:hover .glyph59{color:var(--accent)}
+#lobby59 .modes59 button:focus-visible{outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.embers59{display:none}#lobby59 button{transition:none}}
+@media (min-aspect-ratio: 2/1){
+.scene59 img{object-position:center 26%}
+}
+@media (max-width:950px) and (orientation:landscape){
+#lobby59{--span:clamp(260px,38vw,330px);--rail:4vw}
+#lobby59 .modes59 button{gap:8px}
+.modes59 b{font-size:14px}
+#lobby59 .modes59 .glyph59{width:25px;height:25px}
+#lobby59 .nav59 button,#lobby59 .aux59 button{font-size:14px}
+}
+@media (min-aspect-ratio: 1/1) and (max-height:645px){
+#lobby59{--span:min(38vw,54dvh);--rail:5vw;min-height:348px}
+.toolbar59{min-height:calc(clamp(47px,10.5dvh,64px) + env(safe-area-inset-top))}
+#lobby59 #grade58{min-height:40px;gap:8px}
+#grade58 .crest59{width:33px}
+.lead59{gap:4dvh;padding:6px 0}
+#lobby59 .modes59 button{min-height:clamp(48px,13dvh,76px)}
+#lobby59 #startCampaignBtn{height:10dvh;font-size:clamp(17px,3.75dvh,20px)}
+#lobby59 .aux59 button{min-height:clamp(32px,7dvh,40px);font-size:13px}
+.aux59{margin-top:8px;gap:6px}
+.brandtag59{font-size:11px}.sub59{font-size:14px}.sector59{font-size:14px}
+#lobby59 #progressMarks{margin:9px 0 11px}
+}
+@media (min-aspect-ratio: 1/1) and (max-height:450px){
+#lobby59{--span:clamp(202px,59dvh,265px)}
+#lobby59 .aux59 button{font-size:12px;letter-spacing:0;gap:6px}
+#lobby59 #starTotal{font-size:12px}
+.modes59 small,#lobby59 .nudge59{display:none}
+#lobby59 .modes59 .glyph59{width:21px}
+#lobby59 #warPreview{font-size:12px;min-height:34px}
+#lobby59 #startCampaignBtn{min-height:37px;font-size:17px}
+#startCampaignBtn:after{width:19px;height:14px}
+}
+@media (max-width:670px), (orientation:portrait){
+#lobby59 .nav59 button span{display:none}
+#lobby59 .nav59 button{min-width:36px}
+#lobby59 .modes59 small{display:none}
+#lobby59 .nav59{gap:5px}
+#grade58 .stat59{min-width:auto}
+#grade58 #gradeText58{font-size:13px}
+#lobby59 .nudge59{display:none}
+#lobby59 .modes59 b{font-size:13px}
+}
+@media (orientation:portrait){
+#lobby59{--rail:clamp(12px,4.5vw,42px);--span:min(87vw,460px);min-height:590px}
+.scene59{height:min(77%,129vw);top:max(0px,calc(15dvh - 28vw));background-color:#09111b}
+.scene59 img{height:100%;object-position:78% center}
+.scene59:after{background:linear-gradient(to bottom,#05101bc7 0%,transparent 22%,transparent 38%,#08121bb3 64%,#08121b 90%),linear-gradient(75deg,#0914237a,transparent 60%)}
+#lobby59{background:#08121b}
+.embers59{left:5%;top:53%}
+.toolbar59{padding-inline:var(--rail) calc(var(--rail) - 6px);gap:clamp(7px,3vw,22px);min-height:calc(clamp(56px,8dvh,84px) + env(safe-area-inset-top))}
+#lobby59 #grade58{gap:6px}
+#grade58 .crest59{width:clamp(29px,8.4vw,42px)}
+.stat59{white-space:nowrap}
+.funds59{gap:5px;padding-left:clamp(8px,3vw,17px);font-size:14px;border:0}
+.funds59 svg{height:18px;width:18px}
+#lobby59 .nav59 button{font-size:16px}
+.center59{justify-content:center;align-items:flex-end;padding-inline:var(--rail)}
+.lead59{padding:0 0 clamp(18px,3.25dvh,40px);gap:clamp(24px,4dvh,56px)}
+.brandblock59{margin:0 auto;width:min(81vw,39dvh,420px)}
+#brand59{font-size:min(19.35vw,9.35dvh,100px);text-align:center}
+.brandtag59{font-size:clamp(11px,2.9vw,15px);justify-content:center;gap:7px}
+.brandtag59 i{height:10px;width:20px}
+#lobby59 .sub59{font-size:clamp(14px,3.75vw,19px)}
+#lobby59 #warPreview{right:var(--rail);bottom:auto;top:clamp(118px,25dvh,320px);font-size:12px;gap:5px;min-height:34px;padding:0 11px;border-color:#fff5}
+#lobby59 #warPreview svg{height:17px;width:17px}
+#lobby59 #progressMarks{margin:11px 0 15px}
+#lobby59 #startCampaignBtn{height:clamp(52px,7.2dvh,74px);font-size:clamp(21px,5.5vw,27px)}
+#lobby59 .aux59 button{min-height:clamp(41px,5.5dvh,58px)}
+.aux59{margin-top:11px;gap:10px}
+#lobby59 .modes59{padding-inline:1.5vw}
+#lobby59 .modes59 button{flex-direction:column;gap:8px;min-height:clamp(76px,10.2dvh,110px)}
+#lobby59 .modes59 b{font-size:clamp(12px,3.42vw,16px);letter-spacing:.02em}
+#lobby59 .modes59 .glyph59{height:clamp(24px,6.7vw,34px)}
+#lobby59 .modes59 button+button:after{transform:none;border-color:#829dac2e}
+}
+@media (orientation:portrait) and (max-height:735px){
+#lobby59{min-height:558px}
+.scene59{height:min(72%,129vw);top:0}.scene59 img{object-position:78% top}
+.lead59{gap:clamp(14px,2.8dvh,20px);padding-bottom:clamp(12px,2.3dvh,17px)}
+#lobby59 #warPreview{top:18.5dvh}
+#lobby59 #progressMarks{margin:8px 0 12px}
+#lobby59 .modes59 button{min-height:69px}
+#lobby59 .aux59 button{min-height:38px}
+#lobby59 #startCampaignBtn{height:48px;font-size:19px}
+.aux59{margin-top:8px}.brandblock59{width:min(78vw,37dvh)}
+#brand59{font-size:min(18vw,8.55dvh)}
+}
+@media (max-width:359px){
+.funds59{display:none}
+#lobby59 .modes59 b{font-size:11.5px}
+#lobby59 .nav59 button{min-width:31px}
+}
+@media (orientation:portrait) and (min-width:640px){
+#lobby59 .nav59 button span:not([hidden]){display:block}
+#lobby59 .nav59{gap:24px}
+#lobby59 .modes59 small{display:block;text-align:center}
+#lobby59 #warPreview{top:24dvh;font-size:15px}
+}
+@media (orientation:landscape) and (min-height:646px) and (max-height:730px){
+#lobby59{--span:clamp(315px,min(34vw,54dvh),460px)}
+}
+#introOverlay #introProgress{background:linear-gradient(90deg,#dd9032,#ffdc99)}
+#introOverlay #introSkipBtn,#introOverlay #introSoundBtn{min-height:36px;min-width:80px;border-radius:6px;font-size:13px;backdrop-filter:blur(8px)}
+#introOverlay #introSoundBtn{border-color:#a7c2dc66;color:#e1f0ff}
+#dispatch58 .panel,#hq .panel,.pzBox{background:linear-gradient(140deg,#162a39,#0a151f 75%);border:1px solid #9ec7de47;border-radius:13px;box-shadow:0 24px 90px #0009}
+#dispatch58 .panel,#hq .panel{border-top:2px solid #f5b557;touch-action:pan-y}
+#dispatch58 #tabs58 button[aria-pressed=true]{color:#ffcd80;background:#2d3336;box-shadow:inset 0 -2px #ffbf5a;border-color:#ffc37040}
+#hq .panel h2,#dispatch58 .panel h2{font-weight:850;letter-spacing:.04em}
+#dispatch58 .map58{border-radius:8px}
+#dispatch58 #exit58,#hq #closeHQ{min-width:38px;min-height:38px}
+#hq .hqStats{font-size:14px}
+#hq .panel p,#dispatch58 .small58{font-size:13px;line-height:1.58}
+#hq #skillChoices button,#hq #eliteGrid button{border-radius:7px}
+#hq #eliteGrid button:disabled{opacity:.65}
+#hq .panel h3{margin:15px 0 10px}
+#hq #skillChoices button[aria-pressed=true]{background:#2c302e;border-color:#d6a259;color:#ffd491}
+#dispatch58 .row58 .gold{background:linear-gradient(105deg,#ffd783,#ffb54d)}
+@media(max-width:410px){#hq .hqStats{font-size:12px}#hq .panel p{font-size:12px}}
+
+#lobby59 #hqHome>span{font:inherit;letter-spacing:inherit;color:inherit}
+#lobby59 #hqHome{width:auto}
+#unitDock .model{position:relative;grid-template:100% / 100%;overflow:hidden;flex-shrink:0}
+#unitDock .model img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+#unitDock .unitMeta{position:relative;z-index:1}
+@media (orientation:landscape) and (max-height:347px){
+#lobby59{min-height:310px;--span:200px}
+#lobby59 .modes59 button{min-height:42px}
+#lobby59 .brandtag59{display:none}
+#lobby59 #warPreview span{font-size:12px}
+#lobby59 .lead59{gap:10px}
+}
+@media (min-width:660px) and (max-aspect-ratio:13/10) and (orientation:landscape){
+.scene59 img{object-position:78% 50%}
+.scene59:after{background:linear-gradient(90deg,#050c14d9,rgba(6,16,25,.46) 40%,transparent 68%),linear-gradient(180deg,#050d17c4,transparent 23%,transparent 60%,#060c13cc 96%)}
+}
+@media(orientation:portrait) and (min-width:620px){.scene59 img{object-position:87% 42%}}
+
   </style>
 </head>
 <body>
@@ -736,13 +1315,13 @@ body[data-paused=yes] #pausedFlag{display:block}
       </nav>
       <div id="menuPanel" class="popMenu panel" hidden>
         <button id="returnHome">返回主界面</button>
-        <div><button id="musicBtn" aria-label="战斗音乐" title="开关配乐">🎵</button><button id="muteBtn" aria-label="全部声音" title="开关声音">🔊</button></div>
+        <div><button id="musicBtn" aria-label="战斗音乐" title="开关配乐" aria-pressed="true">配乐开</button><button id="muteBtn" aria-label="全部声音" title="开关声音" aria-pressed="true">声音开</button></div>
         <button id="adStatsBtn">模拟收益</button>
         <a href="./classic.html">切换 2D 版</a>
       </div>
     </div>
     <div id="missionLine">
-      <div id="levelPills"></div>
+      <div id="levelPills" role="group" aria-label="选择战区"></div>
       <div id="sideChoice"><button id="paintBlueBtn">蓝军</button><button id="paintRedBtn">红军</button></div>
       <span id="hintPill"></span>
     </div>
@@ -782,13 +1361,13 @@ body[data-paused=yes] #pausedFlag{display:block}
   <!-- Battle Camera Hint & On-Screen Zoom/Rotate Controls -->
 
   <div id="camControls" class="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1.5 hud-glass rounded-2xl p-1.5 select-none">
-    <button id="zoomInBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-base font-black text-amber-300 flex items-center justify-center touch-manipulation" title="放大 (快捷键 +)">＋</button>
+    <button id="zoomInBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-base font-black text-amber-300 flex items-center justify-center touch-manipulation" title="放大 (快捷键 +)" aria-label="放大"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 4v16M4 12h16"/></svg></button>
     <div id="zoomLabel" class="px-1 py-0.5 rounded-md bg-black/55 border border-white/10 text-[9px] font-mono font-black text-amber-200 tabular-nums leading-none">1.0×</div>
-    <button id="zoomOutBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-base font-black text-sky-300 flex items-center justify-center touch-manipulation" title="缩小 (快捷键 -)">－</button>
+    <button id="zoomOutBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-base font-black text-sky-300 flex items-center justify-center touch-manipulation" title="缩小 (快捷键 -)" aria-label="缩小"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16"/></svg></button>
     <div class="w-5 h-px bg-white/15"></div>
-    <button id="rotLeftBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-sm font-black text-slate-100 flex items-center justify-center touch-manipulation" title="向左旋转 (快捷键 Q)">↺</button>
-    <button id="rotRightBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-sm font-black text-slate-100 flex items-center justify-center touch-manipulation" title="向右旋转 (快捷键 E)">↻</button>
-    <button id="camResetBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-[10px] font-black text-emerald-300 flex items-center justify-center touch-manipulation" title="重置视角 (快捷键 R)">复</button>
+    <button id="rotLeftBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-sm font-black text-slate-100 flex items-center justify-center touch-manipulation" title="向左旋转 (快捷键 Q)" aria-label="向左旋转"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.4 7.1"/></svg></button>
+    <button id="rotRightBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-sm font-black text-slate-100 flex items-center justify-center touch-manipulation" title="向右旋转 (快捷键 E)" aria-label="向右旋转"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20 4v6h-6m6 0a8.5 8.5 0 1 0-1.4 7.1"/></svg></button>
+    <button id="camResetBtn" type="button" class="btn-3d btn-steel w-9 h-9 rounded-xl text-[10px] font-black text-emerald-300 flex items-center justify-center touch-manipulation" title="重置视角 (快捷键 R)" aria-label="视角复位"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg></button>
   </div>
 
   <div id="fieldSurface" aria-hidden="true"></div>
@@ -800,9 +1379,9 @@ body[data-paused=yes] #pausedFlag{display:block}
         <div><b id="unitName"></b><span id="unitTip"></span></div>
         <button id="inspectUnit">3D 检阅</button>
         <button id="hqBtn">指令</button>
-        <button id="guideBtn">克制表 ↗</button>
+        <button id="guideBtn">克制表</button>
       </div>
-      <div id="unitDock"></div>
+      <div id="unitDock" role="group" aria-label="选择部署兵种"></div>
       <div id="fieldPad" hidden>
         <button id="focusBtn" title="选一名红军，射程内的友军优先攻击 6 秒">集火</button>
         <span id="fieldTip">点两侧按钮暂停选人</span>
@@ -865,45 +1444,75 @@ body[data-paused=yes] #pausedFlag{display:block}
       </div>
     </div>
     <div class="absolute top-12 right-4 z-10 flex items-center gap-2">
-      <button id="introSoundBtn" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-sky-400/50 text-xs font-bold text-sky-200 cursor-pointer transition">🔇 开启配乐</button>
+      <button id="introSoundBtn" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-sky-400/50 text-xs font-bold text-sky-200 cursor-pointer transition">开启配乐</button>
       <button id="introSkipBtn" class="px-3.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-amber-400/65 text-xs font-black text-amber-300 hover:bg-amber-400 hover:text-[#1c1102] cursor-pointer transition">跳过 ▸</button>
     </div>
   </div>
 
-  <!-- Start Welcome Modal (Key-Art Poster) -->
-  <div id="startModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center ops">
-    <div id="homePanel" class="panel">
-      <div class="coverArt">
-        <img src="./assets/intro_battle.jpg" alt="笔尖战区 · 武直突袭" />
-        <button id="pressureDrill" title="试试两翼夹击和接力压制">压制演练　↗</button>
-        <button id="warPreview" title="实机自动交战，不计战绩"><span aria-hidden="true">▶</span> 战地预演</button>
-        <button id="replayIntroBtn">▷　重播开场</button>
+  <!-- Main menu -->
+  <div id="startModal" class="ops" role="dialog" aria-modal="true" aria-labelledby="brand59">
+    <section id="lobby59" aria-label="游戏大厅">
+      <div class="scene59" aria-hidden="true">
+        <img src="./assets/command-59.jpg" alt="" fetchpriority="high" decoding="async">
+        <div class="embers59"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="homeMenu">
-        <div class="bar58"><div class="eyebrow">SKETCH LEGION　/　3D</div>
-          <button id="grade58" aria-label="军衔和军功"><svg width="16" height="18" viewBox="0 0 20 22" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M10 1 19 4 17 15 10 21 3 15 1 4Z M5 10 10 6 15 10 M5 14 10 10 15 14"/></svg><span id="gradeText58">列兵</span></button></div>
-        <h1>笔尖战区</h1>
-        <div class="homeTag">全民指挥官　·　八大战区</div>
-        <div id="career">
-          <div><span id="nextMission"></span><b id="starTotal">★ 0 / 24</b></div>
-          <div id="progressMarks"></div>
+      <header class="toolbar59">
+        <button id="grade58" aria-label="军衔和军功">
+          <svg class="crest59" viewBox="0 0 54 56" aria-hidden="true">
+            <defs><linearGradient id="brass59" x2=".3" y2="1"><stop stop-color="#ffe3a1"/><stop offset=".43" stop-color="#ffbd58"/><stop offset="1" stop-color="#a96320"/></linearGradient></defs>
+            <path d="M27 2 50 10 48 34 27 53 6 34 4 10Z" stroke="url(#brass59)" stroke-width="2" fill="#1f2427"/>
+            <path d="M27 7 45 13 43 31 27 46 11 31 9 13Z" stroke="#ffcca758" fill="#383126"/>
+            <path fill="url(#brass59)" fill-rule="evenodd" d="m15 22 12-10 12 10v6L27 18 15 28zm0 9 12-10 12 10-3.5 3-8.5-7-8.5 7zm12 1 5 4-5 5-5-5z"/>
+          </svg>
+          <span class="stat59"><span id="gradeText58"></span><span class="xp59"><i id="bar59"></i></span></span>
+          <svg class="nudge59" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.6"/></svg>
+        </button>
+        <span class="funds59" title="强化金币">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l5 9-5 9H6l-5-9z" stroke="#fde4a8" stroke-width="1.5" fill="url(#brass59)"/><path fill="#593d18" d="m12 6 2 3.8 4.1.7-3 3 .8 4.2-3.9-2-3.9 2 .8-4.2-3-3 4.1-.7z"/></svg>
+          <b id="coins59">0</b>
+        </span>
+        <nav class="nav59" aria-label="指挥官工具">
+          <button id="national58" aria-label="全国榜" title="全国指挥官榜"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2a6 6 0 0 0 5.5 6M18 5h4v2a6 6 0 0 1-5.5 6M12 15v5m-5 1h10M10 7h4"/></svg><span>全国榜</span></button>
+          <button id="hqHome" aria-label="战术指挥部" title="战术指令和精英关卡"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 2 9 4v7l-2 4-7 5-7-5-2-4V6zM7 12l5-4 5 4m-10 4 5-4 5 4"/></svg><span>战术指挥部</span><span id="hqHomeInfo" hidden></span></button>
+          <button id="config59" aria-label="设置和版本" title="设置和版本" aria-expanded="false" aria-controls="preferences59"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2h4l.6 2.9 2.3 1.3 2.8-1 2 3.6-2.2 1.9v2.6l2.2 1.9-2 3.6-2.8-1-2.3 1.3L14 22h-4l-.6-2.9-2.3-1.3-2.8 1-2-3.6 2.2-1.9v-2.6L2.3 8.8l2-3.6 2.8 1 2.3-1.3Z M15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0"/></svg></button>
+        </nav>
+        <section id="preferences59" hidden aria-label="游戏设置">
+          <div><b>游戏设置</b><small>V 5.9</small></div>
+          <button id="toggleSfx59" role="switch" aria-checked="true"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 4 6 9H2v6h4l5 5ZM15 8q4 4 0 8M18 5q7 7 0 14"/></svg><span>游戏声音</span><i></i></button>
+          <button id="toggleMusic59" role="switch" aria-checked="true"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 16V5l12-2v12M9 9l12-2M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><span>战斗配乐</span><i></i></button>
+          <button id="replayIntroBtn"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M11 9l5 3-5 3Z"/></svg><span>重播开场</span></button>
+          <a href="./classic.html"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 6-10 6L2 9zM2 14l10 6 10-6"/></svg><span>切换 2D 版</span></a>
+        </section>
+      </header>
+      <main class="center59">
+        <div class="lead59">
+          <div class="brandblock59">
+            <div class="brandtag59"><i></i>SKETCH LEGION</div>
+            <h1 id="brand59">笔尖战区</h1>
+            <div class="sub59"><span>全民指挥官</span></div>
+          </div>
+          <div class="campaign59">
+            <div class="sector59"><span id="nextMission"></span><span id="starTotal"></span></div>
+            <div id="progressMarks" aria-hidden="true"></div>
+            <button id="startCampaignBtn" class="gold">开始战役</button>
+            <div class="aux59">
+              <button id="inspectHome" title="3D 兵种检阅"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></svg><span>兵种检阅</span></button>
+              <button id="pressureDrill" title="试试两翼夹击和接力压制"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 0-16 0 8 8 0 1 0 16 0ZM1 12h6m10 0h6M12 1v6m0 10v6M12 11v2"/></svg><span>压制演练</span></button>
+            </div>
+          </div>
         </div>
-        <button id="startCampaignBtn" class="gold">开始战役</button>
-        <div id="choose58">
-          <button id="daily58"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 8h16M6 13l3 2 5-5"/></svg><span id="dailyText58">每日挑战</span></button>
-          <button id="random58"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h3c4 0 6 12 10 12h3l-2-2m0 4 2-2M2 16h3c4 0 6-12 10-12h3l-2 2m0-4 2 2"/></svg>随机战场</button>
-          <button id="national58"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 2h8v6a4 4 0 0 1-8 0V2ZM6 4H2v1q0 5 5 5m7-6h4v1q0 5-5 5m-3 2v5m-4 1h8"/></svg>全国榜</button>
-        </div>
-        <div class="homeChoices">
-          <button id="puzzleHome"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="17" height="17" rx="2"/><path d="M1.5 7.2h17m-17 5.6h17M7.2 1.5v17m5.6-17v17"/><path fill="currentColor" d="M8 8h4v4H8z"/></svg>益智残局</button>
-          <button id="startSandboxBtn">自由沙盒</button>
-          <button id="homeChallenge">好友攻防</button>
-        </div>
-        <button id="hqHome"><b>战术指挥部　↗</b><span id="hqHomeInfo"></span></button>
-        <div class="edition"><a href="./classic.html">切换 2D 版</a><button id="inspectHome">3D 兵种检阅</button><span>全民指挥官 5.8</span></div>
-      </div>
-    </div>
+        <button id="warPreview" title="观看一场实机交战，不计战绩"><svg class="glyph59" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0Zm-12-4 6 4-6 4z"/></svg><span>战地预演</span></button>
+      </main>
+      <nav class="modes59" aria-label="更多玩法">
+        <button id="daily58"><svg class="glyph59" viewBox="0 0 32 32" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h24v22H4zM4 12h24M10 3v6m12-6v6M10 19l4 4 8-8"/></svg><span><b id="dailyText58">每日挑战</b><small id="dailySub59"></small></span></button>
+        <button id="random58"><svg class="glyph59" viewBox="0 0 32 32" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5 3 9v19l9-4 8 3 9-4V4l-5 2M12 14v10m8-4v7M22 9c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 10 0Zm-5-.5v1"/></svg><span><b>随机战场</b><small>特殊任务</small></span></button>
+        <button id="homeChallenge"><svg class="glyph59" viewBox="0 0 32 32" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 3 6 1 15 17-4 4L4 10ZM18 27l9-9m-4 5 6 6M20 13l8-9-6 1-5 5M12 18l-5 4 4 4 5-6m-3 8-9-9m5 5-6 6"/></svg><span><b>好友攻防</b><small>邀请破阵</small></span></button>
+        <button id="puzzleHome"><svg class="glyph59" viewBox="0 0 32 32" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h9a3.4 3.4 0 1 1 6 0h9v9a3.5 3.5 0 1 0 0 6v8h-9a3.5 3.5 0 1 0-6 0H4v-8a3.5 3.5 0 1 0 0-6Z"/></svg><span><b>益智残局</b><small id="pz59">战术解题</small></span></button>
+        <button id="startSandboxBtn"><svg class="glyph59" viewBox="0 0 32 32" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m16 2 13 7-13 7L3 9Zm-13 14 13 7 13-7M3 22l13 7 13-7M11 9l5 2.5L21 9"/></svg><span><b>自由沙盒</b><small>无限军费</small></span></button>
+      </nav>
+    </section>
   </div>
+
 
   <div id="dispatch58" class="ops hidden" role="dialog" aria-modal="true" aria-labelledby="dispatchTitle58">
     <section class="panel">
@@ -993,35 +1602,44 @@ body[data-paused=yes] #pausedFlag{display:block}
     </section>
   </div>
 
-  <div id="resultModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div class="pop-in modal-card relative w-full max-w-[342px] rounded-2xl p-5 text-center space-y-3">
-      <button id="resultCloseBtn" class="btn-3d btn-steel absolute top-3 right-3 w-7 h-7 rounded-lg text-sm font-black flex items-center justify-center" title="关闭并返回战场">×</button>
-      <div id="resultEmoji" class="text-4xl leading-none">🏆</div>
-      <div id="resultStars" class="hidden text-2xl tracking-widest leading-none text-amber-300">★★★</div>
-      <h3 id="resultTitle" class="text-xl font-black text-amber-300 tracking-wide">防线突破！</h3>
-      <div id="resultSub" class="hud-well rounded-xl px-3 py-2 text-xs font-bold leading-relaxed text-slate-200"></div>
-      <div id="fieldSummary" hidden></div>
+  <div id="resultModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="pop-in modal-card rpSheet59">
+      <div class="rpHero59">
+        <div id="resultEmoji" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 102 84" fill="none">
+  <g fill="currentColor">
+    <path d="M0 23h28v9H8zm10 12h19v7H16zm8 10h13l3 7h-9zm84-22H74v9h20zM92 35H73v7h13zM84 45H71l-3 7h9z"/>
+    <path d="M50.8 2 80 13l-3 32q-4 17-26 32Q29 62 25 45l-3-32Z" fill="#08141f" stroke="currentColor" stroke-width="2.6"/>
+    <path d="M51 9 73 17l-2 26q-2 13-20 26-18-13-20-26l-2-26Z" opacity=".18"/>
+    <path d="M51 9 29 17l2 26q2 13 20 26Z" opacity=".11"/>
+    <path d="M41 52l10 6 10-6v4l-10 7-10-7Z"/>
+    <path class="rpWon59" d="m51 17 5.1 10.4 11.5 1.7-8.3 8.1 2 11.4L51 43.2l-10.3 5.4 2-11.4-8.3-8.1 11.5-1.7Z"/>
+    <path class="rpLost59" d="m38 21 13 8 13-8v7l-13 8-13-8Zm0 12 13 8 13-8v7l-13 8-13-8Z"/>
+  </g>
+</svg></div>
+        <div class="rpHeading59">
+          <div class="rpMeta59"><span id="rpSector59"></span><span id="resultStars" class="hidden"></span></div>
+          <h3 id="resultTitle"></h3>
+        </div>
+        <button id="resultCloseBtn" aria-label="关闭并返回战场" title="关闭并返回战场"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div id="rpBody59">
+        <section aria-label="战斗简报" class="rpColumn59">
+          <div id="resultSub"></div>
+          <dl class="rpMetrics59">
+            <div><dt>战斗赏金</dt><dd id="resultCoins"></dd></div>
+            <div><dt>战场存活</dt><dd id="resultAlive"></dd></div>
+            <div><dt>最佳战力</dt><dd id="resultMvp"></dd></div>
+          </dl>
       <table id="pressureSummary" aria-label="双方造成的战术效果次数">
         <thead><tr><th>战术复盘</th><th>接力</th><th>夹击</th><th>连锁</th><th>击退</th></tr></thead>
         <tbody><tr><th scope="row">蓝军</th><td id="scorebluerelay">0</td><td id="scorebluecross">0</td><td id="scorebluechain">0</td><td id="scorebluerout">0</td></tr><tr><th scope="row">红军</th><td id="scoreredrelay">0</td><td id="scoreredcross">0</td><td id="scoreredchain">0</td><td id="scoreredrout">0</td></tr></tbody>
       </table>
-      <div class="grid grid-cols-3 gap-1.5 text-xs">
-        <div class="hud-well rounded-xl p-2">
-          <div class="text-slate-400 font-bold text-[10px]">战役赏金</div>
-          <div id="resultCoins" class="text-base font-black font-mono text-amber-300 mt-0.5">+60</div>
-        </div>
-        <div class="hud-well rounded-xl p-2">
-          <div class="text-slate-400 font-bold text-[10px]">战场存活</div>
-          <div id="resultAlive" class="text-base font-black font-mono text-sky-300 mt-0.5">12 人</div>
-        </div>
-        <div class="hud-well rounded-xl p-2">
-          <div class="text-slate-400 font-bold text-[10px]">本局 MVP</div>
-          <div id="resultMvp" class="text-xs font-black text-emerald-300 mt-1 truncate">装甲车</div>
-        </div>
-      </div>
+          <div id="fieldSummary" hidden></div>
+        </section>
+        <section aria-label="战果与视频" class="rpColumn59">
       <div class="ops" id="award58" hidden><span id="noticeAward58"></span><button id="inspectAward58">军衔</button></div>
       <div id="extras58" hidden>
-        <button id="r58Open" type="button"><span>▶　战斗短片</span><span id="r58State"></span></button>
+        <button id="r58Open" type="button"><span class="rpInline59"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>战斗短片</span><span id="r58State"></span></button>
         <dialog id="r58Dialog" aria-labelledby="r58Title">
           <header><strong id="r58Title">本局精彩时刻</strong><button type="button" id="r58Close">返回战报</button></header>
           <canvas id="r58Scene" width="540" height="960" aria-label="竖屏战斗回放"></canvas>
@@ -1030,17 +1648,19 @@ body[data-paused=yes] #pausedFlag{display:block}
           <div id="r58Actions"><a id="r58Save" hidden>保存视频</a><button id="r58Share" type="button" hidden>分享视频</button><button id="r58Replay" type="button" hidden>重新播放</button></div>
         </dialog>
       </div>
+          <button id="resultChallengeBtn">分享开局阵型 · 邀好友破阵</button>
       <div id="resultProgress"></div>
       <div id="resultActions" class="ops">
         <button id="afterArmory">强化兵种</button><button id="resultTactics">选择指令</button><button id="tryElite">挑战精英</button>
       </div>
-      <button id="resultAdBtn"  class="btn-3d btn-emerald w-full py-2.5 rounded-xl font-black text-sm">看广告双倍领金币</button>
-      <div class="flex items-center gap-2">
-        <button id="resultHomeBtn" class="btn-3d btn-steel flex-1 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap">← 返回</button>
-        <button id="resultReplayBtn" class="btn-3d btn-steel flex-1 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap">重新部署</button>
-        <button id="resultNextBtn" class="btn-3d btn-gold flex-1 py-2.5 rounded-xl font-black text-xs whitespace-nowrap">下一战区 →</button>
+          <button id="resultAdBtn">看广告双倍领金币</button>
+        </section>
       </div>
-      <button id="resultChallengeBtn" class="btn-3d btn-blue w-full py-2 rounded-xl font-black text-xs">📤 分享开局阵型 · 邀好友破阵</button>
+      <div class="rpBottom59">
+        <button id="resultHomeBtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10l9-8 9 8M5 9v12h5v-7h4v7h5V9"/></svg>首页</button>
+        <button id="resultReplayBtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重新部署</button>
+        <button id="resultNextBtn" class="hidden">下一战区</button>
+      </div>
     </div>
   </div>
 
@@ -1049,12 +1669,12 @@ body[data-paused=yes] #pausedFlag{display:block}
     <div class="pop-in modal-card relative w-full max-w-[372px] max-h-[84vh] flex flex-col rounded-2xl p-4 space-y-2.5">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-black text-amber-300 tracking-wide">🔧 军械强化库</h3>
-          <div class="text-[10px] text-slate-400 font-bold">永久强化蓝军 · 最高 ★5 · 好友战禁用</div>
+          <h3 class="text-base font-black text-amber-300 tracking-wide"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 21l-1-2 9-9a6 6 0 0 1 7-7l-4 4 2 2 4-4a6 6 0 0 1-7 7l-9 9Z"/></svg>军械强化库</h3>
+          <div class="text-[10px] text-slate-400 font-bold">蓝军永久强化 · 最高 5 星</div>
         </div>
         <div class="flex items-center gap-2">
           <span id="armoryCoins" class="px-2 py-1 rounded-lg bg-[#090e14] border border-amber-400/40 font-mono text-xs font-black text-amber-300">¥500</span>
-          <button id="closeArmoryBtn" class="btn-3d btn-steel w-7 h-7 rounded-lg text-xs font-black">×</button>
+          <button id="closeArmoryBtn" aria-label="关闭军械强化库" class="btn-3d btn-steel w-7 h-7 rounded-lg text-xs font-black">×</button>
         </div>
       </div>
       <div id="armoryFocus"></div>
@@ -1069,7 +1689,7 @@ body[data-paused=yes] #pausedFlag{display:block}
   <div id="challengeModal" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3">
     <div class="pop-in modal-card relative w-full max-w-[358px] rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-amber-300 tracking-wide">好友攻防</h3>
+        <h3 class="text-base font-black text-amber-300 tracking-wide"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 4l15 15m-4 1 5-5M19 4 4 19m4 1-5-5M4 9V4h5M15 4h5v5"/></svg>好友攻防</h3>
         <button id="closeChallengeBtn" aria-label="关闭好友攻防" class="btn-3d btn-steel w-7 h-7 rounded-lg text-xs font-black">×</button>
       </div>
       <div id="friendTools58">
@@ -1113,8 +1733,8 @@ body[data-paused=yes] #pausedFlag{display:block}
       </div>
       <div id="joinChallengePanel" class="hidden space-y-2.5">
         <div class="grid grid-cols-2 gap-2">
-          <button id="demoArmorBtn" class="btn-3d btn-steel py-2 rounded-xl text-[11px] font-black text-amber-300">🔥 破甲重装阵</button>
-          <button id="demoSniperBtn" class="btn-3d btn-steel py-2 rounded-xl text-[11px] font-black text-sky-300">🎯 狙击火网阵</button>
+          <button id="demoArmorBtn" class="btn-3d btn-steel py-2 rounded-xl text-[11px] font-black text-amber-300">破甲重装阵</button>
+          <button id="demoSniperBtn" class="btn-3d btn-steel py-2 rounded-xl text-[11px] font-black text-sky-300">狙击火网阵</button>
         </div>
         <textarea id="challengeCodeIn" rows="3" placeholder="粘贴邀请链接、完整邀请或 BZ- 阵型码"
           class="w-full px-2.5 py-2 rounded-lg bg-[#090e14] border border-slate-500/40 text-[10px] font-mono text-white resize-none outline-none focus:border-amber-300"></textarea>
@@ -4647,7 +5267,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       ui('nextMission').textContent = '战区 ' + String(next.id).padStart(2,'0') + '　' + next.name;
       ui('starTotal').textContent = '★ ' + stars + ' / ' + (LEVELS.length * 3);
       ui('progressMarks').innerHTML = LEVELS.map(l => '<span class="' + (stageStars[l.id] ? 'cleared' : l===next ? 'pending' : '') + '"></span>').join('');
-      ui('startCampaignBtn').textContent = stars===0 ? '开始战役　→' : stageStars[next.id] ? '重访战区　→' : '继续战役　→';
+      ui('startCampaignBtn').textContent = stars===0 ? '开始战役' : stageStars[next.id] ? '重访战区' : '继续战役';
     }
     // Outer districts. Each contiguous skyline is a static vertex-coloured mesh.
     const ruinFires=[], outpostSections=[];
@@ -5575,6 +6195,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       document.body.dataset.paused=paused && phase==='battle'?'yes':'no';
       ui('modeCampaignBtn').setAttribute('aria-pressed',mode==='campaign');
       ui('modeSandboxBtn').setAttribute('aria-pressed',mode==='sandbox');
+      ui('challengeBtn').setAttribute('aria-pressed',mode==='challenge'&&!ops58.active());
       ui('pauseBtn').textContent=paused?'继续':'暂停';
       ui('supportBtn').hidden=eliteRun||(limitSupport()&&phase==='prep');
       ui('supportBtn').disabled=limitSupport()&&reserveUsed;
@@ -6113,6 +6734,8 @@ body[data-paused=yes] #pausedFlag{display:block}
         btn.type = 'button';
         btn.className = `relative rounded-xl py-1 px-0.5 flex flex-col items-center gap-0.5 cursor-pointer ${active ? 'unit-slot-active' : 'unit-slot'}`;
         btn.title=u.name+' · '+TACTIC_NOTES[u.id];
+        btn.setAttribute('aria-label',u.name+'，'+(locked?'待解锁':mode==='sandbox'?'无限军费':u.cost+' 军费')+(lv?'，强化 '+(lv+1)+' 星':''));
+        btn.dataset.class59=u.id;
         btn.setAttribute('aria-pressed',String(active));
         const image=thumbnails[u.id];
         btn.innerHTML=`${lv ? '<span class="badge">★'+(lv+1)+'</span>':''}<span class="model">${image?'<img src="'+image+'" alt="">':u.icon}</span>
@@ -6131,6 +6754,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       eb.type = 'button';
       eb.className = `relative rounded-xl py-1 px-0.5 flex flex-col items-center gap-0.5 cursor-pointer ${erasing ? 'unit-slot-erase-active' : 'unit-slot'}`;
       eb.innerHTML='<span class="model"><svg width="25" height="24" viewBox="0 0 24 24" fill="none" stroke="#fba29b" stroke-width="1.6"><path d="m3 14 10-11q1-1 2 0l6 6q1 1 0 2L11 21H9l-6-5q-1-1 0-2ZM7 10l8 7M10 21h12"/></svg></span><span class="unitMeta">撤编</span>';
+      eb.setAttribute('aria-pressed',String(erasing));
       eb.addEventListener('click', () => { ensureAudio(); erasing = !erasing; renderUnitDock(); updateModeUI(); });
       unitDockEl.appendChild(eb);renderIntel();
     }
@@ -6692,10 +7316,16 @@ body[data-paused=yes] #pausedFlag{display:block}
         if (v > bestK) { bestK = v; mvp = k === 'airstrike' ? `空袭(${v})` : `${getType(k).name}(${v})`; }
       }
       if (barrelKills > bestK) mvp = `油桶(${barrelKills})`;
-      document.getElementById('resultEmoji').textContent = blueWon ? '🏆' : '💥';
+      resultModal.dataset.outcome = blueWon ? 'win' : 'loss';
+      ui('rpBody59').scrollTop=0;
+      const opLabel59=ops58.active();
+      ui('rpSector59').textContent = mode==='campaign'
+        ? (eliteRun?'精英':'战区')+' '+String(currentLevel).padStart(2,'0')+'　'+cfg.name
+        : opLabel59 ? (opLabel59.kind==='daily'?'每日挑战':'随机战场')
+        : mode==='challenge'?'好友攻防　·　第 '+challengeRound+' 回合':isDrill?'压制演练':'自由沙盒';
       document.getElementById('resultTitle').textContent = mode === 'challenge'
-        ? (blueWon ? `破阵成功！击败「${activeChallenger}」` : `差一点！复仇「${activeChallenger}」`)
-        : (blueWon ? '战区攻克！战术完胜' : '防线失守！调整部署再战');
+        ? (blueWon ? `攻破「${activeChallenger}」的防线` : `未能攻破「${activeChallenger}」的防线`)
+        : (blueWon ? (mode==='campaign'?'战区攻克':'战斗胜利') : '防线失守');
       const lesson=blueWon ? (mode==='campaign' && currentLevel===8 ? '八大战区最后一役，熔炉要塞已攻克。':'可将开战时的阵型发给好友挑战。') :
         (mode==='campaign' && cfg.advice ? cfg.advice : '试试根据克制表换兵，保护后排。');
       const recap=fieldTactics;
@@ -6711,18 +7341,22 @@ body[data-paused=yes] #pausedFlag{display:block}
       if(review&&mode!=='challenge'&&(recap.retreatOrders||recap.focusOrders))ui('fieldSummary').textContent+='　'+review;
       ui('resultSub').textContent='用时 '+formatTime(battleElapsed)+'　·　蓝军压制 '+battleCounters+' 次　'+lesson;
       for(const side of ['blue','red'])for(const key of Object.keys(labels54)){
-        ui('score'+side+key).textContent=pressureLog[side][key];
+        const cell=ui('score'+side+key), n=pressureLog[side][key];
+        const peak=Math.max(pressureLog.blue[key],pressureLog.red[key],1);
+        cell.textContent=n;
+        cell.style.setProperty('--extent59', Math.round(100*n/peak)+'%');
       }
       document.getElementById('resultCoins').textContent = `+¥${reward}`;
       document.getElementById('resultAlive').textContent = blueWon ? `蓝 ${blueLeft} 人` : `红 ${redLeft} 人`;
       document.getElementById('resultMvp').textContent = mvp;
       ops58.report();
       const adBtn = document.getElementById('resultAdBtn');
-      adBtn.disabled = false; adBtn.textContent = `📺 看广告双倍领金币（再得 +¥${reward}）`; adBtn.dataset.reward = String(reward);
+      adBtn.disabled = false; adBtn.textContent = `看模拟广告　再领 +¥${reward}`; adBtn.dataset.reward = String(reward);
       document.getElementById('resultNextBtn').classList.toggle('hidden', mode !== 'campaign' || !blueWon || currentLevel >= LEVELS.length);
       reportCareer(blueWon,prior,stageStars[currentLevel],firstMedal);
       friend58.finish(blueWon);command58.finish(blueWon,blueLeft,prior,firstMedal);
-      ui('resultNextBtn').textContent=eliteRun&&stageStars[currentLevel+1]?'下个精英':'下一战区 →';
+      ui('resultNextBtn').textContent=eliteRun&&stageStars[currentLevel+1]?'下个精英':'下一战区';
+      resultModal.dataset.next=ui('resultNextBtn').classList.contains('hidden')?'no':'yes';
       updateCareer();updateHud();closeMenus();
       const round=sessionId;
       setTimeout(()=>{if(round===sessionId && phase==='ended' && startModal.classList.contains('hidden') && challengeModal.classList.contains('hidden'))resultModal.classList.remove('hidden')},Number.isFinite(victoryStartMs)?victoryReportMs:420);
@@ -7146,14 +7780,16 @@ body[data-paused=yes] #pausedFlag{display:block}
     musicBtnEl.addEventListener('click', () => {
       ensureAudio();
       musicEnabled = !musicEnabled;
-      musicBtnEl.textContent = musicEnabled ? '🎵' : '🚫';
-      musicBtnEl.style.opacity = musicEnabled ? '1' : '0.6';
+      musicBtnEl.textContent = musicEnabled ? '配乐开' : '配乐关';
+      musicBtnEl.setAttribute('aria-pressed',String(musicEnabled));
+      musicBtnEl.style.opacity = musicEnabled ? '1' : '0.87';
       syncAudioBusGains();
       showToast(musicEnabled ? '🎵 战斗配乐已开启' : '战斗配乐已关闭（保留枪声）');
     });
     muteBtnEl.addEventListener('click', () => {
       muted = !muted;if(muted){fieldMix.clear();stopVictoryVoice()}
-      muteBtnEl.textContent = muted ? '🔇' : '🔊';
+      muteBtnEl.textContent = muted ? '已静音' : '声音开';
+      muteBtnEl.setAttribute('aria-pressed',String(!muted));
       syncAudioBusGains();
     });
     document.getElementById('adStatsBtn').addEventListener('click', () => {
@@ -7204,7 +7840,7 @@ body[data-paused=yes] #pausedFlag{display:block}
     // Async friend duels. Only the player can send a link. No remote saves.
     const friend58=(()=>{
       const key=STORAGE_KEY+'_duels58';
-      const linkBase='https://luxuelian0391-cmyk.github.io/sketch-legion/?v=58#duel=';
+      const linkBase='https://luxuelian0391-cmyk.github.io/sketch-legion/?v=59#duel=';
       const drawer=ui('friendDrawer58'), vault=ui('showVault58'), save=ui('defenseSave58');
       let vaultData={saves:[],logs:[]}, lastResult=-1;
       try{
@@ -7555,8 +8191,8 @@ body[data-paused=yes] #pausedFlag{display:block}
 
     function syncIntroSoundBtn() {
       const playing = iAudio && !muted && musicEnabled && audioCtx && audioCtx.state === 'running';
-      introSoundBtn.textContent = playing ? '🔊 配乐已开' : '🔇 开启配乐';
-      introSoundBtn.classList.toggle('animate-pulse', !playing && iRun);
+      introSoundBtn.textContent = playing ? '配乐已开' : '开启配乐';
+      introSoundBtn.setAttribute('aria-pressed',String(!!playing));
     }
 
     function scheduleIntroScore(fromSec = 0) {
@@ -8047,7 +8683,8 @@ body[data-paused=yes] #pausedFlag{display:block}
       e.stopPropagation();
       if (!iAudio || muted || !musicEnabled || !audioCtx || audioCtx.state !== 'running') {
         iAudio = true; muted = false; musicEnabled = true;
-        muteBtnEl.textContent = '🔊'; musicBtnEl.textContent = '🎵'; musicBtnEl.style.opacity = '1';
+        muteBtnEl.textContent = '声音开'; musicBtnEl.textContent = '配乐开';
+        muteBtnEl.setAttribute('aria-pressed','true');musicBtnEl.setAttribute('aria-pressed','true'); musicBtnEl.style.opacity = '1';
         ensureAudio();
         if (audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume().then(() => scheduleIntroScore(iElapsed)).catch(() => {});
@@ -8343,6 +8980,7 @@ body[data-paused=yes] #pausedFlag{display:block}
       const p=puzzleState,wins=p.medals.filter(Boolean).length,clean=p.medals.filter(x=>x===2).length;
       ui('puzzleHome').title='益智残局 · 已通过 '+wins+'/8';
       ui('puzzleRecord').textContent='已破 '+wins+'/8　★ 独立 '+clean;
+      ui('pz59').textContent='已破 '+wins+' / 8';
       for(const [i,b] of Array.from(ui('puzzleStages').children).entries()){
         b.dataset.best=p.medals[i];
         b.setAttribute('aria-pressed',i===p.index?'true':'false');
@@ -8729,9 +9367,14 @@ body[data-paused=yes] #pausedFlag{display:block}
       const rank=()=>limits.filter(need=>merit()>=need).length-1;
       function update(){
         updateDay();
-        ui('gradeText58').textContent=tiers[rank()]+' · '+merit();
+        const grade=rank(),xp=merit(),span=limits[grade+1]-limits[grade];
+        ui('gradeText58').textContent=tiers[grade]+' · '+xp+' 军功';
+        ui('bar59').style.width=(span?100*(xp-limits[grade])/span:100)+'%';
+        ui('grade58').setAttribute('aria-label','军衔和军功 · '+tiers[grade]+'，'+xp+' 军功');
+        ui('coins59').textContent=String(coins);
+        ui('dailySub59').textContent=data.best?'最佳 '+num(data.best.points)+' 分':'首胜 +50 军功';
         ui('grade58').title='查看军衔和晋升条件';
-        ui('dailyText58').textContent=data.best?'今日已胜':'每日挑战';
+        ui('dailyText58').textContent='每日挑战';
       }
       function career(){
         const i=rank(),n=merit();
@@ -8889,15 +9532,43 @@ body[data-paused=yes] #pausedFlag{display:block}
       return {bind,finish,update,open,merit,rank,board};
     })();
 
+    // Menu audio uses the same two controls as the in-battle settings.
+    function bindLobby59(){
+      const config=ui('config59'),panel=ui('preferences59');
+      function sync(){
+        ui('toggleSfx59').setAttribute('aria-checked',String(!muted));
+        ui('toggleMusic59').setAttribute('aria-checked',String(musicEnabled));
+      }
+      function setMenu(on){
+        panel.hidden=!on;config.setAttribute('aria-expanded',String(on));
+        if(on)sync();
+      }
+      config.onclick=()=>setMenu(panel.hidden);
+      ui('toggleSfx59').onclick=()=>{muteBtnEl.click();sync()};
+      ui('toggleMusic59').onclick=()=>{musicBtnEl.click();sync()};
+      ui('replayIntroBtn').addEventListener('click',()=>setMenu(false));
+      document.addEventListener('click',e=>{
+        if(!panel.hidden&&!e.target.closest('#config59,#preferences59,#musicBtn,#muteBtn'))setMenu(false);
+      });
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&!panel.hidden){setMenu(false);config.focus()}
+      });
+      document.addEventListener('focusin',e=>{
+        if(!panel.hidden&&!e.target.closest('#config59,#preferences59,#musicBtn,#muteBtn'))setMenu(false);
+      });
+      sync();
+    }
     function modalFocus(){
       const stack=[introOverlay,ui('dispatch58'),adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal];
       const active=stack.find(el=>!el.classList.contains('hidden'));
+      if(active===startModal)ui('coins59').textContent=String(coins);
       for(const el of stack)el.inert=el!==active;
       for(const el of [ui('command'),document.querySelector('footer'),camControlsEl,sandboxPresetsEl,ui('liveInfo')])el.inert=!!active;
     }
     const dialogObserver=new MutationObserver(modalFocus);
     for(const el of [introOverlay,ui('dispatch58'),adModal,puzzleModal,bay,hq,challengeModal,armoryModal,guide,adStatsModal,resultModal,startModal])
       dialogObserver.observe(el,{attributes:true,attributeFilter:['class']});
+    bindLobby59();
     command58.bind();modalFocus();bindField();bindPuzzle();bindFilm();bindGallery();bindCareer();bootOps();makePortraits();loadLevel(1);
     requestAnimationFrame(loop);
     if(friend58.receive())introOverlay.classList.add('hidden');
