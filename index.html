@@ -262,53 +262,24 @@
     </div>
   </footer>
 
-  <!-- Live Real-Time 3D Cinematic Intro Overlay (transparent over #arena3d!) -->
-  <div id="introOverlay" class="fixed inset-0 z-[80] overflow-hidden transition-opacity duration-500">
-    <!-- Subtle Cinema Vignette & Scanlines -->
-    <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at center, transparent 48%, rgba(4,7,11,0.68) 100%)"></div>
-    <div class="scanlines pointer-events-none absolute inset-0 opacity-20"></div>
-    <!-- Barrel-Drop Flash -->
-    <div id="introFlash" class="pointer-events-none absolute inset-0 bg-amber-100 opacity-0 transition-opacity duration-300"></div>
-
-    <!-- Top & Bottom Pure Cinema Letterbox Bars -->
-    <div class="pointer-events-none fixed top-0 inset-x-0 h-14 border-b border-white/10 flex items-center justify-between px-4 text-[10px] font-mono" style="background: rgba(3,5,8,0.96)">
-      <div class="flex items-center gap-2 text-amber-300 font-bold tracking-widest min-w-0">
-        <span class="rec-dot inline-block w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
-        <span class="truncate">TAC-CAM 3D · 实机引擎实时渲染</span>
+  <!-- Cinematic Splash / Intro Video Overlay -->
+  <div id="introOverlay" class="fixed inset-0 z-[80] bg-[#070b0f] overflow-hidden transition-opacity duration-500">
+    <canvas id="introCanvas" class="w-full h-full block"></canvas>
+    <div class="scanlines pointer-events-none absolute inset-0 opacity-35"></div>
+    <div class="pointer-events-none absolute top-0 inset-x-0 h-12 bg-gradient-to-b from-black/95 to-transparent flex items-center justify-between px-4 text-[10px] font-mono">
+      <div class="flex items-center gap-1.5 text-amber-300 font-bold tracking-widest">
+        <span class="rec-dot inline-block w-2 h-2 rounded-full bg-rose-500"></span>
+        <span>TAC-CAM 3D · SECTOR 07</span>
       </div>
-      <span id="introTimecode" class="text-sky-300 tabular-nums text-[11px] font-bold shrink-0">00:00:00</span>
+      <span id="introTimecode" class="text-sky-300 tabular-nums">00:00:00</span>
     </div>
-    <div class="pointer-events-none fixed bottom-0 inset-x-0 h-16 sm:h-20 border-t border-white/10 flex flex-col justify-center items-center px-6 gap-2" style="background: rgba(3,5,8,0.96)">
-      <div id="introCaption" class="text-center text-xs sm:text-sm font-black tracking-[0.22em] text-slate-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] min-h-[20px]"></div>
+    <div class="pointer-events-none absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black via-black/85 to-transparent flex flex-col justify-end items-center px-6 pb-4 gap-2">
+      <div id="introCaption" class="text-center text-xs sm:text-sm font-black tracking-[0.2em] text-slate-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] min-h-[20px]"></div>
       <div class="w-full max-w-[460px] h-1 rounded-full bg-white/15 overflow-hidden">
         <div id="introProgress" class="h-full bg-gradient-to-r from-sky-400 via-amber-300 to-rose-400" style="width: 0%"></div>
       </div>
     </div>
-
-    <!-- Act 1 Satellite Lock-On Reticle -->
-    <div id="introReticle" class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500">
-      <div class="relative w-48 h-48 sm:w-64 sm:h-64 rounded-full border border-sky-400/55 shadow-[0_0_28px_rgba(56,189,248,0.25)]">
-        <div class="absolute inset-5 rounded-full border border-dashed border-sky-300/35"></div>
-        <div class="absolute inset-x-0 top-1/2 h-px bg-sky-400/35"></div>
-        <div class="absolute inset-y-0 left-1/2 w-px bg-sky-400/35"></div>
-        <div class="absolute -bottom-7 inset-x-0 text-center text-[10px] font-mono font-black tracking-[0.25em] text-amber-300">PEN WARZONE 3D · LIVE FEED</div>
-      </div>
-    </div>
-
-    <!-- Slow-Mo Indicator -->
-    <div id="introSlowmo" class="pointer-events-none absolute top-16 left-4 opacity-0 transition-opacity duration-200 px-2.5 py-1 rounded-full bg-rose-500/85 border border-amber-300/70 text-[10px] font-mono font-black tracking-widest text-white shadow-lg">
-      ● SLOW-MO 0.38×
-    </div>
-
-    <!-- Act 4 High-Contrast Title Slam -->
-    <div id="introTitleCard" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-0 scale-125 transition-all duration-500" style="background: radial-gradient(circle at center, rgba(4,7,12,0.72) 0%, rgba(4,7,12,0.52) 60%, rgba(4,7,12,0.78) 100%); backdrop-filter: blur(2px);">
-      <div class="text-[11px] font-mono font-black tracking-[0.32em] text-sky-300 drop-shadow-[0_2px_8px_rgba(0,0,0,1)]">THREE.JS REAL-TIME 3D ENGINE</div>
-      <h1 class="text-5xl sm:text-7xl font-black tracking-wider mt-1.5 drop-shadow-[0_6px_24px_rgba(251,191,36,0.45)]" style="background: linear-gradient(180deg,#fef9c3 0%,#fbbf24 55%,#d97706 100%); -webkit-background-clip: text; color: transparent; -webkit-text-stroke: 1.5px rgba(28,17,2,0.7);">笔尖战区 3D</h1>
-      <div class="mt-3 px-4 py-1 rounded-full bg-black/75 border border-amber-400/60 text-xs font-bold tracking-[0.2em] text-slate-100 shadow-lg">开战直入实地战场 · 360° 环绕观战</div>
-    </div>
-
-    <!-- Top-Right Controls -->
-    <div class="absolute top-16 right-4 z-10 flex items-center gap-2">
+    <div class="absolute top-14 right-4 z-10 flex items-center gap-2">
       <button id="introSoundBtn" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-sky-400/50 text-xs font-bold text-sky-200 cursor-pointer transition">🔇 开启配乐</button>
       <button id="introSkipBtn" class="px-3.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-amber-400/65 text-xs font-black text-amber-300 hover:bg-amber-400 hover:text-[#1c1102] cursor-pointer transition">跳过 ▸</button>
     </div>
@@ -1292,10 +1263,8 @@
         node.connect(target);
       }
     }
-    let intro3DActive = false, introTimeScale = 1, introBus = null;
     function playNote(freq, dur = 0.12, type = 'triangle', vol = 0.12, slideTo = null, filterHz = 2800, delay = 0, pan = 0, destBus = null, atkOverride = null) {
       if (muted || !audioCtx || !masterBus) return;
-      if (intro3DActive && destBus !== introBus) return;
       const t0 = audioCtx.currentTime + delay;
       const osc = audioCtx.createOscillator();
       const f = audioCtx.createBiquadFilter();
@@ -1313,7 +1282,6 @@
     }
     function playNoise(dur = 0.16, f0 = 900, f1 = 220, vol = 0.1, type = 'lowpass', q = 1, delay = 0, pan = 0, destBus = null, atkOverride = null) {
       if (muted || !audioCtx || !masterBus) return;
-      if (intro3DActive && destBus !== introBus) return;
       const buf = getNoiseBuf(); if (!buf) return;
       const t0 = audioCtx.currentTime + delay;
       const src = audioCtx.createBufferSource(); src.buffer = buf;
@@ -1685,9 +1653,9 @@
     ];
 
     // Entity Lifecycle
-    function spawnUnit(typeId, team, x, z, locked = false, forceStarLv = null) {
+    function spawnUnit(typeId, team, x, z, locked = false) {
       const spec = getType(typeId);
-      const starLv = forceStarLv !== null ? forceStarLv : (team === 'blue' ? getUpgradeLv(typeId) : 0);
+      const starLv = team === 'blue' ? getUpgradeLv(typeId) : 0;
       const st = getUpgradedStats(spec, starLv);
       const m = createUnitMesh(spec.kind, team, starLv);
       m.root.position.set(x, 0, z);
@@ -2458,10 +2426,6 @@
       }
 
       units = units.filter(u => u.hp > 0);
-      if (intro3DActive) {
-        units.forEach(u => { if (u.hp < u.maxHp * 0.28) u.hp = u.maxHp * 0.28; });
-        return;
-      }
       updateBgmIntensity();
 
       // Reinforcement wave
@@ -2533,8 +2497,7 @@
       dishPivot.rotation.y += dt * 0.9;
       beacon.visible = (Math.sin(ts * 0.008) > -0.2);
 
-      const simDt = intro3DActive ? dt * introTimeScale : dt;
-      if (phase === 'battle') stepBattle(simDt);
+      if (phase === 'battle') stepBattle(dt);
       else simTime += dt;
 
       // Update 3D unit animations, rotors, muzzle flashes & HP bars
@@ -2570,11 +2533,11 @@
           u.mesh.body.rotation.z = Math.sin(simTime * 2.2 + u.uid) * 0.05;
           if (u.mesh.navDot) u.mesh.navDot.visible = (Math.sin(ts * 0.012 + u.uid) > -0.1);
         }
-        if (u.mesh.rotor) u.mesh.rotor.rotation.y += simDt * 34;
-        if (u.mesh.tailRotor) u.mesh.tailRotor.rotation.x += simDt * 42;
+        if (u.mesh.rotor) u.mesh.rotor.rotation.y += dt * 32;
+        if (u.mesh.tailRotor) u.mesh.tailRotor.rotation.x += dt * 40;
         if (u.mesh.muzzle) u.mesh.muzzle.visible = u.atkAnim > 0.45;
-        u.mesh.wheels.forEach(w => { if (spd > 0.18) w.rotation.x += simDt * (spd * 2.6); });
-        if (u.hp < u.maxHp && !intro3DActive) {
+        u.mesh.wheels.forEach(w => { if (spd > 0.18) w.rotation.x += dt * (spd * 2.6); });
+        if (u.hp < u.maxHp) {
           u.mesh.hpGroup.visible = true;
           u.mesh.hpGroup.lookAt(camera.position);
           const frac = Math.max(0.02, u.hp / u.maxHp);
@@ -2597,16 +2560,17 @@
       // Update particles & shockwaves
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
-        pt.vy -= pt.grav * simDt;
-        pt.mesh.position.x += pt.vx * simDt; pt.mesh.position.y = Math.max(0.1, pt.mesh.position.y + pt.vy * simDt); pt.mesh.position.z += pt.vz * simDt;
-        pt.mesh.rotation.x += simDt * 6; pt.mesh.rotation.y += simDt * 4;
-        pt.life -= simDt;
-        pt.mesh.scale.multiplyScalar(intro3DActive ? (1 - 1.75 * simDt) : 0.96);
+        pt.vy -= pt.grav * dt;
+        pt.mesh.position.x += pt.vx * dt; pt.mesh.position.y = Math.max(0.1, pt.mesh.position.y + pt.vy * dt); pt.mesh.position.z += pt.vz * dt;
+        pt.mesh.rotation.x += dt * 6; pt.mesh.rotation.y += dt * 4;
+        pt.life -= dt;
+        const s = Math.max(0.01, pt.life / pt.maxLife);
+        pt.mesh.scale.multiplyScalar(0.96);
         if (pt.life <= 0) { scene.remove(pt.mesh); particles.splice(i, 1); }
       }
       for (let i = shockwaves.length - 1; i >= 0; i--) {
         const sw = shockwaves[i];
-        sw.t += simDt;
+        sw.t += dt;
         const f = Math.min(1, sw.t / sw.dur);
         const r = 0.5 + sw.maxR * (1 - Math.pow(1 - f, 3));
         sw.mesh.scale.set(r, r, 1); sw.mat.opacity = (1 - f) * 0.9;
@@ -2614,70 +2578,64 @@
       }
 
       // Press-and-hold continuous zoom / rotate buttons
-      if (!intro3DActive) {
-        if (holdZoomDir !== 0) {
-          camZoom = clampZoom(camZoom * Math.exp(holdZoomDir * dt * 1.15));
-        }
-        if (holdRotDir !== 0) {
-          camYaw += holdRotDir * dt * 1.75;
-          camYawVel = 0;
-        }
-        syncZoomLabel();
+      if (holdZoomDir !== 0) {
+        camZoom = clampZoom(camZoom * Math.exp(holdZoomDir * dt * 1.15));
+      }
+      if (holdRotDir !== 0) {
+        camYaw += holdRotDir * dt * 1.75;
+        camYawVel = 0;
+      }
+      syncZoomLabel();
 
-        // Smooth orbit inertia when flicking / pressing ↺ ↻ buttons!
-        if (!orbiting && activePointers.size === 0 && holdRotDir === 0) {
-          if (Math.abs(camYawVel) > 0.0002) { camYaw += camYawVel; camYawVel *= Math.pow(0.06, dt); }
-          else camYawVel = 0;
-          if (Math.abs(camPitchVel) > 0.0002) { camPitch = clampPitch(camPitch + camPitchVel); camPitchVel *= Math.pow(0.06, dt); }
-          else camPitchVel = 0;
-        }
+      // Smooth orbit inertia when flicking / pressing ↺ ↻ buttons!
+      if (!orbiting && activePointers.size === 0 && holdRotDir === 0) {
+        if (Math.abs(camYawVel) > 0.0002) { camYaw += camYawVel; camYawVel *= Math.pow(0.06, dt); }
+        else camYawVel = 0;
+        if (Math.abs(camPitchVel) > 0.0002) { camPitch = clampPitch(camPitch + camPitchVel); camPitchVel *= Math.pow(0.06, dt); }
+        else camPitchVel = 0;
       }
 
-      if (intro3DActive && typeof updateIntroDirector === 'function') {
-        updateIntroDirector(dt);
+      // Dynamic Cinematic Camera Controller (true 360° orbit + zoom across all modes!)
+      const liveUnits = units.filter(u => u.kind !== 'wall');
+      let cx = 0, cz = 0;
+      if (liveUnits.length > 0) {
+        cx = liveUnits.reduce((s, u) => s + u.x, 0) / liveUnits.length;
+        cz = liveUnits.reduce((s, u) => s + u.z, 0) / liveUnits.length;
+      }
+
+      if (phase === 'prep') {
+        const aspect = window.innerWidth / window.innerHeight;
+        const dBase = aspect < 0.85 ? 48 : 34;
+        const elev = Math.max(6.5, (dBase + camPitch * 16) * camZoom);
+        const rad = Math.max(8, (dBase * 0.85) * camZoom);
+        desiredTarget.set(0, 0, 0);
+        desiredPos.set(Math.sin(camYaw) * rad, elev, Math.cos(camYaw) * rad);
+      } else if (camMode === 'ground') {
+        // Low heroic on-the-ground view looking across the clash — drag 360° or zoom right in!
+        const ang = -0.78 + camYaw + (orbiting ? 0 : Math.sin(simTime * 0.25) * 0.04);
+        const dist = 19.5 * camZoom;
+        const h = Math.max(2.0, (6.8 + camPitch * 18) * camZoom);
+        desiredTarget.set(cx * 0.55 + 1.5, 1.35, cz * 0.5);
+        desiredPos.set(desiredTarget.x + Math.sin(ang) * dist, h, desiredTarget.z + Math.cos(ang) * dist);
+      } else if (camMode === 'chase') {
+        const lead = liveUnits.find(u => u.team === 'blue' && (u.kind === 'cavalry' || u.kind === 'dragon')) || liveUnits.find(u => u.team === 'blue') || liveUnits[0];
+        const lx = lead ? lead.x : cx, lz = lead ? lead.z : cz;
+        const ang = -Math.PI * 0.56 + camYaw;
+        const dist = 11.5 * camZoom;
+        const baseY = lead && lead.kind === 'dragon' ? 7.8 : 4.6;
+        desiredTarget.set(lx + 3.2, lead && lead.kind === 'dragon' ? 4.8 : 1.4, lz);
+        desiredPos.set(lx + Math.sin(ang) * dist, Math.max(2.0, baseY + camPitch * 14 * camZoom), lz + Math.cos(ang) * dist);
       } else {
-        // Dynamic Cinematic Camera Controller (true 360° orbit + zoom across all modes!)
-        const liveUnits = units.filter(u => u.kind !== 'wall');
-        let cx = 0, cz = 0;
-        if (liveUnits.length > 0) {
-          cx = liveUnits.reduce((s, u) => s + u.x, 0) / liveUnits.length;
-          cz = liveUnits.reduce((s, u) => s + u.z, 0) / liveUnits.length;
-        }
-
-        if (phase === 'prep') {
-          const aspect = window.innerWidth / window.innerHeight;
-          const dBase = aspect < 0.85 ? 48 : 34;
-          const elev = Math.max(6.5, (dBase + camPitch * 16) * camZoom);
-          const rad = Math.max(8, (dBase * 0.85) * camZoom);
-          desiredTarget.set(0, 0, 0);
-          desiredPos.set(Math.sin(camYaw) * rad, elev, Math.cos(camYaw) * rad);
-        } else if (camMode === 'ground') {
-          // Low heroic on-the-ground view looking across the clash — drag 360° or zoom right in!
-          const ang = -0.78 + camYaw + (orbiting ? 0 : Math.sin(simTime * 0.25) * 0.04);
-          const dist = 19.5 * camZoom;
-          const h = Math.max(2.0, (6.8 + camPitch * 18) * camZoom);
-          desiredTarget.set(cx * 0.55 + 1.5, 1.35, cz * 0.5);
-          desiredPos.set(desiredTarget.x + Math.sin(ang) * dist, h, desiredTarget.z + Math.cos(ang) * dist);
-        } else if (camMode === 'chase') {
-          const lead = liveUnits.find(u => u.team === 'blue' && (u.kind === 'cavalry' || u.kind === 'dragon')) || liveUnits.find(u => u.team === 'blue') || liveUnits[0];
-          const lx = lead ? lead.x : cx, lz = lead ? lead.z : cz;
-          const ang = -Math.PI * 0.56 + camYaw;
-          const dist = 11.5 * camZoom;
-          const baseY = lead && lead.kind === 'dragon' ? 7.8 : 4.6;
-          desiredTarget.set(lx + 3.2, lead && lead.kind === 'dragon' ? 4.8 : 1.4, lz);
-          desiredPos.set(lx + Math.sin(ang) * dist, Math.max(2.0, baseY + camPitch * 14 * camZoom), lz + Math.cos(ang) * dist);
-        } else {
-          // True circular 360° drone orbit!
-          const rad = 26 * camZoom;
-          const elev = Math.max(5.0, (28 + camPitch * 18) * camZoom);
-          desiredTarget.set(cx * 0.35, 0, cz * 0.35);
-          desiredPos.set(desiredTarget.x + Math.sin(camYaw) * rad, elev, desiredTarget.z + Math.cos(camYaw) * rad);
-        }
-
-        const lerpF = 1 - Math.pow(0.0012, dt);
-        camPos.lerp(desiredPos, lerpF);
-        camTarget.lerp(desiredTarget, lerpF);
+        // True circular 360° drone orbit!
+        const rad = 26 * camZoom;
+        const elev = Math.max(5.0, (28 + camPitch * 18) * camZoom);
+        desiredTarget.set(cx * 0.35, 0, cz * 0.35);
+        desiredPos.set(desiredTarget.x + Math.sin(camYaw) * rad, elev, desiredTarget.z + Math.cos(camYaw) * rad);
       }
+
+      const lerpF = 1 - Math.pow(0.0012, dt);
+      camPos.lerp(desiredPos, lerpF);
+      camTarget.lerp(desiredTarget, lerpF);
 
       if (screenShake > 0) {
         screenShake *= Math.pow(0.002, dt);
@@ -2925,36 +2883,18 @@
       catch (err) { showToast(`无法读取：${err.message}`); }
     });
 
-    // ===== Live Real-Time 3D Cinematic Intro Engine (6.8s · 4 Acts · Zero Static Images!) =====
+    // ===== Cinematic Splash / Intro Video Engine =====
     const introOverlay = document.getElementById('introOverlay');
+    const introCanvas = document.getElementById('introCanvas');
+    const introCtx = introCanvas.getContext('2d');
     const introCap = document.getElementById('introCaption');
     const introProg = document.getElementById('introProgress');
     const introTC = document.getElementById('introTimecode');
     const introSoundBtn = document.getElementById('introSoundBtn');
-    const introFlashEl = document.getElementById('introFlash');
-    const introReticleEl = document.getElementById('introReticle');
-    const introSlowmoEl = document.getElementById('introSlowmo');
-    const introTitleEl = document.getElementById('introTitleCard');
-    const headerEl = document.querySelector('header');
-    const footerEl = document.querySelector('footer');
-
-    const INTRO_DUR = 6.80;
-    let iAudio = true, introUnlockBound = false, iElapsed = 0;
-    let introBoomFired = [false, false, false, false];
-    let introMissile = null;
-
-    function setHudHiddenForIntro(hidden) {
-      if (headerEl) headerEl.classList.toggle('hidden', hidden);
-      if (footerEl) footerEl.classList.toggle('hidden', hidden);
-      if (camControlsEl) camControlsEl.classList.toggle('hidden', hidden);
-      if (fxLayer) fxLayer.classList.toggle('hidden', hidden);
-      if (hidden) {
-        orbitHintEl.classList.add('hidden');
-        sandboxPresetsEl.classList.add('hidden');
-        startModal.classList.add('hidden');
-        resultModal.classList.add('hidden');
-      }
-    }
+    const imgR = new Image(); imgR.src = './assets/intro_radar.jpg';
+    const imgB = new Image(); imgB.src = './assets/intro_battle.jpg';
+    const embers = Array.from({ length: 44 }, (_, i) => ({ x: Math.random(), y: Math.random(), vx: 0.04 + Math.random() * 0.14, vy: -(0.08 + Math.random() * 0.22), sz: 1.5 + (i % 4) * 1.1, col: i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#fb923c' : '#ef4444' }));
+    let iRun = false, iStart = 0, iRaf = 0, iAudio = true, iBeats = {}, introBus = null, introUnlockBound = false, iElapsed = 0;
 
     function stopIntroScore(fadeSec = 0.25) {
       if (introBus && audioCtx) {
@@ -3007,11 +2947,11 @@
     function syncIntroSoundBtn() {
       const playing = iAudio && !muted && musicEnabled && audioCtx && audioCtx.state === 'running';
       introSoundBtn.textContent = playing ? '🔊 配乐已开' : '🔇 开启配乐';
-      introSoundBtn.classList.toggle('animate-pulse', !playing && intro3DActive);
+      introSoundBtn.classList.toggle('animate-pulse', !playing && iRun);
     }
 
     function scheduleIntroScore(fromSec = 0) {
-      stopIntroScore(0.1);
+      stopIntroScore(0.12);
       if (!iAudio || muted || !musicEnabled) { syncIntroSoundBtn(); return; }
       ensureAudio();
       if (!audioCtx || !masterBus) { syncIntroSoundBtn(); return; }
@@ -3019,70 +2959,68 @@
       if (audioCtx.state !== 'running') return;
 
       introBus = audioCtx.createGain();
-      introBus.gain.value = 0.9;
+      introBus.gain.value = 0.85;
       introBus.connect(masterBus);
       const bus = introBus;
       const base = audioCtx.currentTime;
-      const at = (sec) => { const dt = sec - fromSec; return dt >= -0.04 ? base + Math.max(0, dt) : null; };
+      const at = (sec) => {
+        const dt = sec - fromSec;
+        return dt >= -0.04 ? base + Math.max(0, dt) : null;
+      };
 
+      // Act 1 (0.00–1.15s): Satellite boot sub-drone + twin sonar pings + rising air
       let t;
-      // Act 1 (0.00–1.35s): Satellite boot sub-drone + twin sonar pings
       if ((t = at(0.0)) !== null) {
-        playIntroNote(bus, 55, t, 1.45, 'sine', 0.28, 220, 480, 0, 0.08, 73.42);
-        playIntroNote(bus, 110, t, 1.45, 'triangle', 0.1, 300, 720, 0, 0.12, 146.83);
-        playIntroNoise(bus, t, 1.35, 220, 1500, 0.08, 'bandpass', 2.0, 0, 0.25);
+        playIntroNote(bus, 55, t, 1.35, 'sine', 0.28, 220, 480, 0, 0.08, 73.42);
+        playIntroNote(bus, 110, t, 1.35, 'triangle', 0.1, 300, 720, 0, 0.12, 146.83);
+        playIntroNoise(bus, t, 1.25, 220, 1400, 0.08, 'bandpass', 2.0, 0, 0.25);
       }
-      if ((t = at(0.22)) !== null) playIntroNote(bus, 1396.9, t, 0.28, 'sine', 0.09, 3600, null, -0.35, 0.005);
-      if ((t = at(0.76)) !== null) playIntroNote(bus, 1760, t, 0.28, 'sine', 0.08, 4000, null, 0.35, 0.005);
+      if ((t = at(0.18)) !== null) playIntroNote(bus, 1396.9, t, 0.26, 'sine', 0.085, 3600, null, -0.35, 0.005);
+      if ((t = at(0.68)) !== null) playIntroNote(bus, 1760, t, 0.28, 'sine', 0.075, 4000, null, 0.35, 0.005);
 
-      // Act 2 (1.35–3.15s): Accelerating heartbeat war drums + rising riser + low brass + incoming whistle
-      if ((t = at(1.35)) !== null) {
+      // Act 2 (1.15–3.15s): Accelerating heartbeat war drums + tense Dm brass pad + riser
+      if ((t = at(1.15)) !== null) {
         [73.42, 146.83, 220].forEach((f, idx) =>
-          playIntroNote(bus, f, t, 1.85, 'sawtooth', 0.085, 240, 1350, (idx - 1) * 0.35, 0.16)
+          playIntroNote(bus, f, t, 2.05, 'sawtooth', 0.085, 240, 1200, (idx - 1) * 0.35, 0.18)
         );
-        playIntroNoise(bus, t, 1.78, 280, 4800, 0.16, 'bandpass', 2.2, 0, 1.35);
+        playIntroNoise(bus, t, 1.98, 260, 4400, 0.15, 'bandpass', 2.2, 0, 1.45);
       }
-      [1.35, 1.74, 2.06, 2.34, 2.58, 2.79, 2.97, 3.09].forEach((bt, idx) => {
+      [1.15, 1.56, 1.92, 2.22, 2.48, 2.71, 2.91, 3.05].forEach((bt, idx) => {
         if ((t = at(bt)) !== null) {
           const boost = 0.72 + idx * 0.06;
-          playIntroNote(bus, 120, t, 0.22, 'sine', 0.3 * boost, 280, null, 0, 0.005, 36);
+          playIntroNote(bus, 118, t, 0.22, 'sine', 0.3 * boost, 280, null, 0, 0.005, 36);
           playIntroNoise(bus, t, 0.09, 1400 + idx * 140, 480, 0.08 * boost, 'bandpass', 1.4, idx % 2 ? 0.25 : -0.25, 0.004);
         }
       });
-      if ((t = at(2.68)) !== null) {
-        playIntroNoise(bus, t, 0.45, 1750, 320, 0.11, 'bandpass', 4.0, 0.25, 0.03);
-        playIntroNote(bus, 1080, t, 0.45, 'sine', 0.045, 2200, null, 0.25, 0.03, 240);
-      }
 
-      // Act 3 (3.15–5.05s): MASSIVE Drop — Trailer BRAAM + Chain Booms + Stereo Whistling Bullets
+      // Act 3 (3.15–4.95s): MASSIVE drop — trailer BRAAM + gunfire + whistling bullets!
       if ((t = at(3.15)) !== null) {
-        playIntroNote(bus, 73.42, t, 1.75, 'sawtooth', 0.24, 960, 260, -0.35, 0.015, 72.8);
-        playIntroNote(bus, 74.1, t, 1.75, 'sawtooth', 0.24, 1020, 280, 0.35, 0.015, 73.42);
-        playIntroNote(bus, 146.83, t, 1.45, 'sawtooth', 0.12, 1500, 420, 0, 0.02);
-        playIntroNote(bus, 114, t, 0.55, 'sine', 0.44, 340, null, 0, 0.004, 26);
-        playIntroNoise(bus, t, 0.72, 920, 88, 0.32, 'lowpass', 0.75, 0, 0.005);
+        playIntroNote(bus, 73.42, t, 1.55, 'sawtooth', 0.22, 920, 260, -0.35, 0.015, 72.8);
+        playIntroNote(bus, 74.1, t, 1.55, 'sawtooth', 0.22, 980, 280, 0.35, 0.015, 73.42);
+        playIntroNote(bus, 146.83, t, 1.35, 'sawtooth', 0.11, 1450, 420, 0, 0.02);
+        playIntroNote(bus, 110, t, 0.45, 'sine', 0.42, 320, null, 0, 0.004, 28);
+        playIntroNoise(bus, t, 0.58, 920, 95, 0.28, 'lowpass', 0.8, 0, 0.005);
       }
-      if ((t = at(3.38)) !== null) { playIntroNote(bus, 96, t, 0.38, 'sine', 0.28, 280, null, -0.45, 0.004, 28); playIntroNoise(bus, t, 0.45, 760, 90, 0.2, 'lowpass', 0.8, -0.45, 0.005); }
-      if ((t = at(3.62)) !== null) { playIntroNote(bus, 104, t, 0.42, 'sine', 0.28, 300, null, 0.45, 0.004, 28); playIntroNoise(bus, t, 0.45, 820, 95, 0.2, 'lowpass', 0.8, 0.45, 0.005); }
-      [3.42, 3.84, 4.16, 4.38, 4.60, 4.82].forEach((dt0, idx) => {
+      // Action pulse drums + crackling MG burst + bullet whizz-bys!
+      [3.38, 3.60, 3.82, 4.04, 4.26, 4.48, 4.70].forEach((dt0, idx) => {
         if ((t = at(dt0)) !== null) {
-          playIntroNoise(bus, t, 0.055, 3600, 720, 0.12, 'bandpass', 1.0, idx % 2 ? 0.35 : -0.35, 0.003);
-          playIntroNote(bus, 126, t, 0.07, 'triangle', 0.13, 520, null, 0, 0.003, 46);
+          playIntroNoise(bus, t, 0.055, 3600, 720, 0.13, 'bandpass', 1.0, idx % 2 ? 0.35 : -0.35, 0.003);
+          playIntroNote(bus, 126, t, 0.08, 'triangle', 0.14, 520, null, 0, 0.003, 46);
         }
       });
-      [[3.52, -0.8], [4.18, 0.82], [4.70, -0.65]].forEach(([wt, pan]) => {
+      [[3.55, -0.75], [4.18, 0.78], [4.62, -0.6]].forEach(([wt, pan]) => {
         if ((t = at(wt)) !== null) {
-          playIntroNoise(bus, t, 0.2, 5200, 920, 0.12, 'bandpass', 3.4, pan, 0.008);
-          playIntroNote(bus, 2500, t, 0.16, 'sine', 0.052, 4200, null, pan, 0.01, 720);
+          playIntroNoise(bus, t, 0.18, 5000, 960, 0.11, 'bandpass', 3.4, pan, 0.008);
+          playIntroNote(bus, 2450, t, 0.15, 'sine', 0.05, 4200, null, pan, 0.01, 740);
         }
       });
 
-      // Act 4 (5.05–6.80s): Title Slam — Heroic impact + D-minor brass chord tail
-      if ((t = at(5.05)) !== null) {
-        playIntroNote(bus, 118, t, 0.6, 'sine', 0.42, 300, null, 0, 0.004, 30);
-        playIntroNoise(bus, t, 0.72, 1100, 120, 0.22, 'lowpass', 0.85, 0, 0.005);
+      // Act 4 (4.95–6.20s): Title Slam — Heroic impact + D-minor resonant brass chord tail
+      if ((t = at(4.95)) !== null) {
+        playIntroNote(bus, 118, t, 0.55, 'sine', 0.4, 300, null, 0, 0.004, 30);
+        playIntroNoise(bus, t, 0.65, 1100, 120, 0.22, 'lowpass', 0.85, 0, 0.005);
         [73.42, 110, 146.83, 174.61, 220, 293.66].forEach((f, idx) => {
-          playIntroNote(bus, f, t + 0.02, 1.9, idx < 2 ? 'sawtooth' : 'triangle', idx < 2 ? 0.12 : 0.085, 1950, 420, (idx - 2.5) * 0.22, 0.025);
+          playIntroNote(bus, f, t + 0.02, 1.55, idx < 2 ? 'sawtooth' : 'triangle', idx < 2 ? 0.12 : 0.085, 1900, 420, (idx - 2.5) * 0.22, 0.025);
         });
       }
     }
@@ -3091,13 +3029,13 @@
       if (introUnlockBound) return;
       introUnlockBound = true;
       const unlock = () => {
-        if (!intro3DActive) return;
+        if (!iRun) return;
         if (iAudio && !muted && musicEnabled) {
           ensureAudio();
           if (audioCtx && audioCtx.state === 'running' && !introBus) {
             scheduleIntroScore(iElapsed);
           } else if (audioCtx) {
-            audioCtx.resume().then(() => { if (intro3DActive && !introBus) scheduleIntroScore(iElapsed); }).catch(() => {});
+            audioCtx.resume().then(() => { if (iRun && !introBus) scheduleIntroScore(iElapsed); }).catch(() => {});
           }
         }
         syncIntroSoundBtn();
@@ -3106,162 +3044,69 @@
       window.addEventListener('keydown', unlock, { passive: true });
     }
 
-    function setupIntroBattle() {
-      clearEntities();
-      if (introMissile) { scene.remove(introMissile); introMissile = null; }
-      prepOverlay.visible = false;
-      phase = 'battle';
-      battleSpeed = 1;
-      simTime = 0; battleElapsed = 0; screenShake = 0;
-      const sp = (id, team, x, z) => units.push(spawnUnit(id, team, x, z, true, 0));
-      // Blue assault force (clean starLv=0 for pure cinema look!)
-      for (let i = 0; i < 8; i++) sp('soldier', 'blue', -12.5 + (i % 2) * 1.8, -8 + i * 2.25);
-      for (let i = 0; i < 4; i++) sp('ninja', 'blue', -9.8, -6 + i * 4);
-      sp('cavalry', 'blue', -15.5, -3.2); sp('cavalry', 'blue', -16.2, 3.6);
-      for (let i = 0; i < 4; i++) sp('archer', 'blue', -18.5, -5.5 + i * 3.6);
-      sp('sniper', 'blue', -22, -4.5); sp('sniper', 'blue', -22, 4.5);
-      sp('bomber', 'blue', -21, 0);
-      sp('dragon', 'blue', -16.5, -1.5);
-      // Red defensive force
-      for (let i = 0; i < 8; i++) sp('soldier', 'red', 11.5 - (i % 2) * 1.6, -8 + i * 2.25);
-      for (let i = 0; i < 3; i++) sp('ninja', 'red', 9.2, -5 + i * 5);
-      sp('cavalry', 'red', 14.5, -3.5); sp('cavalry', 'red', 15.2, 3.8);
-      for (let i = 0; i < 4; i++) sp('archer', 'red', 18, -5.5 + i * 3.6);
-      sp('sniper', 'red', 21.5, -5); sp('sniper', 'red', 21.5, 5);
-      sp('bomber', 'red', 20.5, 0);
-      sp('dragon', 'red', 17.5, 2.5);
-      sp('wall', 'red', 7.5, -4.2); sp('wall', 'red', 7.5, 0); sp('wall', 'red', 7.5, 4.2);
-      // 4 explosive red barrels primed on the central highway
-      spawnBarrel(0, -3.0); spawnBarrel(-0.8, 0.2); spawnBarrel(0.9, 1.4); spawnBarrel(-0.2, 4.0);
+    function drawCover(c, img, w, h, z = 1, px = 0, py = 0) {
+      if (!img.complete || !img.naturalWidth) return;
+      const ir = img.naturalWidth / img.naturalHeight, cr = w / h;
+      let dw, dh;
+      if (ir > cr) { dh = h * z; dw = dh * ir; } else { dw = w * z; dh = dw / ir; }
+      c.drawImage(img, (w - dw) / 2 + px * (dw - w) * 0.5, (h - dh) / 2 + py * (dh - h) * 0.5, dw, dh);
     }
-
-    function detonateIntroBarrel(idx, big = false) {
-      const b = barrels[idx];
-      if (!b || b.exploded) return;
-      b.exploded = true;
-      b.mesh.root.visible = false;
-      spawnShockwave(b.x, b.z, big ? 0xfbbf24 : 0xf97316, big ? 13 : 9.5);
-      spawnShockwave(b.x, b.z, 0xfef08a, big ? 8 : 6);
-      addCrater(b.x, b.z, big ? 3.8 : 2.6);
-      spawnFxParticles(b.x, 1.0, b.z, 0xf97316, big ? 28 : 18, big ? 15 : 11, big ? 0.52 : 0.38, 0.85);
-      spawnFxParticles(b.x, 1.6, b.z, 0xfef08a, big ? 18 : 10, big ? 12 : 9, 0.34, 0.65);
-      spawnFxParticles(b.x, 0.8, b.z, 0x334155, 10, 7, 0.55, 1.1);
-      screenShake = Math.max(screenShake, big ? 0.95 : 0.55);
-    }
-
-    function easeInOut(f) {
-      return f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
-    }
-
-    function updateIntroDirector(dt) {
-      iElapsed += dt;
-      const t = iElapsed;
-      introTimeScale = (t >= 3.18 && t <= 4.18) ? 0.38 : 1.0;
-
-      // Incoming airstrike missile visible right before 3.15s drop!
-      if (t >= 2.55 && t < 3.15) {
-        if (!introMissile) {
-          introMissile = new THREE.Mesh(G.cyl, M.fire);
-          introMissile.scale.set(0.32, 2.2, 0.32);
-          introMissile.rotation.z = 0.25;
-          scene.add(introMissile);
-        }
-        const f = (t - 2.55) / 0.60;
-        introMissile.position.set(-4 * (1 - f), 24 * (1 - f) + 0.6, 0.2);
-        if (Math.random() < 0.7) spawnFxParticles(introMissile.position.x, introMissile.position.y + 1, introMissile.position.z, 0xfef08a, 1, 2, 0.35, 0.35);
-      }
-      // Scripted chain barrel explosions synced to BRAAM drop!
-      if (t >= 3.15 && !introBoomFired[1]) {
-        introBoomFired[1] = true;
-        if (introMissile) { scene.remove(introMissile); introMissile = null; }
-        detonateIntroBarrel(1, true);
-        introFlashEl.style.opacity = '0.68';
-        setTimeout(() => { introFlashEl.style.opacity = '0'; }, 90);
-      }
-      if (t >= 3.38 && !introBoomFired[0]) { introBoomFired[0] = true; detonateIntroBarrel(0, false); }
-      if (t >= 3.62 && !introBoomFired[2]) { introBoomFired[2] = true; introBoomFired[3] = true; detonateIntroBarrel(2, false); detonateIntroBarrel(3, false); }
-
-      // 4-Act Approved Movie Camera Path
-      if (t < 1.35) {
-        const e = easeInOut(t / 1.35);
-        camPos.set(-27 + (-14 + 27) * e, 23 + (11.5 - 23) * e, 30 + (22 - 30) * e);
-        camTarget.set(2 * (1 - e), 1.2, -2 * (1 - e));
-      } else if (t < 3.15) {
-        const e = easeInOut((t - 1.35) / 1.80);
-        camPos.set(-14 + (-7.2 + 14) * e, 11.5 + (3.3 - 11.5) * e, 22 + (10.5 - 22) * e);
-        camTarget.set(3.0 * e, 1.4 + e * 0.4, -0.5);
-      } else if (t < 5.05) {
-        const p = (t - 3.15) / 1.90;
-        const ang = 0.92 - p * Math.PI * 0.95;
-        const rad = 16.5 - Math.sin(p * Math.PI) * 2.5;
-        const h = 4.2 + p * 5.2;
-        camPos.set(Math.sin(ang) * rad, h, Math.cos(ang) * rad);
-        camTarget.set(0, 1.8 + Math.sin(p * Math.PI) * 0.9, 0.2);
-      } else {
-        const p = Math.min(1, (t - 5.05) / 1.75);
-        const ang = -0.75 + p * 0.65;
-        const rad = 25 + p * 10;
-        const h = 13.5 + p * 6.5;
-        camPos.set(Math.sin(ang) * rad, h, Math.cos(ang) * rad);
-        camTarget.set(0, 1.4, 0);
-      }
-
-      // Overlays & Timecode
-      const showT = Math.min(t, INTRO_DUR);
-      introTC.textContent = `00:0${Math.floor(showT)}:${String(Math.floor((showT % 1) * 30)).padStart(2, '0')}`;
-      introProg.style.width = `${Math.min(100, (t / INTRO_DUR) * 100)}%`;
-      introReticleEl.style.opacity = t < 1.25 ? '1' : '0';
-      introSlowmoEl.style.opacity = (t >= 3.18 && t <= 4.18) ? '1' : '0';
-
-      if (t < 1.35) introCap.textContent = '3D 卫星链路已建立 · 切入实地战场';
-      else if (t < 3.15) introCap.textContent = '前线装甲连交火 · 锁定中央油料补给线';
-      else if (t < 5.05) introCap.textContent = '俯冲直入战场 · 引爆红油桶 · 夺回制空权';
-      else introCap.textContent = 'REAL-TIME 3D BATTLEFIELD · 实机实时渲染';
-
-      if (t >= 5.05) {
-        introTitleEl.style.opacity = '1';
-        introTitleEl.style.transform = 'scale(1)';
-      } else {
-        introTitleEl.style.opacity = '0';
-        introTitleEl.style.transform = 'scale(1.22)';
-      }
-
-      if (t >= INTRO_DUR) stopIntro();
-    }
-
     function stopIntro() {
-      if (!intro3DActive && introOverlay.classList.contains('hidden')) return;
-      intro3DActive = false;
-      introTimeScale = 1;
-      if (introMissile) { scene.remove(introMissile); introMissile = null; }
-      stopIntroScore(0.32);
+      iRun = false; if (iRaf) cancelAnimationFrame(iRaf);
+      stopIntroScore(0.28);
       introSoundBtn.classList.remove('animate-pulse');
-      introOverlay.style.opacity = '0';
-      introOverlay.style.pointerEvents = 'none';
-      setHudHiddenForIntro(false);
-      loadLevel(1);
-      camPos.set(0, 34, 30);
-      camTarget.set(0, 0, 0);
-      startModal.classList.remove('hidden');
-      setTimeout(() => introOverlay.classList.add('hidden'), 500);
+      introOverlay.style.opacity = '0'; introOverlay.style.pointerEvents = 'none';
+      setTimeout(() => introOverlay.classList.add('hidden'), 480);
     }
+    function tickIntro(ts) {
+      if (!iRun) return;
+      if (!iStart) iStart = ts;
+      const t = (ts - iStart) / 1000, DUR = 6.2;
+      iElapsed = t;
+      if (t >= DUR) { stopIntro(); return; }
+      const cw = window.innerWidth, ch = window.innerHeight, d = Math.min(window.devicePixelRatio || 1, 2);
+      if (introCanvas.width !== Math.round(cw * d) || introCanvas.height !== Math.round(ch * d)) { introCanvas.width = Math.round(cw * d); introCanvas.height = Math.round(ch * d); }
+      const c = introCtx; c.setTransform(d, 0, 0, d, 0, 0);
+      c.fillStyle = '#070b0f'; c.fillRect(0, 0, cw, ch);
+      introTC.textContent = `00:0${Math.floor(t)}:${String(Math.floor((t % 1) * 30)).padStart(2, '0')}`;
+      introProg.style.width = `${Math.min(100, (t / DUR) * 100)}%`;
 
+      if (t < 1.15) {
+        introCap.textContent = '3D 卫星链路已建立 · 切入实地战场';
+        const cx = cw / 2, cy = ch / 2, R = Math.min(cw, ch) * 0.34, p = t / 1.15;
+        for (let ri = 1; ri <= 3; ri++) { c.strokeStyle = `rgba(56,189,248,${0.2 + ri * 0.1})`; c.beginPath(); c.arc(cx, cy, R * (ri / 3) * (0.4 + p * 0.6), 0, Math.PI * 2); c.stroke(); }
+        const ang = t * 5.2 - Math.PI / 2;
+        c.fillStyle = 'rgba(56,189,248,0.22)'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, ang - 0.55, ang); c.closePath(); c.fill();
+        c.fillStyle = '#fde047'; c.font = '900 13px monospace'; c.textAlign = 'center'; c.fillText('PEN WARZONE 3D · ENGINE READY', cx, cy + R + 28);
+      } else if (t < 3.15) {
+        const p = (t - 1.15) / 2.0; introCap.textContent = '前线雷达失联 · 装甲连正在逼近';
+        drawCover(c, imgR, cw, ch, 1.05 + p * 0.14, -0.3 + p * 0.5, 0.2 - p * 0.3);
+        if (p < 0.18) { c.fillStyle = `rgba(7,11,15,${1 - p / 0.18})`; c.fillRect(0, 0, cw, ch); }
+      } else if (t < 4.95) {
+        const p = (t - 3.15) / 1.8; introCap.textContent = '俯冲直入战场 · 引爆红油桶 · 夺回制空权';
+        const sh = Math.max(0, 1 - p * 2.2) * 10;
+        c.save(); if (sh > 0.3) c.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
+        drawCover(c, imgB, cw, ch, 1.16 - p * 0.08, 0.18 - p * 0.3, -0.1 + p * 0.2);
+        for (const em of embers) { c.fillStyle = em.col; c.fillRect(((em.x + p * em.vx * 1.4) % 1) * cw, ((em.y + p * em.vy * 1.6 + 2) % 1) * ch, em.sz, em.sz); }
+        c.restore();
+        if (p < 0.18) { c.fillStyle = `rgba(254,215,170,${(1 - p / 0.18) * 0.85})`; c.fillRect(0, 0, cw, ch); }
+      } else {
+        const p = (t - 4.95) / (DUR - 4.95); introCap.textContent = 'REAL-TIME 3D BATTLEFIELD';
+        drawCover(c, imgB, cw, ch, 1.06 + p * 0.04, 0, 0);
+        c.fillStyle = `rgba(8,12,18,${0.5 + p * 0.25})`; c.fillRect(0, 0, cw, ch);
+        const sc = p < 0.22 ? 1.6 - (p / 0.22) * 0.6 : 1;
+        c.save(); c.translate(cw / 2, ch * 0.46); c.scale(sc, sc); c.textAlign = 'center';
+        c.font = '900 12px monospace'; c.fillStyle = '#38bdf8'; c.fillText('THREE.JS REAL-TIME 3D', 0, -40);
+        const tg = c.createLinearGradient(0, -34, 0, 14); tg.addColorStop(0, '#fef9c3'); tg.addColorStop(0.55, '#fbbf24'); tg.addColorStop(1, '#d97706');
+        c.font = '900 48px sans-serif'; c.fillStyle = '#090d11'; c.fillText('笔尖战区 3D', 3, 6); c.fillStyle = tg; c.fillText('笔尖战区 3D', 0, 2);
+        c.font = '900 12px sans-serif'; c.fillStyle = '#e2e8f0'; c.fillText('开战直入实地战场 · 360° 环绕观战', 0, 34);
+        c.restore();
+      }
+      iRaf = requestAnimationFrame(tickIntro);
+    }
     function startIntro(withSound = true) {
-      stopBattleBgm(0.15);
-      intro3DActive = true;
-      introTimeScale = 1;
-      iElapsed = 0;
-      introBoomFired = [false, false, false, false];
+      iBeats = {}; iStart = 0; iElapsed = 0; iRun = true;
       iAudio = withSound;
-      introFlashEl.style.opacity = '0';
-      introTitleEl.style.opacity = '0';
-      introTitleEl.style.transform = 'scale(1.22)';
-      introReticleEl.style.opacity = '1';
-      introSlowmoEl.style.opacity = '0';
-      setHudHiddenForIntro(true);
-      setupIntroBattle();
-      camPos.set(-27, 23, 30);
-      camTarget.set(2, 1.2, -2);
       if (withSound) {
         ensureAudio();
         scheduleIntroScore(0);
@@ -3270,11 +3115,9 @@
         syncIntroSoundBtn();
       }
       bindIntroAutoUnlock();
-      introOverlay.classList.remove('hidden');
-      introOverlay.style.pointerEvents = 'auto';
-      introOverlay.style.opacity = '1';
+      introOverlay.classList.remove('hidden'); introOverlay.style.pointerEvents = 'auto'; introOverlay.style.opacity = '1';
+      if (iRaf) cancelAnimationFrame(iRaf); iRaf = requestAnimationFrame(tickIntro);
     }
-
     introSoundBtn.addEventListener('click', e => {
       e.stopPropagation();
       if (!iAudio || muted || !musicEnabled || !audioCtx || audioCtx.state !== 'running') {
@@ -3293,7 +3136,7 @@
       syncIntroSoundBtn();
     });
     document.getElementById('introSkipBtn').addEventListener('click', e => { e.stopPropagation(); ensureAudio(); stopIntro(); });
-    document.getElementById('replayIntroBtn').addEventListener('click', () => startIntro(true));
+    document.getElementById('replayIntroBtn').addEventListener('click', () => { stopBattleBgm(0.2); startIntro(true); });
 
     // Resize & Launch!
     window.addEventListener('resize', () => {
@@ -3301,8 +3144,9 @@
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
-    startIntro(true);
+    loadLevel(1);
     requestAnimationFrame(loop);
+    startIntro(true);
   })();
   </script>
 </body>
